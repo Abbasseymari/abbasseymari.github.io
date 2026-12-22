@@ -3,87 +3,130 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="عباس سیمری، روان‌درمانگر CBT در آبادان؛ مشاوره و روان‌درمانی فردی بزرگسالان.">
-  <meta name="theme-color" content="#f7f5ef">
-  <title>عباس سیمری | روان‌درمانگر CBT در آبادان</title>
+  <meta name="theme-color" content="#101d1b">
+  <meta name="description" content="عباس سیمری، روان‌شناس و روان‌درمانگر شناختی‌رفتاری (CBT) در آبادان؛ ارائه روان‌درمانی فردی بزرگسالان به‌صورت حضوری و آنلاین.">
+  <meta property="og:title" content="عباس سیمری | روان‌درمانگر CBT">
+  <meta property="og:description" content="روان‌درمانی فردی بزرگسالان؛ حضوری در آبادان و آنلاین.">
+  <meta property="og:type" content="website">
   <link rel="canonical" href="https://seymari.ir/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <title>عباس سیمری | روان‌شناس و روان‌درمانگر CBT در آبادان</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
-    :root{--ink:#25332f;--muted:#68746e;--paper:#f7f5ef;--card:#fffefa;--green:#657d6b;--line:#e6e5dc;--accent:#dce7dc}
-    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--paper);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:2}
-    a{color:inherit;text-decoration:none} .wrap{width:min(1080px,calc(100% - 40px));margin:auto}
-    header{padding:22px 0;border-bottom:1px solid var(--line)} .nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
-    .brand{font-weight:800;font-size:1.1rem}.brand small{display:block;color:var(--muted);font-size:.75rem;font-weight:500}
-    nav{display:flex;gap:22px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
-    .hero{padding:88px 0 72px;display:grid;grid-template-columns:1.5fr 1fr;gap:54px;align-items:center}
-    .eyebrow{color:var(--green);font-weight:700;font-size:.9rem}.hero h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.45;margin:12px 0 18px}
-    .hero p{font-size:1.08rem;color:var(--muted);max-width:650px;margin:0 0 28px}
-    .actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-block;padding:11px 22px;border-radius:12px;background:var(--green);color:white;font-weight:600}
-    .btn.alt{background:transparent;color:var(--ink);border:1px solid #cbd3c9}
-    .visual{background:var(--accent);border-radius:28px;padding:34px;min-height:300px;display:flex;align-items:end;position:relative;overflow:hidden}
-    .visual:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:#c3d3c3;top:-55px;left:-45px}
-    .visual-card{position:relative;background:rgba(255,254,250,.88);border:1px solid rgba(255,255,255,.8);padding:22px;border-radius:18px;width:100%}
-    .visual-card strong{font-size:1.2rem}.visual-card p{font-size:.9rem;color:var(--muted);margin:5px 0 0}
-    section{padding:58px 0;border-top:1px solid var(--line)} h2{font-size:1.8rem;margin:0 0 12px} .lead{color:var(--muted);max-width:760px;margin:0 0 28px}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
-    .item h3{font-size:1.05rem;margin:0 0 8px}.item p{color:var(--muted);font-size:.92rem;margin:0}
-    .about{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}.note{background:var(--accent);border-radius:20px;padding:26px}
-    .note p{margin:0}.contact{background:#e9eee7;border-radius:24px;padding:32px;display:flex;justify-content:space-between;align-items:center;gap:24px}
-    footer{padding:28px 0;color:var(--muted);font-size:.85rem}
-    @media(max-width:760px){.hero,.about{grid-template-columns:1fr}.hero{padding:58px 0 44px;gap:28px}.visual{min-height:220px}.grid{grid-template-columns:1fr}.nav{align-items:flex-start;flex-direction:column}nav{gap:12px}.contact{align-items:flex-start;flex-direction:column}}
+    :root{--bg:#101d1b;--bg2:#142522;--surface:#1a302b;--surface2:#203a33;--cream:#f1eee5;--muted:#b6c2b9;--mint:#b9d6c2;--lime:#d8e6a8;--line:rgba(225,239,225,.13);--gold:#d8bd87;--max:1160px;--shadow:0 24px 80px rgba(0,0,0,.24)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--cream);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.95;overflow-x:hidden}a{color:inherit;text-decoration:none}button,a{-webkit-tap-highlight-color:transparent}.wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}.muted{color:var(--muted)}
+    .grain{position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+    .topbar{position:sticky;top:0;z-index:15;background:rgba(16,29,27,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:28px}.brand{display:flex;align-items:center;gap:12px;font-weight:800}.brand-mark{width:38px;height:38px;border:1px solid rgba(185,214,194,.45);border-radius:13px;display:grid;place-items:center;color:var(--lime);font-size:18px}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:400;letter-spacing:.2px}.navlinks{display:flex;gap:30px;color:#c0ccc3;font-size:13px}.navlinks a{transition:color .25s}.navlinks a:hover{color:var(--lime)}.nav-cta{padding:9px 17px;border:1px solid rgba(216,230,168,.48);border-radius:999px;color:var(--lime);font-size:12px;transition:.25s}.nav-cta:hover{background:var(--lime);color:var(--bg)}
+    .hero{min-height:690px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:45px;padding:74px 0 88px;position:relative}.hero:before{content:"";position:absolute;width:540px;height:540px;border-radius:50%;background:radial-gradient(circle,rgba(89,137,111,.17),transparent 68%);right:-250px;top:40px;pointer-events:none}.hero-copy{position:relative;z-index:1}.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--lime);font-size:12px;font-weight:600;letter-spacing:.2px}.eyebrow:before{content:"";width:28px;height:1px;background:var(--lime)}h1{font-size:clamp(39px,5.3vw,69px);line-height:1.48;letter-spacing:-2px;margin:20px 0 18px;font-weight:800}.hero h1 span{color:var(--lime);position:relative;white-space:nowrap}.hero-desc{max-width:560px;color:#bdc9c0;font-size:16px;line-height:2.2;margin:0 0 30px}.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 23px;border-radius:12px;background:var(--lime);color:#17241e;font-weight:700;font-size:13px;transition:transform .25s,box-shadow .25s,background .25s}.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(216,230,168,.16);background:#e5efbd}.btn-outline{border:1px solid rgba(231,239,225,.24);color:var(--cream);background:transparent}.btn-outline:hover{background:rgba(255,255,255,.06);box-shadow:none}.hero-meta{display:flex;gap:24px;flex-wrap:wrap;margin-top:43px;color:#aab9ae;font-size:11px}.hero-meta span{display:flex;align-items:center;gap:8px}.dot{width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 14px var(--lime)}
+    .hero-art{height:500px;position:relative;display:grid;place-items:center}.orbit{position:absolute;width:430px;height:430px;border:1px solid rgba(185,214,194,.16);border-radius:50%;animation:orbit 28s linear infinite}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid rgba(185,214,194,.13);border-radius:50%;inset:34px}.orbit:after{inset:76px}.orbit-dot{position:absolute;width:11px;height:11px;border-radius:50%;background:var(--lime);top:49px;left:66px;box-shadow:0 0 24px rgba(216,230,168,.7)}.art-core{width:300px;height:370px;border-radius:150px 150px 34px 34px;background:linear-gradient(145deg,#d5dfc9 0%,#8eaa96 48%,#3e6254 100%);position:relative;overflow:hidden;box-shadow:var(--shadow);transform:rotate(-5deg);animation:float 7s ease-in-out infinite}.art-core:before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(239,242,216,.36);top:-95px;right:-58px}.art-core:after{content:"";position:absolute;inset:38px 28px;background:linear-gradient(160deg,rgba(255,255,255,.18),transparent 45%);border:1px solid rgba(255,255,255,.18);border-radius:130px 130px 22px 22px}.art-lines{position:absolute;inset:0;z-index:1;display:flex;align-items:end;justify-content:center;padding-bottom:37px}.art-lines svg{width:78%;opacity:.7}.floating-label{position:absolute;z-index:2;background:rgba(25,48,42,.9);border:1px solid var(--line);backdrop-filter:blur(12px);padding:13px 17px;border-radius:14px;box-shadow:var(--shadow);font-size:11px;color:#dce7dc}.floating-label strong{display:block;font-size:13px;color:var(--cream)}.label-one{top:76px;right:0}.label-two{bottom:66px;left:-6px}.label-icon{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:rgba(216,230,168,.13);color:var(--lime);margin-left:7px}
+    .trust-strip{border-block:1px solid var(--line);background:rgba(255,255,255,.018)}.trust{display:grid;grid-template-columns:repeat(4,1fr);padding:22px 0;gap:15px}.trust-item{display:flex;align-items:center;justify-content:center;gap:12px;color:#c8d2ca;font-size:12px}.trust-item b{font-size:19px;color:var(--lime);font-weight:600}.trust-item small{display:block;color:#899b8f;font-size:10px}
+    section{padding:108px 0;position:relative}.section-head{max-width:670px;margin-bottom:42px}.kicker{color:var(--lime);font-size:11px;font-weight:700;letter-spacing:1px}.section-head h2{font-size:clamp(27px,3.5vw,42px);line-height:1.55;margin:10px 0 10px;letter-spacing:-1px}.section-head p{color:var(--muted);font-size:14px;margin:0;max-width:630px}.about-grid{display:grid;grid-template-columns:1fr .85fr;gap:70px;align-items:center}.about-copy p{color:#bdc9c0;font-size:14px;line-height:2.35;margin:0 0 17px}.about-quote{border-right:2px solid var(--lime);padding:8px 20px;margin-top:27px;color:var(--cream);font-size:15px;font-weight:500}.credential-panel{background:linear-gradient(145deg,#1c342d,#142621);border:1px solid var(--line);border-radius:24px;padding:30px;position:relative;overflow:hidden}.credential-panel:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;border:1px solid rgba(216,230,168,.13);left:-70px;bottom:-90px;box-shadow:0 0 0 25px rgba(216,230,168,.025),0 0 0 50px rgba(216,230,168,.02)}.credential-title{font-size:12px;color:var(--lime);margin:0 0 18px}.credential{padding:15px 0;border-bottom:1px solid var(--line);position:relative;z-index:1}.credential:last-child{border:0}.credential small{display:block;color:#91a398;font-size:10px}.credential strong{font-size:14px;font-weight:600}
+    .services-section{background:#142421}.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.service{background:linear-gradient(145deg,rgba(37,65,55,.75),rgba(25,47,41,.72));border:1px solid rgba(215,233,218,.1);border-radius:18px;padding:25px;min-height:190px;transition:transform .35s,border-color .35s,background .35s;position:relative;overflow:hidden}.service:hover{transform:translateY(-7px);border-color:rgba(216,230,168,.38);background:linear-gradient(145deg,#29493c,#1b332c)}.service-num{font-size:11px;color:var(--lime);opacity:.8}.service h3{font-size:17px;margin:20px 0 7px}.service p{font-size:12px;color:#aebdb2;margin:0;line-height:2.1}.service:after{content:"";position:absolute;width:80px;height:80px;border:1px solid rgba(216,230,168,.09);border-radius:50%;left:-36px;bottom:-42px;transition:transform .4s}.service:hover:after{transform:scale(1.5)}
+    .method-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:center}.method-visual{min-height:360px;border-radius:26px;background:radial-gradient(circle at 50% 40%,rgba(185,214,194,.19),transparent 48%),linear-gradient(145deg,#1e3b31,#142521);border:1px solid var(--line);display:grid;place-items:center;position:relative;overflow:hidden}.method-visual:before,.method-visual:after{content:"";position:absolute;width:260px;height:260px;border:1px solid rgba(216,230,168,.2);border-radius:50%}.method-visual:after{width:190px;height:190px}.cbt-mark{font-size:64px;font-weight:800;letter-spacing:-5px;color:var(--lime);z-index:1;text-shadow:0 0 35px rgba(216,230,168,.2)}.method-copy h2{font-size:35px;line-height:1.5;margin:9px 0 15px}.method-copy p{color:#b7c5ba;font-size:14px;line-height:2.3}.method-points{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:25px}.method-point{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:12px;color:#d7e1d7}.method-point:before{content:"•";color:var(--lime);margin-left:8px}
+    .resume{background:#142421}.timeline{display:grid;grid-template-columns:1fr 1fr;gap:16px}.timeline-card{border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:17px;padding:23px;display:flex;gap:16px}.timeline-icon{flex:0 0 38px;width:38px;height:38px;border-radius:12px;background:rgba(216,230,168,.1);display:grid;place-items:center;color:var(--lime);font-size:16px}.timeline-card h3{font-size:14px;margin:0 0 5px}.timeline-card p{font-size:11px;color:#9fb0a3;margin:0;line-height:2}.contact-box{background:linear-gradient(115deg,#dce7c5,#b9d1bd);color:#18271f;border-radius:26px;padding:42px 46px;display:flex;justify-content:space-between;align-items:center;gap:25px;position:relative;overflow:hidden}.contact-box:after{content:"";position:absolute;width:300px;height:300px;border:1px solid rgba(30,58,43,.12);border-radius:50%;left:-110px;top:-170px;box-shadow:0 0 0 30px rgba(30,58,43,.035),0 0 0 60px rgba(30,58,43,.025)}.contact-box h2{font-size:28px;margin:0 0 5px}.contact-box p{font-size:12px;color:#52675a;margin:0}.contact-actions{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}.contact-box .btn{background:#172b23;color:#eff3e6}.contact-box .btn-outline{border-color:rgba(23,43,35,.28);color:#172b23}.contact-details{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:25px}.detail{border-bottom:1px solid var(--line);padding:14px 0}.detail small{display:block;color:#8fa095;font-size:10px}.detail strong{font-size:12px;font-weight:500;color:#d9e2d9}.detail a:hover{color:var(--lime)}footer{padding:30px 0 38px;border-top:1px solid var(--line);color:#819187;font-size:10px}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}.footer-name{color:#d4dfd4;font-size:12px;font-weight:600}
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}.reveal.show{opacity:1;transform:translateY(0)}.delay-1{transition-delay:.1s}.delay-2{transition-delay:.2s}.delay-3{transition-delay:.3s}@keyframes orbit{to{transform:rotate(360deg)}}@keyframes float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-13px) rotate(-3deg)}}
+    @media(max-width:850px){.navlinks{gap:15px}.hero{grid-template-columns:1fr .8fr;gap:15px}.hero-art{transform:scale(.85)}.about-grid,.method-grid{gap:35px}.services-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:650px){.wrap{width:min(100% - 34px,var(--max))}.nav{height:68px}.navlinks{display:none}.nav-cta{font-size:11px;padding:8px 12px}.hero{min-height:auto;grid-template-columns:1fr;padding:65px 0 55px;gap:4px}.hero h1{font-size:43px;letter-spacing:-1.5px}.hero-desc{font-size:14px}.hero-art{height:340px;transform:none;margin-top:0}.orbit{width:300px;height:300px}.art-core{width:210px;height:270px}.label-one{right:2px;top:35px}.label-two{left:0;bottom:28px}.trust{grid-template-columns:1fr 1fr;padding:18px 0}.trust-item{justify-content:flex-start;font-size:10px}.trust-item b{font-size:16px}.trust-item small{font-size:9px}section{padding:75px 0}.about-grid,.method-grid{grid-template-columns:1fr;gap:30px}.section-head{margin-bottom:28px}.services-grid{grid-template-columns:1fr 1fr;gap:9px}.service{padding:17px;min-height:180px}.service h3{font-size:14px;margin-top:14px}.service p{font-size:10px}.method-visual{min-height:260px;order:2}.method-copy h2{font-size:29px}.timeline{grid-template-columns:1fr}.contact-box{padding:30px 24px;align-items:flex-start;flex-direction:column}.contact-box h2{font-size:24px}.contact-details{grid-template-columns:1fr}.footer-inner{align-items:flex-start;flex-direction:column}}
+    @media(max-width:390px){.hero h1{font-size:37px}.services-grid{grid-template-columns:1fr}.service{min-height:150px}.method-points{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
   </style>
 </head>
 <body>
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#top">عباس سیمری<small>روان‌شناس و روان‌درمانگر CBT</small></a>
-    <nav aria-label="منوی اصلی">
-      <a href="#about">درباره من</a><a href="#services">حوزه‌های کاری</a><a href="#approach">رویکرد درمانی</a><a href="#contact">ارتباط و نوبت</a>
-    </nav>
-  </div>
-</header>
+<div class="grain" aria-hidden="true"></div>
+<header class="topbar"><div class="wrap nav">
+  <a class="brand" href="#top"><span class="brand-mark">ع</span><span>عباس سیمری<small>روان‌شناس و روان‌درمانگر CBT</small></span></a>
+  <nav class="navlinks" aria-label="منوی اصلی"><a href="#about">درباره من</a><a href="#services">حوزه‌های کاری</a><a href="#approach">رویکرد درمانی</a><a href="#credentials">سوابق</a><a href="#contact">ارتباط</a></nav>
+  <a class="nav-cta" href="https://nobat.ir/abbasseymari" target="_blank" rel="noopener">دریافت نوبت ↗</a>
+</div></header>
 <main id="top">
   <div class="wrap hero">
-    <div>
-      <span class="eyebrow">روان‌درمانی فردی بزرگسالان | آبادان</span>
-      <h1>فهم دقیق‌تر مسئله،<br>قدم‌به‌قدم به‌سوی تغییر</h1>
-      <p>درمان فضایی برای شناخت الگوهای فکری و رفتاری، بررسی تجربه‌های دشوار و تمرین راه‌های مؤثرتر برای مواجهه با مسائل زندگی است.</p>
-      <div class="actions">
-        <a class="btn" href="https://nobat.ir/abbasseymari" target="_blank" rel="noopener">دریافت نوبت</a>
-        <a class="btn alt" href="#about">آشنایی بیشتر</a>
-      </div>
+    <div class="hero-copy reveal show">
+      <span class="eyebrow">روان‌درمانی فردی بزرگسالان · آبادان</span>
+      <h1>تغییر از جایی<br>شروع می‌شود که<br><span>بهتر بفهمیم.</span></h1>
+      <p class="hero-desc">درمان فرصتی است برای دیدن دقیق‌تر آنچه تجربه می‌کنیم؛ شناخت الگوهای فکری و رفتاری و پیدا کردن راه‌هایی مؤثرتر برای روبه‌رو شدن با دشواری‌های زندگی.</p>
+      <div class="actions"><a class="btn" href="https://nobat.ir/abbasseymari" target="_blank" rel="noopener">دریافت نوبت <span>↗</span></a><a class="btn btn-outline" href="#about">آشنایی با من</a></div>
+      <div class="hero-meta"><span><i class="dot"></i> حضوری در آبادان</span><span><i class="dot"></i> امکان جلسات آنلاین</span></div>
     </div>
-    <div class="visual" aria-label="معرفی خدمات روان‌درمانی">
-      <div class="visual-card"><strong>عباس سیمری</strong><p>کارشناسی ارشد روان‌شناسی عمومی<br>روان‌درمانگر شناختی ـ رفتاری (CBT)</p></div>
+    <div class="hero-art reveal delay-2" aria-label="تصویرسازی انتزاعی با الهام از رشد و خودشناسی">
+      <div class="orbit"><i class="orbit-dot"></i></div>
+      <div class="art-core"><div class="art-lines"><svg viewBox="0 0 240 250" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M25 220C66 170 65 95 120 65C155 46 185 65 215 20" stroke="#eff2d8" stroke-width="1.5"/><path d="M15 235C68 194 88 137 126 112C161 88 187 104 224 68" stroke="#eff2d8" stroke-width="1" opacity=".65"/><path d="M48 250C75 205 111 181 151 165C180 153 204 160 231 139" stroke="#eff2d8" stroke-width="1" opacity=".45"/><circle cx="120" cy="65" r="5" fill="#eff2d8"/><circle cx="151" cy="165" r="4" fill="#eff2d8"/></svg></div></div>
+      <div class="floating-label label-one"><strong><span class="label-icon">✳</span>درمان شناختی‌رفتاری</strong>رویکردی ساختارمند و مبتنی بر شواهد</div>
+      <div class="floating-label label-two"><strong>عباس سیمری</strong>کارشناس ارشد روان‌شناسی عمومی</div>
     </div>
   </div>
-
-  <section id="about"><div class="wrap about">
-    <div><h2>درباره من</h2><p class="lead">من عباس سیمری، روان‌شناس و روان‌درمانگر CBT هستم. در جلسات درمان، تلاش می‌کنم مسئله هر فرد را با توجه به تجربه‌ها، شرایط و هدف‌های خودش بررسی کنیم و برای تغییر، مسیر مشخص و قابل پیگیری داشته باشیم.</p></div>
-    <div class="note"><p>جلسات به‌صورت فردی و برای افراد بزرگسال برگزار می‌شود. محرمانگی اطلاعات مراجعان، در چارچوب اصول حرفه‌ای و ضوابط قانونی، رعایت می‌شود.</p></div>
+  <div class="trust-strip"><div class="wrap trust">
+    <div class="trust-item"><b>۰۱</b><span>روان‌درمانی فردی<small>ویژه بزرگسالان</small></span></div>
+    <div class="trust-item"><b>۰۲</b><span>رویکرد CBT<small>شناختی‌رفتاری</small></span></div>
+    <div class="trust-item"><b>۰۳</b><span>جلسات حضوری<small>در شهر آبادان</small></span></div>
+    <div class="trust-item"><b>۰۴</b><span>جلسات آنلاین<small>با هماهنگی قبلی</small></span></div>
+  </div></div>
+  <section id="about"><div class="wrap about-grid">
+    <div class="about-copy reveal"><span class="kicker">درباره من / ABOUT</span><div class="section-head"><h2>درمان، یک مسیر مشترک برای فهم و تغییر</h2></div>
+      <p>من عباس سیمری، روان‌شناس و روان‌درمانگر شناختی‌رفتاری (CBT) هستم. در جلسات درمان تلاش می‌کنم مسئله هر فرد را با توجه به تجربه‌ها، شرایط و هدف‌های خودش بررسی کنیم و برای تغییر، مسیری روشن و قابل پیگیری داشته باشیم.</p>
+      <p>فعالیت حرفه‌ای من بر روان‌درمانی و مشاوره فردی بزرگسالان متمرکز است. در این مسیر، رابطه درمانی بر پایه احترام، همکاری و توجه به تفاوت‌های فردی شکل می‌گیرد.</p>
+      <div class="about-quote">قرار نیست همه‌چیز یک‌باره تغییر کند؛ مهم این است که مسئله را دقیق‌تر بشناسیم و قدم بعدی را آگاهانه انتخاب کنیم.</div>
+    </div>
+    <aside class="credential-panel reveal delay-2"><p class="credential-title">اطلاعات حرفه‌ای</p>
+      <div class="credential"><small>نام و نام خانوادگی</small><strong>عباس سیمری</strong></div>
+      <div class="credential"><small>تحصیلات</small><strong>کارشناسی ارشد روان‌شناسی عمومی</strong></div>
+      <div class="credential"><small>حوزه فعالیت</small><strong>روان‌درمانی فردی بزرگسالان</strong></div>
+      <div class="credential"><small>رویکرد درمانی</small><strong>درمان شناختی‌رفتاری (CBT)</strong></div>
+      <div class="credential"><small>شماره نظام روان‌شناسی</small><strong>۴۹۵۸۸</strong></div>
+      <div class="credential"><small>محل ارائه خدمات حضوری</small><strong>آبادان</strong></div>
+    </aside>
   </div></section>
-
-  <section id="services"><div class="wrap">
-    <h2>حوزه‌های کاری</h2><p class="lead">روان‌درمانی و مشاوره فردی برای بزرگسالان در زمینه‌های زیر:</p>
-    <div class="grid">
-      <article class="item"><h3>اضطراب و نگرانی</h3><p>اضطراب فراگیر، اضطراب اجتماعی، حملات پانیک و انواع ترس‌ها.</p></article>
-      <article class="item"><h3>افسردگی</h3><p>خلق پایین، بی‌انگیزگی، کاهش لذت و دشواری در انجام فعالیت‌های روزمره.</p></article>
-      <article class="item"><h3>وسواس فکری و عملی</h3><p>افکار مزاحم، تردیدهای تکرارشونده و رفتارهای اجباری.</p></article>
-      <article class="item"><h3>آسیب‌های روانی و تروما</h3><p>پردازش تجربه‌های آسیب‌زا و پیامدهای روان‌شناختی آن‌ها.</p></article>
-      <article class="item"><h3>مدیریت خشم</h3><p>شناخت محرک‌ها و تمرین شیوه‌های سالم‌تر تنظیم هیجان و واکنش.</p></article>
-      <article class="item"><h3>مهارت‌های زندگی</h3><p>تصمیم‌گیری، حل مسئله، جرئت‌مندی و مهارت درخواست کردن.</p></article>
+  <section class="services-section" id="services"><div class="wrap">
+    <div class="section-head reveal"><span class="kicker">AREAS OF WORK / حوزه‌های کاری</span><h2>در چه زمینه‌هایی می‌توانیم کار کنیم؟</h2><p>جلسات درمان و مشاوره فردی برای بزرگسالان، متناسب با مسئله و هدف‌های هر فرد.</p></div>
+    <div class="services-grid">
+      <article class="service reveal"><span class="service-num">01 / ANXIETY</span><h3>اضطراب و نگرانی</h3><p>اضطراب فراگیر، اضطراب اجتماعی، نگرانی‌های مداوم و دشواری در تحمل عدم‌قطعیت.</p></article>
+      <article class="service reveal delay-1"><span class="service-num">02 / PANIC & PHOBIA</span><h3>حملات پانیک و فوبیا</h3><p>ترس‌های شدید، حملات اضطرابی و اجتناب از موقعیت‌ها یا محرک‌های ترس‌آور.</p></article>
+      <article class="service reveal delay-2"><span class="service-num">03 / DEPRESSION</span><h3>افسردگی</h3><p>خلق پایین، بی‌انگیزگی، کاهش لذت و دشواری در انجام فعالیت‌های روزمره.</p></article>
+      <article class="service reveal"><span class="service-num">04 / OCD</span><h3>وسواس فکری و عملی</h3><p>افکار مزاحم، تردیدهای تکرارشونده و رفتارها یا آیین‌های اجباری.</p></article>
+      <article class="service reveal delay-1"><span class="service-num">05 / TRAUMA & GRIEF</span><h3>تروما و سوگ</h3><p>پرداختن به پیامدهای تجربه‌های آسیب‌زا و دشواری‌های سازگاری با فقدان.</p></article>
+      <article class="service reveal delay-2"><span class="service-num">06 / LIFE SKILLS</span><h3>مهارت‌های زندگی و مدیریت خشم</h3><p>تنظیم هیجان، تصمیم‌گیری، حل مسئله، جرئت‌مندی و مهارت درخواست کردن.</p></article>
     </div>
   </div></section>
-
-  <section id="approach"><div class="wrap">
-    <h2>رویکرد درمانی</h2><p class="lead">درمان شناختی ـ رفتاری (CBT) رویکردی ساختارمند و مبتنی بر شواهد است که ارتباط میان افکار، هیجان‌ها و رفتارها را بررسی می‌کند. در این رویکرد، درمانگر و مراجع با همکاری یکدیگر اهداف درمان را مشخص می‌کنند و مهارت‌ها و تمرین‌های متناسب با مسئله را به کار می‌گیرند.</p>
+  <section id="approach"><div class="wrap method-grid">
+    <div class="method-visual reveal"><div class="cbt-mark">CBT</div></div>
+    <div class="method-copy reveal delay-1"><span class="kicker">THERAPEUTIC APPROACH / رویکرد درمانی</span><h2>درمان شناختی‌رفتاری<br>(CBT) چیست؟</h2>
+      <p>درمان شناختی‌رفتاری رویکردی ساختارمند و مبتنی بر شواهد علمی است که ارتباط میان افکار، هیجان‌ها و رفتارها را بررسی می‌کند. در این رویکرد، درمانگر و مراجع با همکاری یکدیگر مسئله و هدف‌های درمان را مشخص می‌کنند و از مهارت‌ها و تمرین‌های متناسب با نیاز فرد کمک می‌گیرند.</p>
+      <div class="method-points"><div class="method-point">تعیین هدف‌های روشن</div><div class="method-point">همکاری درمانگر و مراجع</div><div class="method-point">بررسی الگوهای فکری</div><div class="method-point">تمرین مهارت‌های کاربردی</div></div>
+    </div>
   </div></section>
-
-  <section id="contact"><div class="wrap contact">
-    <div><h2>برای دریافت نوبت</h2><p class="lead" style="margin:0">برای مشاهده اطلاعات و هماهنگی جلسه، از صفحه نوبت‌دهی استفاده کنید.</p></div>
-    <div class="actions"><a class="btn" href="https://nobat.ir/abbasseymari" target="_blank" rel="noopener">صفحه نوبت‌دهی</a><a class="btn alt" href="https://www.instagram.com/seymari.psy/" target="_blank" rel="noopener">اینستاگرام</a></div>
+  <section class="resume" id="credentials"><div class="wrap">
+    <div class="section-head reveal"><span class="kicker">EDUCATION & EXPERIENCE / سوابق</span><h2>مسیر تحصیلی و حرفه‌ای</h2><p>بخشی از سوابق دانشگاهی، پژوهشی و دوره‌های تخصصی.</p></div>
+    <div class="timeline">
+      <article class="timeline-card reveal"><span class="timeline-icon">⌂</span><div><h3>کارشناسی ارشد روان‌شناسی عمومی</h3><p>دانشگاه گیلان ـ رشت</p></div></article>
+      <article class="timeline-card reveal delay-1"><span class="timeline-icon">⌘</span><div><h3>کارشناسی علوم سلولی و مولکولی</h3><p>دانشگاه گیلان ـ رشت</p></div></article>
+      <article class="timeline-card reveal delay-2"><span class="timeline-icon">✧</span><div><h3>دوره ۱۰۰ ساعته تربیت درمانگر حرفه‌ای CBT</h3><p>آموزش تخصصی درمان شناختی‌رفتاری</p></div></article>
+      <article class="timeline-card reveal"><span class="timeline-icon">✧</span><div><h3>دوره ۴۸ ساعته تربیت مربی مهارت‌های زندگی (TOT)</h3><p>آموزش مهارت‌های زندگی</p></div></article>
+      <article class="timeline-card reveal delay-1"><span class="timeline-icon">＋</span><div><h3>دوره‌های مداخله در سوگ و بحران خودکشی</h3><p>آموزش مداخلات مبتنی بر CBT</p></div></article>
+      <article class="timeline-card reveal delay-2"><span class="timeline-icon">◎</span><div><h3>سابقه فعالیت درمانی و پژوهشی</h3><p>۱.۵ سال دستیاری روان‌پزشک و ۲ سال فعالیت به‌عنوان مشاور در بهداری نیروی زمینی ارتش.</p></div></article>
+      <article class="timeline-card reveal"><span class="timeline-icon">⌁</span><div><h3>فعالیت پژوهشی</h3><p>انتشار مقاله علمی درباره ارتباط VNTR ژنی با اختلال بی‌توجهی در کودکان.</p></div></article>
+      <article class="timeline-card reveal delay-1"><span class="timeline-icon">◌</span><div><h3>آموزش‌های تکمیلی</h3><p>گذراندن دوره‌هایی در زمینه نوروساینس و ارزیابی‌های روان‌شناختی.</p></div></article>
+    </div>
+  </div></section>
+  <section id="contact"><div class="wrap">
+    <div class="contact-box reveal"><div><h2>برای شروع گفت‌وگو</h2><p>برای مشاهده زمان‌های قابل رزرو و هماهنگی جلسه اقدام کنید.</p></div><div class="contact-actions"><a class="btn" href="https://nobat.ir/abbasseymari" target="_blank" rel="noopener">دریافت نوبت اینترنتی ↗</a><a class="btn btn-outline" href="https://www.instagram.com/seymari.psy/" target="_blank" rel="noopener">اینستاگرام</a></div></div>
+    <div class="contact-details reveal delay-1">
+      <div class="detail"><small>نشانی مطب</small><strong>آبادان، محله امیری، خیابان کلیسا (زند)، ساختمان مرکز MRI پیام سلامتی، طبقه دوم، واحد ۱۳</strong></div>
+      <div class="detail"><small>تلفن تماس</small><strong><a href="tel:09981528573" dir="ltr">۰۹۹۸ ۱۵۲ ۸۵۷۳</a></strong></div>
+      <div class="detail"><small>نوع جلسات</small><strong>حضوری در آبادان و آنلاین</strong></div>
+      <div class="detail"><small>صفحه نوبت‌دهی</small><strong><a href="https://nobat.ir/abbasseymari" target="_blank" rel="noopener">مشاهده پروفایل و دریافت نوبت ↗</a></strong></div>
+    </div>
   </div></section>
 </main>
-<footer><div class="wrap">© <span id="year">2026</span> عباس سیمری | روان‌شناس و روان‌درمانگر CBT — آبادان</div></footer>
+<footer><div class="wrap footer-inner"><span class="footer-name">عباس سیمری | روان‌شناس و روان‌درمانگر CBT</span><span>© <span id="year">۲۰۲۶</span> تمامی حقوق محفوظ است.</span><a href="#top">بازگشت به بالا ↑</a></div></footer>
+<script>
+  document.getElementById('year').textContent = new Intl.NumberFormat('fa-IR').format(new Date().getFullYear());
+  const revealItems = document.querySelectorAll('.reveal:not(.show)');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('show'); obs.unobserve(entry.target); } });
+    }, {threshold: 0.12, rootMargin: '0px 0px -35px 0px'});
+    revealItems.forEach(item => observer.observe(item));
+  } else { revealItems.forEach(item => item.classList.add('show')); }
+</script>
 </body>
 </html>
