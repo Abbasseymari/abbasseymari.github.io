@@ -1,2 +1,7 @@
-# seymari
-Official personal website of Abbas Seymari, Psychologist and CBT Therapist in Abadan, Iran.
+# وب‌سایت عباس سیمری
+
+فایل‌های اولیه وب‌سایت شخصی برای انتشار با GitHub Pages.
+
+- دامنه: https://seymari.ir
+- فایل اصلی: `index.html`
+- دامنه سفارشی: `CNAME`
