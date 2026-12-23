@@ -73,19 +73,36 @@
       body{padding-bottom:78px}
     }
 
-    .instagram-section{padding:18px 0 88px}
-    .instagram-feature{display:flex;align-items:center;gap:25px;padding:30px 34px;border:1px solid rgba(216,230,168,.36);border-radius:23px;background:linear-gradient(110deg,rgba(216,230,168,.12),rgba(30,57,47,.88) 54%,rgba(24,43,37,.96));box-shadow:0 20px 55px rgba(0,0,0,.16);transition:transform .3s,border-color .3s,box-shadow .3s}
-    .instagram-feature:hover{transform:translateY(-5px);border-color:rgba(216,230,168,.72);box-shadow:0 25px 65px rgba(0,0,0,.24)}
-    .instagram-symbol{flex:0 0 72px;width:72px;height:72px;display:grid;place-items:center;border-radius:22px;background:linear-gradient(145deg,#d8e6a8,#a8c6b0);color:#17271f;box-shadow:0 10px 28px rgba(216,230,168,.16)}
-    .instagram-symbol svg{width:37px;height:37px}
-    .instagram-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
-    .instagram-kicker{font:700 11px 'MRT Poster','Vazir',sans-serif;color:var(--lime);letter-spacing:1px}
-    .instagram-copy strong{font:800 clamp(25px,3vw,36px) 'MRT Poster','Vazir',sans-serif;color:var(--cream);letter-spacing:.2px}
-    .instagram-caption{font-size:15px;color:#b9c8bd}
-    .instagram-action{margin-right:auto;display:inline-flex;align-items:center;gap:12px;padding:13px 18px;border:1px solid rgba(216,230,168,.45);border-radius:12px;color:var(--lime);font-size:14px;font-weight:700;white-space:nowrap;transition:.25s}
-    .instagram-feature:hover .instagram-action{background:var(--lime);color:#17241e}
-    .instagram-action b{font-size:19px}
-    @media(max-width:650px){.instagram-section{padding:5px 0 65px}.instagram-feature{padding:23px 20px;gap:15px;flex-wrap:wrap;border-radius:19px}.instagram-symbol{width:58px;height:58px;flex-basis:58px;border-radius:17px}.instagram-symbol svg{width:30px;height:30px}.instagram-copy strong{font-size:29px}.instagram-caption{font-size:14px;line-height:1.9}.instagram-action{width:100%;justify-content:center;margin:5px 0 0;font-size:14px}}
+    .instagram-section{padding:26px 0 92px}
+    .instagram-feature{
+      display:grid;grid-template-columns:78px minmax(0,1fr) auto;align-items:center;gap:24px;
+      padding:30px 34px;border:1px solid rgba(216,230,168,.24);border-radius:24px;
+      background:radial-gradient(ellipse at 8% 50%,rgba(216,230,168,.12),transparent 42%),linear-gradient(115deg,#203a30,#172b25 72%);
+      box-shadow:0 16px 42px rgba(0,0,0,.14);
+      transition:border-color .25s,box-shadow .25s,transform .25s
+    }
+    .instagram-feature:hover{transform:translateY(-3px);border-color:rgba(216,230,168,.55);box-shadow:0 21px 48px rgba(0,0,0,.2)}
+    .instagram-symbol{width:78px;height:78px;display:grid;place-items:center;border-radius:22px;background:linear-gradient(145deg,#d8e6a8,#a8c6b0);color:#17271f;box-shadow:0 8px 24px rgba(216,230,168,.13)}
+    .instagram-symbol svg{width:38px;height:38px}
+    .instagram-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
+    .instagram-kicker{font:700 12px 'Vazir',sans-serif;color:var(--lime)}
+    .instagram-copy strong{font:800 clamp(25px,3vw,35px) 'MRT Poster','Vazir',sans-serif;color:var(--cream);letter-spacing:.2px;line-height:1.45}
+    .instagram-caption{font-size:14px;line-height:1.9;color:#bdcbbf}
+    .instagram-action{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 17px;border:1px solid rgba(216,230,168,.42);border-radius:12px;color:var(--lime);font-size:13px;font-weight:700;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+    .instagram-feature:hover .instagram-action{background:var(--lime);border-color:var(--lime);color:#17241e}
+    .instagram-action b{font-size:18px}
+    @media(max-width:850px){.instagram-feature{grid-template-columns:68px minmax(0,1fr);gap:18px;padding:25px}.instagram-symbol{width:68px;height:68px}.instagram-action{grid-column:2;justify-self:start}}
+    @media(max-width:650px){
+      .instagram-section{padding:10px 0 68px}
+      .instagram-feature{grid-template-columns:54px minmax(0,1fr);gap:13px 15px;padding:21px 18px;border-radius:19px}
+      .instagram-symbol{width:54px;height:54px;border-radius:16px}
+      .instagram-symbol svg{width:29px;height:29px}
+      .instagram-copy{gap:3px}
+      .instagram-kicker{font-size:10px}
+      .instagram-copy strong{font-size:25px;line-height:1.4}
+      .instagram-caption{font-size:12px;line-height:1.8}
+      .instagram-action{grid-column:1/-1;justify-self:stretch;padding:11px 14px;font-size:13px;margin-top:3px}
+    }
     /* بهینه‌سازی اسکرول در موبایل */
     @media(max-width:650px){
       html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
