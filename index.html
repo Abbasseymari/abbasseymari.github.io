@@ -140,7 +140,21 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 .map-link{display:inline-block;margin-top:7px;color:var(--lime);font-size:13px;text-decoration:underline;text-underline-offset:4px}
-</style>
+
+    /* پرتره اصلی در بخش معرفی */
+    .hero-portrait-wrap{height:530px;isolation:isolate;overflow:visible}
+    .portrait-halo{position:absolute;width:min(88%,440px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 42%,rgba(185,214,194,.22),rgba(185,214,194,.07) 52%,transparent 72%);z-index:-2}
+    .portrait-ring{position:absolute;width:min(82%,410px);aspect-ratio:1;border:1px solid rgba(185,214,194,.2);border-radius:50%;box-shadow:0 0 0 22px rgba(185,214,194,.025),0 0 0 48px rgba(185,214,194,.018);z-index:-1}
+    .hero-portrait{display:block;position:relative;z-index:1;width:min(100%,440px);height:510px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 24px 34px rgba(0,0,0,.24))}
+    .portrait-caption{position:absolute;z-index:3;right:2px;bottom:30px;display:flex;align-items:center;gap:11px;padding:12px 17px;border:1px solid rgba(225,239,225,.16);border-radius:15px;background:rgba(25,48,42,.92);backdrop-filter:blur(14px);box-shadow:0 14px 36px rgba(0,0,0,.2)}
+    .portrait-caption-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:rgba(216,230,168,.14);color:var(--lime);font:20px 'IP Poster','Vazir',sans-serif}
+    .portrait-caption strong,.portrait-caption small{display:block}
+    .portrait-caption strong{font-size:13px;color:var(--cream)}
+    .portrait-caption small{font-size:10px;color:var(--muted)}
+    @media(max-width:850px){.hero-portrait-wrap{height:450px}.hero-portrait{height:440px}}
+    @media(max-width:650px){.hero-portrait-wrap{height:365px;margin-top:8px}.hero-portrait{height:355px;width:min(100%,340px)}.portrait-ring{width:280px}.portrait-halo{width:310px}.portrait-caption{right:0;bottom:13px;padding:9px 13px}.portrait-caption-mark{width:30px;height:30px}}
+
+  </style>
 <meta property="og:site_name" content="عباس سیمری">
 <meta property="og:locale" content="fa_IR">
 <meta property="og:url" content="https://seymari.ir/">
@@ -168,11 +182,11 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
       <div class="actions"><a class="btn" href="https://nobat.ir/abbasseymari" target="_blank" rel="noopener">دریافت نوبت <span>↗</span></a><a class="btn btn-outline" href="#about">آشنایی با من</a></div>
       <div class="hero-meta"><span><i class="dot"></i> حضوری در آبادان</span><span><i class="dot"></i> امکان جلسات آنلاین</span></div>
     </div>
-    <div class="hero-art reveal delay-2" aria-label="تصویرسازی انتزاعی با الهام از رشد و خودشناسی">
-      <div class="orbit"><i class="orbit-dot"></i></div>
-      <div class="art-core"><div class="art-lines"><svg viewBox="0 0 240 250" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M25 220C66 170 65 95 120 65C155 46 185 65 215 20" stroke="#eff2d8" stroke-width="1.5"/><path d="M15 235C68 194 88 137 126 112C161 88 187 104 224 68" stroke="#eff2d8" stroke-width="1" opacity=".65"/><path d="M48 250C75 205 111 181 151 165C180 153 204 160 231 139" stroke="#eff2d8" stroke-width="1" opacity=".45"/><circle cx="120" cy="65" r="5" fill="#eff2d8"/><circle cx="151" cy="165" r="4" fill="#eff2d8"/></svg></div></div>
-      <div class="floating-label label-one"><strong><span class="label-icon">✳</span>درمان شناختی‌رفتاری</strong>رویکردی ساختارمند و مبتنی بر شواهد</div>
-      <div class="floating-label label-two"><strong>عباس سیمری</strong>کارشناس ارشد روان‌شناسی عمومی</div>
+    <div class="hero-art hero-portrait-wrap reveal delay-2" aria-label="تصویر عباس سیمری">
+      <div class="portrait-halo" aria-hidden="true"></div>
+      <div class="portrait-ring" aria-hidden="true"></div>
+      <img class="hero-portrait" src="/assets/images/profile.png" alt="عباس سیمری، روان‌شناس و روان‌درمانگر شناختی‌رفتاری">
+      <div class="portrait-caption"><span class="portrait-caption-mark">ع</span><span><strong>عباس سیمری</strong><small>روان‌شناس و روان‌درمانگر CBT</small></span></div>
     </div>
   </div>
   <div class="trust-strip"><div class="wrap trust">
