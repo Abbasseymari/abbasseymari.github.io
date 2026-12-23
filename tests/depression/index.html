@@ -46,11 +46,34 @@ footer{border-top:1px solid var(--line);padding:23px 0;color:#91a196;font-size:1
 /* Typography system: IP Poster for headings, local Vazir for all body/interface text. */
 h1,h2,h3,h4,h5,h6{font-family:'IP Poster',Vazir,Tahoma,sans-serif!important}
 body,button,input,textarea,select{font-family:Vazir,Tahoma,sans-serif}
+
+/* دسترس‌پذیری و یکپارچگی تایپوگرافی */
+.skip-link{position:fixed;top:10px;right:10px;z-index:1000;transform:translateY(-160%);padding:10px 16px;border-radius:10px;background:var(--lime,#d8e6a8);color:#17241e;font:700 14px Vazir,Tahoma,sans-serif}
+.skip-link:focus{transform:translateY(0);outline:3px solid #fff;outline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--lime,#d8e6a8);outline-offset:4px}
+body *:not(h1):not(h2):not(h3):not(h4):not(h5):not(h6){font-family:Vazir,Tahoma,sans-serif!important}
+h1,h2,h3,h4,h5,h6{font-family:'IP Poster',Vazir,Tahoma,sans-serif!important}
+h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style>
+<meta property="og:site_name" content="عباس سیمری">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:url" content="https://seymari.ir/tests/depression/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="آزمون افسردگی | عباس سیمری">
+<meta name="twitter:description" content="پرسشنامه ۲۱ سؤالی خودسنجی نشانه‌های افسردگی؛ با نمایش نمره و راهنمای مراجعه به درمانگر.">
+<meta property="og:title" content="آزمون افسردگی | عباس سیمری">
+<meta property="og:description" content="پرسشنامه ۲۱ سؤالی خودسنجی نشانه‌های افسردگی؛ با نمایش نمره و راهنمای مراجعه به درمانگر.">
+<meta property="og:type" content="website">
+<link rel="preload" href="/assets/fonts/Vazir.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/assets/fonts/MRT_poster.ttf" as="font" type="font/ttf" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"آزمون افسردگی | عباس سیمری","description":"پرسشنامه ۲۱ سؤالی خودسنجی نشانه‌های افسردگی؛ با نمایش نمره و راهنمای مراجعه به درمانگر.","url":"https://seymari.ir/tests/depression/","inLanguage":"fa-IR","author":{"@id":"https://seymari.ir/#person"},"publisher":{"@id":"https://seymari.ir/#person"},"about":{"@type":"MedicalCondition","name":"افسردگی"}}</script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">پرش به محتوای اصلی</a>
 <header><div class="wrap top"><a class="brand" href="/">عباس سیمری<small>روان‌شناس و روان‌درمانگر CBT</small></a><a class="back" href="/">بازگشت به وب‌سایت ←</a></div></header>
-<main class="wrap">
+<main class="wrap" id="main-content">
 <section class="intro">
 <div class="eyebrow">خودسنجی سلامت روان</div>
 <h1>آزمون افسردگی</h1>
