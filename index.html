@@ -35,6 +35,14 @@
     .scroll-progress span{display:block;width:0;height:100%;background:var(--lime);box-shadow:0 0 12px rgba(216,230,168,.5);transform-origin:right}
     .service-reading,.method-reading{display:inline-flex;align-items:center;gap:8px;margin-top:17px;color:var(--lime);font-size:14px;font-weight:700;position:relative;z-index:2}
     .service-reading span,.method-reading span{transition:transform .25s}
+    .test-reading{display:flex;width:max-content;max-width:100%;margin:12px 0 0!important}
+    .free-tests-section{background:linear-gradient(180deg,#142421,#182b25)}
+    .free-test-card{display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:850px;padding:27px 30px;border:1px solid rgba(216,230,168,.24);border-radius:19px;background:linear-gradient(145deg,rgba(37,65,55,.82),rgba(25,47,41,.78))}
+    .free-test-card h3{font-size:21px;margin:9px 0}
+    .free-test-card p{font-size:14px;line-height:2;color:#b9c8bd;margin:0}
+    .free-test-link{flex:none;display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:11px;background:var(--lime);color:#17241e;font-size:13px;font-weight:700}
+    @media(max-width:650px){.free-test-card{align-items:flex-start;flex-direction:column;padding:22px}.free-test-card h3{font-size:19px}.free-test-link{width:100%}}
+
     .service-reading:hover span,.method-reading:hover span{transform:translateX(-5px)}
     .method-reading{padding:11px 16px;border:1px solid rgba(216,230,168,.28);border-radius:11px;background:rgba(216,230,168,.06)}
     .service:has(.service-reading){padding-bottom:25px}
@@ -167,11 +175,18 @@
     <div class="services-grid">
       <article class="service reveal"><span class="service-num">01 / ANXIETY</span><h3>اضطراب و نگرانی</h3><p>اضطراب فراگیر، اضطراب اجتماعی، نگرانی‌های مداوم و دشواری در تحمل عدم‌قطعیت.</p><a class="service-reading" href="/articles/gad/">مطالعه مقاله مرتبط: اضطراب فراگیر <span>←</span></a></article>
       <article class="service reveal delay-1"><span class="service-num">02 / PANIC & PHOBIA</span><h3>حملات پانیک و فوبیا</h3><p>ترس‌های شدید، حملات اضطرابی و اجتناب از موقعیت‌ها یا محرک‌های ترس‌آور.</p><a class="service-reading" href="/articles/panic/">مطالعه مقاله مرتبط: حمله پنیک <span>←</span></a></article>
-      <article class="service reveal delay-2"><span class="service-num">03 / DEPRESSION</span><h3>افسردگی</h3><p>خلق پایین، بی‌انگیزگی، کاهش لذت و دشواری در انجام فعالیت‌های روزمره.</p><a class="service-reading" href="/articles/depression/">مطالعه مقاله مرتبط: افسردگی <span>←</span></a><a class="service-reading" href="/tests/depression/" style="margin-right:16px">انجام آزمون خودسنجی افسردگی <span>←</span></a></article>
+      <article class="service reveal delay-2"><span class="service-num">03 / DEPRESSION</span><h3>افسردگی</h3><p>خلق پایین، بی‌انگیزگی، کاهش لذت و دشواری در انجام فعالیت‌های روزمره.</p><a class="service-reading" href="/articles/depression/">مطالعه مقاله مرتبط: افسردگی <span>←</span></a><a class="service-reading test-reading" href="/tests/depression/">انجام آزمون خودسنجی افسردگی <span>←</span></a></article>
       <article class="service reveal"><span class="service-num">04 / OCD</span><h3>وسواس فکری و عملی</h3><p>افکار مزاحم، تردیدهای تکرارشونده و رفتارها یا آیین‌های اجباری.</p></article>
       <article class="service reveal delay-1"><span class="service-num">05 / TRAUMA & GRIEF</span><h3>تروما و سوگ</h3><p>پرداختن به پیامدهای تجربه‌های آسیب‌زا و دشواری‌های سازگاری با فقدان.</p></article>
       <article class="service reveal delay-2"><span class="service-num">06 / LIFE SKILLS</span><h3>مهارت‌های زندگی و مدیریت خشم</h3><p>تنظیم هیجان، تصمیم‌گیری، حل مسئله، جرئت‌مندی و مهارت درخواست کردن.</p></article>
     </div>
+  </div></section>
+  <section class="free-tests-section" id="free-tests"><div class="wrap">
+    <div class="section-head reveal"><span class="kicker">SELF-ASSESSMENT / خودسنجی</span><h2>آزمون‌های رایگان</h2><p>با پاسخ دادن به پرسشنامه‌های خودسنجی، دید اولیه‌ای درباره وضعیت روان‌شناختی خود به دست آورید.</p></div>
+    <article class="free-test-card reveal">
+      <div><span class="service-num">01 / DEPRESSION</span><h3>آزمون خودسنجی افسردگی</h3><p>پرسشنامه‌ای برای بررسی اولیه نشانه‌های افسردگی و کمک به تصمیم‌گیری درباره مراجعه برای ارزیابی تخصصی. نتیجه به‌تنهایی تشخیص قطعی نیست.</p></div>
+      <a class="free-test-link" href="/tests/depression/">شروع آزمون رایگان <span> ←</span></a>
+    </article>
   </div></section>
   <section id="approach"><div class="wrap method-grid">
     <div class="method-visual reveal"><div class="cbt-mark">CBT</div></div>
