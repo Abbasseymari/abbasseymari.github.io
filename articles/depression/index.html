@@ -27,6 +27,16 @@
 /* Typography system: IP Poster for headings, local Vazir for all body/interface text. */
 h1,h2,h3,h4,h5,h6{font-family:'IP Poster',Vazir,Tahoma,sans-serif!important}
 body,button,input,textarea,select{font-family:Vazir,Tahoma,sans-serif}
+
+/* دسترس‌پذیری و یکپارچگی تایپوگرافی */
+.skip-link{position:fixed;top:10px;right:10px;z-index:1000;transform:translateY(-160%);padding:10px 16px;border-radius:10px;background:var(--lime,#d8e6a8);color:#17241e;font:700 14px Vazir,Tahoma,sans-serif}
+.skip-link:focus{transform:translateY(0);outline:3px solid #fff;outline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--lime,#d8e6a8);outline-offset:4px}
+body *:not(h1):not(h2):not(h3):not(h4):not(h5):not(h6){font-family:Vazir,Tahoma,sans-serif!important}
+h1,h2,h3,h4,h5,h6{font-family:'IP Poster',Vazir,Tahoma,sans-serif!important}
+h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style>
 <style>
 .content{text-align:justify;text-justify:inter-word}
@@ -49,10 +59,20 @@ body,button,input,textarea,select{font-family:Vazir,Tahoma,sans-serif}
 @media(max-width:650px){.flow-row{grid-template-columns:1fr}.flow-node{min-height:105px}.compare{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.flow-diagram:before,.flow-node,.flow-arrow{animation:none!important}}
 </style>
+<meta property="og:site_name" content="عباس سیمری">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:url" content="https://seymari.ir/articles/depression/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="افسردگی به زبان ساده؛ نشانه‌ها، علت‌ها و درمان | عباس سیمری">
+<meta name="twitter:description" content="افسردگی چیست و چه عواملی باعث ادامه آن می‌شوند؟ با نشانه‌ها، چرخه افسردگی، افکار منفی و درمان شناختی‌رفتاری آشنا شوید.">
+<link rel="preload" href="../../assets/fonts/Vazir.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../assets/fonts/MRT_poster.ttf" as="font" type="font/ttf" crossorigin>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"افسردگی به زبان ساده","name":"افسردگی به زبان ساده؛ نشانه‌ها، علت‌ها و درمان | عباس سیمری","description":"افسردگی چیست و چه عواملی باعث ادامه آن می‌شوند؟ با نشانه‌ها، چرخه افسردگی، افکار منفی و درمان شناختی‌رفتاری آشنا شوید.","inLanguage":"fa-IR","author":{"@id":"https://seymari.ir/#person"},"publisher":{"@id":"https://seymari.ir/#person"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://seymari.ir/articles/depression/"},"articleSection":"افسردگی و درمان شناختی‌رفتاری","isAccessibleForFree":true},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"صفحه اصلی","item":"https://seymari.ir/"},{"@type":"ListItem","position":2,"name":"مقالات","item":"https://seymari.ir/articles/"},{"@type":"ListItem","position":3,"name":"افسردگی به زبان ساده","item":"https://seymari.ir/articles/depression/"}]}]</script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">پرش به محتوای اصلی</a>
 <header class="top"><div class="wrap nav"><a class="brand" href="/">عباس سیمری<small>روان‌شناس و روان‌درمانگر CBT</small></a><a class="back" href="/articles/">← بازگشت به مقالات</a></div></header>
-<main class="wrap">
+<main class="wrap" id="main-content">
 <header class="hero">
 <div class="eyebrow">راهنمای روان‌شناختی · افسردگی</div>
 <h1>افسردگی به زبان ساده</h1>
@@ -223,9 +243,9 @@ body,button,input,textarea,select{font-family:Vazir,Tahoma,sans-serif}
 <p class="disclaimer">این مقاله با هدف آموزش و افزایش آگاهی روان‌شناختی تهیه شده است و جایگزین ارزیابی، تشخیص یا درمان فردی نیست. در صورت تداوم نشانه‌ها، اختلال در عملکرد یا وجود افکار خودکشی، از متخصص سلامت روان یا خدمات فوریت‌های پزشکی کمک بگیرید.</p>
 <div class="author"><div><strong>عباس سیمری</strong><p>روان‌شناس و روان‌درمانگر شناختی‌رفتاری (CBT) · آبادان</p></div><a href="https://nobat.ir/abbasseymari" target="_blank" rel="noopener">اطلاعات و نوبت‌دهی ↗</a></div>
 </article>
-<aside class="toc"><h2>در این مقاله می‌خوانید</h2><ol>
+<nav class="toc" aria-label="فهرست مطالب"><h2>در این مقاله می‌خوانید</h2><ol>
 <li><a href="#s1">افسردگی چیست؟</a></li><li><a href="#s2">چه کسانی ممکن است دچار شوند؟</a></li><li><a href="#s3">دلایل افسردگی</a></li><li><a href="#s4">رفتارها و چرخه افسردگی</a></li><li><a href="#s5">افکار و افسردگی</a></li><li><a href="#s6">درمان شناختی‌رفتاری</a></li><li><a href="#s7">جلسات درمان</a></li><li><a href="#s8">اثربخشی درمان</a></li><li><a href="#s9">درمان دارویی</a></li><li><a href="#s10">نقش شما در درمان</a></li><li><a href="#s11">درمان‌پذیری</a></li><li><a href="#s12">نکته پایانی</a></li>
-</ol></aside>
+</ol></nav>
 </div>
 </main>
 <footer class="foot"><div class="wrap footin"><span>عباس سیمری | روان‌شناس و روان‌درمانگر CBT</span><span>© ۲۰۲۶ · <a href="/">صفحه اصلی</a> · <a href="/articles/">مقالات</a></span></div></footer>
