@@ -1,0 +1,28 @@
+{
+  "id": "/",
+  "name": "عباس سیمری | روان‌درمانگر CBT",
+  "short_name": "عباس سیمری",
+  "description": "وب‌سایت رسمی عباس سیمری؛ معرفی خدمات روان‌درمانی فردی مبتنی بر CBT، مطالب آموزشی و دریافت نوبت.",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#101d1b",
+  "theme_color": "#101d1b",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/assets/icons/pwa/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/pwa/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
