@@ -86,6 +86,18 @@
     .instagram-feature:hover .instagram-action{background:var(--lime);color:#17241e}
     .instagram-action b{font-size:19px}
     @media(max-width:650px){.instagram-section{padding:5px 0 65px}.instagram-feature{padding:23px 20px;gap:15px;flex-wrap:wrap;border-radius:19px}.instagram-symbol{width:58px;height:58px;flex-basis:58px;border-radius:17px}.instagram-symbol svg{width:30px;height:30px}.instagram-copy strong{font-size:29px}.instagram-caption{font-size:14px;line-height:1.9}.instagram-action{width:100%;justify-content:center;margin:5px 0 0;font-size:14px}}
+    /* بهینه‌سازی اسکرول در موبایل */
+    @media(max-width:650px){
+      html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
+      .grain{display:none}
+      .topbar{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(16,29,27,.96)}
+      .hero:before{display:none}
+      .hero-art{max-width:100%;overflow:hidden}
+      .orbit,.art-core{animation:none}
+      .service,.timeline-card,.credential-panel,.contact-box{will-change:auto}
+      .reveal,.reveal.show{transform:none;transition:opacity .3s ease}
+      .scroll-progress{display:none}
+    }
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
   </style>
 </head>
@@ -205,9 +217,11 @@
   const topButton = document.querySelector('.back-to-top');
   let ticking = false;
   const updateScrollUI = () => {
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    const percent = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
-    if (progress) progress.style.width = percent + '%';
+    if (progress && window.innerWidth > 650) {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+      progress.style.width = percent + '%';
+    }
     if (topButton) topButton.classList.toggle('visible', window.scrollY > 520);
     ticking = false;
   };
