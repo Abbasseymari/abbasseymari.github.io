@@ -156,18 +156,44 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
 
   
 
-    /* Service illustrations: cohesive editorial image treatment */
-    .service{padding:18px 18px 22px;min-height:0;display:flex;flex-direction:column;align-items:stretch}
-    .service-media{position:relative;width:100%;aspect-ratio:1.62/1;margin:0 0 19px;overflow:hidden;border-radius:13px;background:#e8e8d9;isolation:isolate}
-    .service-media:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(180deg,transparent,rgba(16,29,27,.13));pointer-events:none}
-    .service-media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .45s ease;filter:saturate(.91)}
-    .service:hover .service-media img{transform:scale(1.045);filter:saturate(1)}
-    .service h3{margin:12px 0 8px;line-height:1.65}
-    .service p{flex:1}
-    .service-reading{align-self:flex-start}
-    @media(max-width:850px){.service{padding:15px 15px 19px}.service-media{margin-bottom:16px;aspect-ratio:1.48/1}.service h3{font-size:19px}}
-    @media(max-width:650px){.service{padding:17px 17px 20px}.service-media{aspect-ratio:2.05/1;margin-bottom:16px}.service h3{font-size:20px;margin-top:10px}}
-    @media(max-width:390px){.service-media{aspect-ratio:1.9/1}}
+    /* Service cards: preserve the complete square illustrations */
+    .services-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .service{display:flex;flex-direction:row;align-items:center;gap:20px;padding:20px;min-height:0}
+    .service-media{position:relative;flex:0 0 158px;width:158px;aspect-ratio:1/1;margin:0;overflow:hidden;border-radius:15px;background:#eeeade;isolation:isolate}
+    .service-media img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;transition:transform .35s ease;filter:saturate(.96)}
+    .service:hover .service-media img{transform:scale(1.025)}
+    .service-copy{display:flex;flex:1;min-width:0;min-height:158px;flex-direction:column;align-items:flex-start;justify-content:center}
+    .service-num{font-size:10px;line-height:1.7;color:var(--lime);opacity:.85}
+    .service h3{font-size:20px;line-height:1.6;margin:7px 0}
+    .service p{font-size:14px;line-height:1.95;color:#b9c8bd;margin:0}
+    .service-reading{align-self:flex-start;margin-top:10px;font-size:12px;line-height:1.8}
+    .service:has(.service-reading){padding-bottom:20px}
+    @media(max-width:850px){
+      .services-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+      .service{gap:14px;padding:15px}
+      .service-media{flex-basis:112px;width:112px;border-radius:12px}
+      .service-copy{min-height:112px}
+      .service h3{font-size:17px}
+      .service p{font-size:12px;line-height:1.85}
+      .service-reading{font-size:11px;margin-top:8px}
+    }
+    @media(max-width:650px){
+      .services-grid{grid-template-columns:1fr;gap:12px}
+      .service{gap:17px;padding:16px}
+      .service-media{flex-basis:124px;width:124px}
+      .service-copy{min-height:124px}
+      .service h3{font-size:19px;margin:6px 0}
+      .service p{font-size:14px;line-height:2}
+      .service-reading{font-size:12px}
+    }
+    @media(max-width:390px){
+      .service{gap:12px;padding:13px}
+      .service-media{flex-basis:104px;width:104px}
+      .service-copy{min-height:104px}
+      .service h3{font-size:17px}
+      .service p{font-size:12px}
+      .service-reading{font-size:10px}
+    }
 
   </style>
 <meta property="og:site_name" content="عباس سیمری">
@@ -228,12 +254,12 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
   <section class="services-section" id="services"><div class="wrap">
     <div class="section-head reveal"><span class="kicker">AREAS OF WORK / حوزه‌های کاری</span><h2>در چه زمینه‌هایی می‌توانیم کار کنیم؟</h2><p>جلسات درمان و مشاوره فردی برای بزرگسالان، متناسب با مسئله و هدف‌های هر فرد.</p></div>
     <div class="services-grid">
-      <article class="service reveal"><div class="service-media"><img src="/assets/images/anxiety.webp" alt="" loading="lazy" decoding="async"></div><span class="service-num">01 / ANXIETY</span><h3>اضطراب و نگرانی</h3><p>اضطراب فراگیر، اضطراب اجتماعی، نگرانی‌های مداوم و دشواری در تحمل عدم‌قطعیت.</p><a class="service-reading" href="/articles/gad/">مطالعه مقاله مرتبط: اضطراب فراگیر <span>←</span></a></article>
-      <article class="service reveal delay-1"><div class="service-media"><img src="/assets/images/panic-phobia.webp" alt="" loading="lazy" decoding="async"></div><span class="service-num">02 / PANIC & PHOBIA</span><h3>حملات پانیک و فوبیا</h3><p>ترس‌های شدید، حملات اضطرابی و اجتناب از موقعیت‌ها یا محرک‌های ترس‌آور.</p><a class="service-reading" href="/articles/panic/">مطالعه مقاله مرتبط: حمله پنیک <span>←</span></a></article>
-      <article class="service reveal delay-2"><div class="service-media"><img src="/assets/images/depression.webp" alt="" loading="lazy" decoding="async"></div><span class="service-num">03 / DEPRESSION</span><h3>افسردگی</h3><p>خلق پایین، بی‌انگیزگی، کاهش لذت و دشواری در انجام فعالیت‌های روزمره.</p><a class="service-reading" href="/articles/depression/">مطالعه مقاله مرتبط: افسردگی <span>←</span></a><a class="service-reading test-reading" href="/tests/depression/">انجام آزمون خودسنجی افسردگی <span>←</span></a></article>
-      <article class="service reveal"><div class="service-media"><img src="/assets/images/ocd.webp" alt="" loading="lazy" decoding="async"></div><span class="service-num">04 / OCD</span><h3>وسواس فکری و عملی</h3><p>افکار مزاحم، تردیدهای تکرارشونده و رفتارها یا آیین‌های اجباری.</p></article>
-      <article class="service reveal delay-1"><div class="service-media"><img src="/assets/images/trauma-grief.webp" alt="" loading="lazy" decoding="async"></div><span class="service-num">05 / TRAUMA & GRIEF</span><h3>تروما و سوگ</h3><p>پرداختن به پیامدهای تجربه‌های آسیب‌زا و دشواری‌های سازگاری با فقدان.</p></article>
-      <article class="service reveal delay-2"><div class="service-media"><img src="/assets/images/life-skills.webp" alt="" loading="lazy" decoding="async"></div><span class="service-num">06 / LIFE SKILLS</span><h3>مهارت‌های زندگی و مدیریت خشم</h3><p>تنظیم هیجان، تصمیم‌گیری، حل مسئله، جرئت‌مندی و مهارت درخواست کردن.</p></article>
+      <article class="service reveal"><div class="service-media"><img src="/assets/images/anxiety.webp" alt="" loading="lazy" decoding="async"></div><div class="service-copy"><span class="service-num">01 / ANXIETY</span><h3>اضطراب و نگرانی</h3><p>اضطراب فراگیر، اضطراب اجتماعی، نگرانی‌های مداوم و دشواری در تحمل عدم‌قطعیت.</p><a class="service-reading" href="/articles/gad/">مطالعه مقاله مرتبط: اضطراب فراگیر <span>←</span></a></div></article>
+      <article class="service reveal delay-1"><div class="service-media"><img src="/assets/images/panic-phobia.webp" alt="" loading="lazy" decoding="async"></div><div class="service-copy"><span class="service-num">02 / PANIC & PHOBIA</span><h3>حملات پانیک و فوبیا</h3><p>ترس‌های شدید، حملات اضطرابی و اجتناب از موقعیت‌ها یا محرک‌های ترس‌آور.</p><a class="service-reading" href="/articles/panic/">مطالعه مقاله مرتبط: حمله پنیک <span>←</span></a></div></article>
+      <article class="service reveal delay-2"><div class="service-media"><img src="/assets/images/depression.webp" alt="" loading="lazy" decoding="async"></div><div class="service-copy"><span class="service-num">03 / DEPRESSION</span><h3>افسردگی</h3><p>خلق پایین، بی‌انگیزگی، کاهش لذت و دشواری در انجام فعالیت‌های روزمره.</p><a class="service-reading" href="/articles/depression/">مطالعه مقاله مرتبط: افسردگی <span>←</span></a><a class="service-reading test-reading" href="/tests/depression/">انجام آزمون خودسنجی افسردگی <span>←</span></a></div></article>
+      <article class="service reveal"><div class="service-media"><img src="/assets/images/ocd.webp" alt="" loading="lazy" decoding="async"></div><div class="service-copy"><span class="service-num">04 / OCD</span><h3>وسواس فکری و عملی</h3><p>افکار مزاحم، تردیدهای تکرارشونده و رفتارها یا آیین‌های اجباری.</p></div></article>
+      <article class="service reveal delay-1"><div class="service-media"><img src="/assets/images/trauma-grief.webp" alt="" loading="lazy" decoding="async"></div><div class="service-copy"><span class="service-num">05 / TRAUMA & GRIEF</span><h3>تروما و سوگ</h3><p>پرداختن به پیامدهای تجربه‌های آسیب‌زا و دشواری‌های سازگاری با فقدان.</p></div></article>
+      <article class="service reveal delay-2"><div class="service-media"><img src="/assets/images/life-skills.webp" alt="" loading="lazy" decoding="async"></div><div class="service-copy"><span class="service-num">06 / LIFE SKILLS</span><h3>مهارت‌های زندگی و مدیریت خشم</h3><p>تنظیم هیجان، تصمیم‌گیری، حل مسئله، جرئت‌مندی و مهارت درخواست کردن.</p></div></article>
     </div>
   </div></section>
   <section class="free-tests-section" id="free-tests"><div class="wrap">
