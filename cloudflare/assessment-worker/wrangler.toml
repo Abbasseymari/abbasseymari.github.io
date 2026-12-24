@@ -7,3 +7,6 @@ binding = "AI"
 
 [vars]
 MODEL = "@cf/google/gemma-4-26b-a4b-it"
+
+# Rate Limiting binding با نام RATE_LIMITER از تنظیمات Cloudflare Worker
+# متصل می‌شود. در محیط Production و Preview هر دو باید تنظیم شود.
