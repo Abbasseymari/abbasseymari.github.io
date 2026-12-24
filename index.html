@@ -13,6 +13,7 @@
   <meta property="og:description" content="روان‌درمانی فردی بزرگسالان؛ حضوری در آبادان و آنلاین.">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://seymari.ir/">
+  <link rel="preload" as="image" href="/assets/images/profile.png" fetchpriority="high">
   <title>روانشناسی سیمری | عباس سیمری، روان‌شناس و روان‌درمانگر CBT</title>
   <style>
     @font-face{font-family:'Vazir';src:url('./assets/fonts/Vazir.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
@@ -276,7 +277,14 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
 }
 @media(prefers-reduced-motion:reduce){.clinic-slide,.clinic-arrow,.clinic-dot{transition:none!important}.clinic-track{scroll-behavior:auto}}
 
-</style>
+
+    /* Performance: reduce continuous GPU/compositing work */
+    .grain{display:none!important}
+    .topbar,.floating-label{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+    .topbar{background:rgba(16,29,27,.97)}
+    .service,.timeline-card,.credential-panel,.contact-box{will-change:auto}
+    .orbit{animation:none}
+  </style>
 <meta property="og:site_name" content="روانشناسی سیمری">
 <meta property="og:locale" content="fa_IR">
 <meta property="og:url" content="https://seymari.ir/">
@@ -307,7 +315,7 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
     <div class="hero-art hero-portrait-wrap reveal delay-2" aria-label="تصویر عباس سیمری">
       <div class="portrait-halo" aria-hidden="true"></div>
       <div class="portrait-ring" aria-hidden="true"></div>
-      <img class="hero-portrait" src="/assets/images/profile.png" alt="عباس سیمری، روان‌شناس و روان‌درمانگر شناختی‌رفتاری">
+      <img class="hero-portrait" fetchpriority="high" decoding="async" src="/assets/images/profile.png" alt="عباس سیمری، روان‌شناس و روان‌درمانگر شناختی‌رفتاری">
       <div class="portrait-caption"><span class="portrait-caption-mark">ع</span><span><strong>عباس سیمری</strong><small>روان‌شناس و روان‌درمانگر CBT</small></span></div>
     </div>
   </div>
