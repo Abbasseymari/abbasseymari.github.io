@@ -22,3 +22,6 @@ jobs:
       - name: Run assessment module tests
         working-directory: cloudflare/assessment-worker
         run: npm test
+      - name: Validate Wrangler configuration and Worker bundle
+        working-directory: cloudflare/assessment-worker
+        run: npx --yes wrangler@4.174.0 deploy --dry-run
