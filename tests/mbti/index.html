@@ -40,7 +40,7 @@ body,button,input{font-family:Vazir,Tahoma,sans-serif}h1,h2,h3,h4{font-family:'I
 <div class="eyebrow">خودشناسی و شناخت ترجیحات فردی</div>
 <h1>پرسشنامه تیپ شخصیتی</h1>
 <p>این پرسشنامه ۸۷ سؤال دارد و چهار بُعد از ترجیحات شما را بررسی می‌کند: شیوه تعامل با جهان، دریافت اطلاعات، تصمیم‌گیری و سازمان‌دهی زندگی. زمان تقریبی پاسخ‌گویی ۱۵ تا ۲۵ دقیقه است.</p>
-<div class="notice"><strong>پیش از شروع:</strong> پاسخ درست یا غلطی وجود ندارد. هر بار فقط گزینه‌ای را انتخاب کنید که در بیشتر موقعیت‌های معمول، به شما نزدیک‌تر است؛ نه آنچه فکر می‌کنید بهتر یا مطلوب‌تر است. این نسخه، فرم ۸۷ سؤالی موجود در منبع بارگذاری‌شده است و نسخه رسمی یا هنجاریابی‌شده MBTI محسوب نمی‌شود. نتیجه برای خودشناسی است، نه تشخیص روان‌شناختی یا تعیین قطعی شغل.</div>
+<div class="notice"><strong>پیش از شروع:</strong> پاسخ درست یا غلطی وجود ندارد. هر بار فقط گزینه‌ای را انتخاب کنید که در بیشتر موقعیت‌های معمول، به شما نزدیک‌تر است؛ نه آنچه فکر می‌کنید بهتر یا مطلوب‌تر است. این نسخه، فرم ۸۷ سؤالی موجود در منبع بارگذاری‌شده است و نسخه رسمی یا هنجاریابی‌شده MBTI محسوب نمی‌شود. در نسخه اسکن‌شده، گزینه دوم سؤال ۵۰ درج نشده بود؛ متن آن با توجه به تقابل معنایی سؤال بازسازی شده است. نتیجه برای خودشناسی است، نه تشخیص روان‌شناختی یا تعیین قطعی شغل.</div>
 </section>
 <section class="quiz" id="quiz" aria-live="polite">
 <div class="quiz-head"><span id="stepLabel">سؤال ۱ از ۸۷</span><strong id="percentLabel">۰٪ تکمیل‌شده</strong></div>
@@ -99,7 +99,7 @@ function makeSVG(profile){
   const add=(tag,attrs,parent=svg)=>{const el=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,String(v)));parent.append(el);return el;};
   const cx=160,cy=145,r=94,angles=[-90,0,90,180];
   [25,50,75,100].forEach(p=>{const rr=r*p/100;const pts=angles.map(a=>{const rad=a*Math.PI/180;return (cx+rr*Math.cos(rad))+","+(cy+rr*Math.sin(rad));}).join(" ");add("polygon",{points:pts,fill:"none",stroke:"rgba(220,235,220,.17)","stroke-width":1});});
-  const values=profile.map((p,i)=>Math.min(100,Math.max(8,Math.round(p.gap/(AXES[i].letters[0]==="E"?50:48)*100))));
+  const values=profile.map((p,i)=>Math.min(100,Math.max(8,Math.round(p.gap/([50,38,48,38][i])*100))));
   const pts=values.map((v,i)=>{const rad=angles[i]*Math.PI/180;return (cx+r*v/100*Math.cos(rad))+","+(cy+r*v/100*Math.sin(rad));}).join(" ");
   angles.forEach((a,i)=>{const rad=a*Math.PI/180;add("line",{x1:cx,y1:cy,x2:cx+r*Math.cos(rad),y2:cy+r*Math.sin(rad),stroke:"rgba(220,235,220,.18)"});});
   add("polygon",{points:pts,fill:"rgba(216,230,168,.18)",stroke:"#d8e6a8","stroke-width":2.5});
