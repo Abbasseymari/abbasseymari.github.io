@@ -337,6 +337,12 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
     .profile-record p:last-child{margin-bottom:0}
     .profile-record p strong{display:block;font-weight:600}
     .profile-record p small{display:block;color:#9fb1a4;font-size:11px;line-height:1.8}
+    .research-title{display:block;margin-top:7px;color:#c5d2c8;font-size:11px;line-height:1.8;text-align:left;direction:ltr;overflow-wrap:anywhere}
+    .research-links{display:flex;align-items:flex-start;gap:17px;margin-top:13px;direction:ltr}
+    .research-link{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:58px;color:#dce7d9;text-decoration:none;font-size:10px;line-height:1.4;transition:transform .2s ease,color .2s ease}
+    .research-link:hover{transform:translateY(-2px);color:var(--lime)}
+    .research-link img{display:block;width:48px;height:48px;border-radius:50%;object-fit:contain;background:#fff;box-shadow:0 3px 12px rgba(0,0,0,.18)}
+
     .profile-quote{margin:17px 0 0;padding:12px 17px;border-right:2px solid var(--lime);color:#cbd8cc;font-size:13px;line-height:2;background:rgba(255,255,255,.018);border-radius:0 10px 10px 0}
     @media(max-width:850px){.profile-layout{grid-template-columns:1fr}.profile-intro{min-height:0}.profile-records{grid-template-columns:1fr 1fr}}
     @media(max-width:650px){.profile-section{padding:65px 0}.profile-heading{margin-bottom:22px}.profile-heading h2{font-size:28px}.profile-intro{padding:21px}.profile-intro h3{font-size:23px}.profile-records{grid-template-columns:1fr;gap:9px}.profile-record{padding:15px}.profile-license{align-items:flex-start;flex-direction:column;gap:4px}.profile-quote{font-size:12px}}
@@ -464,7 +470,7 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
           </article>
           <article class="profile-record reveal delay-2">
             <span class="profile-record-icon" aria-hidden="true">04</span>
-            <div><h3>فعالیت پژوهشی</h3><p><strong>پژوهش بین‌رشته‌ای در ژنتیک و روان‌پزشکی</strong><small>انتشار مقاله علمی درباره ارتباط VNTR ژنی با اختلال بی‌توجهی در کودکان</small></p></div>
+            <div><h3>فعالیت پژوهشی</h3><p><strong>پژوهش بین‌رشته‌ای در ژنتیک و روان‌پزشکی</strong><small>انتشار مقاله علمی درباره ارتباط VNTR ژنی با اختلال بی‌توجهی در کودکان</small><span class="research-title" lang="en" dir="ltr">The Relationship between Gene SLC6A3 Variable Number of Tandem Repeat (VNTR) and Attention-Deficit/Hyperactivity Disorder</span></p><div class="research-links" aria-label="پیوندهای مقاله"><a class="research-link" href="https://scholar.google.com/citations?user=l8RMZbwAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><img src="assets/icons/social/google-scholar.svg" alt=""><span>Google Scholar</span></a><a class="research-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10896761/" target="_blank" rel="noopener noreferrer" aria-label="PubMed Central"><img src="assets/icons/social/pubmed.svg" alt=""><span>PubMed</span></a></div></div>
           </article>
         </div>
       </div>
