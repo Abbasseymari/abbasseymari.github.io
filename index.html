@@ -285,7 +285,30 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
     .topbar{background:rgba(16,29,27,.97)}
     .service,.timeline-card,.credential-panel,.contact-box{will-change:auto}
     .orbit{animation:none}
-  </style>
+  
+    /* شماره تماس و پیام‌رسان‌ها */
+    .contact-phone-social{padding-bottom:18px}
+    .contact-phone-number{display:block;margin-top:3px;font-size:clamp(21px,2.1vw,25px)!important;font-weight:700!important;letter-spacing:.3px}
+    .contact-phone-number a{color:var(--cream);direction:ltr;display:inline-block}
+    .messenger-links{margin-top:19px}
+    .messenger-heading{display:block;margin-bottom:12px;color:#d9e2d9;font-size:13px;font-weight:500}
+    .messenger-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;max-width:440px}
+    .messenger-link{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;color:#d9e2d9;font-size:12px;transition:transform .2s ease,color .2s ease}
+    .messenger-link:hover{transform:translateY(-3px);color:var(--lime)}
+    .messenger-icon{width:58px;height:58px;display:grid;place-items:center;background:#fff;border:1px solid rgba(255,255,255,.75);border-radius:15px;box-shadow:0 5px 16px rgba(0,0,0,.13)}
+    .messenger-icon img{display:block;width:34px;height:34px;object-fit:contain}
+    @media(max-width:650px){
+      .contact-phone-number{font-size:24px!important}
+      .messenger-grid{max-width:100%;gap:9px}
+      .messenger-icon{width:56px;height:56px;border-radius:14px}
+      .messenger-link{font-size:12px}
+    }
+    @media(max-width:390px){
+      .messenger-grid{gap:6px}
+      .messenger-icon{width:50px;height:50px}
+      .messenger-icon img{width:30px;height:30px}
+    }
+</style>
 <meta property="og:site_name" content="روانشناسی سیمری">
 <meta property="og:locale" content="fa_IR">
 <meta property="og:url" content="https://seymari.ir/">
@@ -449,7 +472,31 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
     <div class="contact-box reveal"><div><h2>برای شروع گفت‌وگو</h2><p>برای مشاهده زمان‌های قابل رزرو و هماهنگی جلسه اقدام کنید.</p></div><div class="contact-actions"><a class="btn" href="https://nobat.ir/abbasseymari" target="_blank" rel="noopener">دریافت نوبت اینترنتی ↗</a><a class="btn btn-outline" href="https://www.instagram.com/seymari.psy/" target="_blank" rel="noopener">اینستاگرام</a></div></div>
     <div class="contact-details reveal delay-1">
       <div class="detail"><small>نشانی مطب</small><strong>آبادان، محله امیری، خیابان کلیسا (زند)، ساختمان مرکز MRI پیام سلامتی، طبقه دوم، واحد ۱۳</strong><div class="map-navigation"><span class="map-navigation-title">مسیریابی با اپلیکیشن دلخواه</span><div class="map-options"><a class="map-option google" href="https://maps.app.goo.gl/8QcFgEaXkqag8ZvB8" target="_blank" rel="noopener noreferrer" aria-label="مسیریابی مطب با گوگل مپ"><img src="/assets/icons/navigation/google-maps.svg" alt="" aria-hidden="true"><span>گوگل‌مپ</span></a><a class="map-option neshan" href="https://nshn.ir/2f_bPvc725aeUo" target="_blank" rel="noopener noreferrer" aria-label="مسیریابی مطب با نشان"><img src="/assets/icons/navigation/neshan.svg" alt="" aria-hidden="true"><span>نشان</span></a><a class="map-option balad" href="https://balad.ir/p/6A8EU5Qx87mzGx" target="_blank" rel="noopener noreferrer" aria-label="مسیریابی مطب با بلد"><img src="/assets/icons/navigation/balad.svg" alt="" aria-hidden="true"><span>بلد</span></a></div></div></div>
-      <div class="detail"><small>تلفن تماس</small><strong><a href="tel:09981528573" dir="ltr">۰۹۹۸ ۱۵۲ ۸۵۷۳</a></strong></div>
+      <div class="detail contact-phone-social">
+        <small>تلفن تماس</small>
+        <strong class="contact-phone-number"><a href="tel:+989981528573" dir="ltr">۰۹۹۸ ۱۵۲ ۸۵۷۳</a></strong>
+        <div class="messenger-links">
+          <span class="messenger-heading">ارتباط با ما در پیام‌رسان‌ها</span>
+          <div class="messenger-grid">
+            <a class="messenger-link" href="https://wa.me/+989981528573" target="_blank" rel="noopener noreferrer" aria-label="ارتباط در واتس‌اپ">
+              <span class="messenger-icon"><img src="/assets/icons/social/whatsapp-svgrepo-com.svg" alt=""></span>
+              <span>واتس‌اپ</span>
+            </a>
+            <a class="messenger-link" href="https://t.me/seymari_psy" target="_blank" rel="noopener noreferrer" aria-label="ارتباط در تلگرام">
+              <span class="messenger-icon"><img src="/assets/icons/social/telegram-svgrepo-com.svg" alt=""></span>
+              <span>تلگرام</span>
+            </a>
+            <a class="messenger-link" href="https://ble.ir/seymaripsy" target="_blank" rel="noopener noreferrer" aria-label="ارتباط در بله">
+              <span class="messenger-icon"><img src="/assets/icons/social/bale.svg" alt=""></span>
+              <span>بله</span>
+            </a>
+            <a class="messenger-link" href="https://rubika.ir/seymari_psy" target="_blank" rel="noopener noreferrer" aria-label="ارتباط در روبیکا">
+              <span class="messenger-icon"><img src="/assets/icons/social/Rubika_Icon.svg" alt=""></span>
+              <span>روبیکا</span>
+            </a>
+          </div>
+        </div>
+      </div>
       <div class="detail"><small>نوع جلسات</small><strong>حضوری در آبادان و آنلاین</strong></div>
       <div class="detail"><small>صفحه نوبت‌دهی</small><strong><a href="https://nobat.ir/abbasseymari" target="_blank" rel="noopener">مشاهده پروفایل و دریافت نوبت ↗</a></strong></div>
     </div>
