@@ -37,7 +37,10 @@ h1,h2,h3,h4,h5,h6{font-family:'IP Poster',Vazir,Tahoma,sans-serif!important}
 h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
-</style>
+
+    /* Performance: avoid repaint-heavy sticky header blur */
+    .top{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(16,29,27,.97)!important}
+  </style>
 <style>
 .content{text-align:justify;text-justify:inter-word}
 .content h2,.content h3{text-align:right}
