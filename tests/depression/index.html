@@ -138,7 +138,8 @@ const questions = [
 {title:"۲۰. خستگی",options:["بیش از حد معمول، خسته یا ناتوان نیستم.","زودتر از حد معمول، احساس خستگی یا ناتوانی می‌کنم.","خسته‌تر یا ناتوان‌تر از آن هستم که بتوانم بسیاری از کارهایی را که قبلاً انجام می‌دادم، انجام دهم.","خسته‌تر یا ناتوان‌تر از آن هستم که بتوانم بیشتر کارهایی را که قبلاً انجام می‌دادم، انجام دهم."]},
 {title:"۲۱. کاهش علاقه جنسی",options:["تغییر تازه‌ای در علاقه من به امور جنسی پدید نیامده است.","علاقه‌ام به امور جنسی کمتر از گذشته شده است.","علاقه‌ام به امور جنسی در حال حاضر خیلی کمتر شده است.","علاقه به امور جنسی را کاملاً از دست داده‌ام."]}
 ];
-const AI_ENDPOINT = ""; // پس از استقرار Worker، آدرس آن را اینجا قرار دهید.\nconst answers = Array(questions.length).fill(null);
+const AI_ENDPOINT = ""; // پس از استقرار Worker، آدرس آن را اینجا قرار دهید.
+const answers = Array(questions.length).fill(null);
 let current = 0;
 const $ = id => document.getElementById(id);
 const fa = n => new Intl.NumberFormat('fa-IR').format(n);
@@ -196,7 +197,17 @@ function renderDetailedReport(total,band){
   box.append(nextTitle,next);
   const limitation=document.createElement('p');limitation.className='report-note';limitation.textContent='محدودیت تفسیر: این گزارش بر پایه پاسخ‌های خوداظهاری و نمره کل تهیه شده است. آزمون به‌تنهایی علت نشانه‌ها، تشخیص، خطر خودکشی، یا مناسب‌ترین درمان را مشخص نمی‌کند. بررسی مدت نشانه‌ها، میزان اختلال در عملکرد، شرایط جسمی و دارویی و مصاحبه بالینی ضروری است.';box.append(limitation);
 }
-function setAIStatus(message, output=""){ $("aiStatus").textContent=message; $("aiOutput").textContent=output; }\nasync function requestAIReport(total,band){\n  $("aiReport").style.display="block";\n  if(!$("aiConsent").checked){setAIStatus("تحلیل هوش مصنوعی اجرا نشد؛ رضایت ارسال اطلاعات ثبت نشده است.");return;}\n  if(answers[8]!==0){setAIStatus("به دلیل پاسخ غیرصفر به سؤال ۹، پاسخ‌های شما به هوش مصنوعی ارسال نمی‌شود. راهنمای ایمنی بالا را دنبال کنید و برای ارزیابی مستقیم با متخصص یا خدمات فوری محل زندگی خود تماس بگیرید.");return;}\n  if(!AI_ENDPOINT){setAIStatus("زیرساخت هوش مصنوعی هنوز به سایت متصل نشده است. گزارش اولیه شما در دسترس است.");return;}\n  setAIStatus("در حال تولید گزارش تکمیلی؛ لطفاً چند لحظه صبر کنید…");\n  const payload={consent:true,testId:"bdi-ii-fa",score:total,severity:band.level,answers:answers.slice()};\n  try{const response=await fetch(AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),cache:"no-store"});const data=await response.json();if(!response.ok)throw new Error(data.error||"سرویس موقتاً در دسترس نیست.");setAIStatus("گزارش تکمیلی تولید شد. این متن ابزار کمکی است و تشخیص بالینی محسوب نمی‌شود.",data.report);}catch(error){setAIStatus("تولید گزارش با مشکل مواجه شد: "+(error.message||"خطای ارتباطی")+". گزارش اولیه آزمون همچنان در دسترس است.");}\n}\nfunction finish(){
+function setAIStatus(message, output=""){ $("aiStatus").textContent=message; $("aiOutput").textContent=output; }
+async function requestAIReport(total,band){
+  $("aiReport").style.display="block";
+  if(!$("aiConsent").checked){setAIStatus("تحلیل هوش مصنوعی اجرا نشد؛ رضایت ارسال اطلاعات ثبت نشده است.");return;}
+  if(answers[8]!==0){setAIStatus("به دلیل پاسخ غیرصفر به سؤال ۹، پاسخ‌های شما به هوش مصنوعی ارسال نمی‌شود. راهنمای ایمنی بالا را دنبال کنید و برای ارزیابی مستقیم با متخصص یا خدمات فوری محل زندگی خود تماس بگیرید.");return;}
+  if(!AI_ENDPOINT){setAIStatus("زیرساخت هوش مصنوعی هنوز به سایت متصل نشده است. گزارش اولیه شما در دسترس است.");return;}
+  setAIStatus("در حال تولید گزارش تکمیلی؛ لطفاً چند لحظه صبر کنید…");
+  const payload={consent:true,testId:"bdi-ii-fa",score:total,severity:band.level,answers:answers.slice()};
+  try{const response=await fetch(AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),cache:"no-store"});const data=await response.json();if(!response.ok)throw new Error(data.error||"سرویس موقتاً در دسترس نیست.");setAIStatus("گزارش تکمیلی تولید شد. این متن ابزار کمکی است و تشخیص بالینی محسوب نمی‌شود.",data.report);}catch(error){setAIStatus("تولید گزارش با مشکل مواجه شد: "+(error.message||"خطای ارتباطی")+". گزارش اولیه آزمون همچنان در دسترس است.");}
+}
+function finish(){
   const total=answers.reduce((sum,a,i)=>sum+scoreAt(i,a),0);
   const bands=[{max:13,label:'حداقل',level:'minimal',color:'#83c995',text:'نمره در بازه حداقل قرار گرفته است.'},{max:19,label:'خفیف',level:'mild',color:'#b5cf82',text:'نمره در بازه خفیف قرار گرفته است.'},{max:28,label:'متوسط',level:'moderate',color:'#f0ad55',text:'نمره در بازه متوسط قرار گرفته است.'},{max:63,label:'شدید',level:'severe',color:'#f07870',text:'نمره در بازه شدید قرار گرفته است.'}];
   const band=bands.find(b=>total<=b.max);
@@ -209,7 +220,8 @@ function setAIStatus(message, output=""){ $("aiStatus").textContent=message; $("
     $('safetyText').textContent=safety===1?'پاسخ شما حاکی از تجربه فکر آسیب‌زدن به خود است، هرچند گفته‌اید قصد عمل به آن را ندارید. مهم است این افکار را پنهان نکنید و در اولین فرصت با متخصص سلامت روان درباره آن‌ها صحبت کنید.':safety===2?'پاسخ شما نشان می‌دهد میل به خودکشی را تجربه کرده‌اید. لازم است همین امروز ارزیابی مستقیم و فوری توسط متخصص یا خدمات اورژانسی دریافت کنید.':'پاسخ شما نشان‌دهنده احتمال اقدام در صورت فراهم شدن فرصت است. این وضعیت نیازمند کمک فوری و ارزیابی حضوری است.';
     $('safetyAction').textContent='اگر اکنون قصد یا برنامه‌ای برای آسیب‌زدن به خود دارید، وسیله یا امکان اقدام در دسترس شماست، یا مطمئن نیستید بتوانید ایمن بمانید: تنها نمانید، از یک فرد قابل اعتماد بخواهید کنار شما بماند، از دسترسی به وسایل آسیب‌رسان فاصله بگیرید و همین حالا به نزدیک‌ترین اورژانس بیمارستان مراجعه کنید یا با خدمات اورژانسی محل زندگی خود تماس بگیرید.';
   }
-  renderDetailedReport(total,band);\n  requestAIReport(total,band);
+  renderDetailedReport(total,band);
+  requestAIReport(total,band);
   $('stepLabel').textContent='پایان پرسشنامه';$('percentLabel').textContent='۱۰۰٪ تکمیل‌شده';$('progressBar').style.width='100%';$('progress').setAttribute('aria-valuenow','21');
   window.scrollTo({top:0,behavior:'smooth'});
 }
