@@ -48,6 +48,8 @@ test("گزارش هوش مصنوعی شامل چهار بُعد و همه پاس
   const {prompt,system}=mbtiFa.buildPrompt(validated.data);
   assert.equal(prompt.itemResponses.length,87);
   assert.equal(prompt.dimensions.length,4);
+  assert.ok(prompt.careerContext.work.length>20);
+  assert.ok(prompt.careerContext.fields.length>5);
   assert.equal(prompt.itemResponses[86].selected,"ب");
   assert.match(system,/نسخه رسمی MBTI Form M نیست/);
   assert.match(system,/پیشنهادهای رشد/);
