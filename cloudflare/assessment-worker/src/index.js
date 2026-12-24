@@ -45,6 +45,10 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(origin) });
     if (request.method !== "POST") return json({ error: "Method not allowed" }, 405, origin);
     if (!env.AI) return json({ error: "سرویس هوش مصنوعی هنوز پیکربندی نشده است." }, 503, origin);
+    if (!env.RATE_LIMITER) return json({ error: "محافظت در برابر درخواست‌های پرتکرار هنوز پیکربندی نشده است." }, 503, origin);
+    const clientIp = request.headers.get("CF-Connecting-IP") || "unknown";
+    const rate = await env.RATE_LIMITER.limit({ key: clientIp });
+    if (!rate.success) return json({ error: "تعداد درخواست‌ها بیش از حد مجاز است. کمی بعد دوباره تلاش کنید." }, 429, origin);
 
     let body;
     try {
