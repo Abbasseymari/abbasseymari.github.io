@@ -58,6 +58,29 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 .map-link{display:inline-block;margin-top:7px;color:var(--lime);font-size:13px;text-decoration:underline;text-underline-offset:4px}
+
+/* اطلاع‌رسانی کوتاه و طراحی تازه گزارش هوشمند */
+.ai-disclosure{display:flex;align-items:center;gap:11px;margin:18px 0 22px;padding:13px 16px;border:1px solid rgba(216,230,168,.24);border-radius:14px;background:linear-gradient(110deg,rgba(216,230,168,.09),rgba(185,214,194,.045));color:#e5ecdf;font-size:13px;line-height:1.9}
+.ai-disclosure-icon{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:10px;background:rgba(216,230,168,.13);color:var(--lime);font-size:19px}
+.ai-report{margin:22px 0;padding:clamp(16px,3vw,24px);border:1px solid rgba(185,214,194,.3);border-radius:19px;background:linear-gradient(145deg,rgba(185,214,194,.075),rgba(255,255,255,.018))}
+.ai-report-heading{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.ai-spark{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border-radius:14px;background:rgba(216,230,168,.13);color:var(--lime);font-size:23px}
+.ai-report h3{font:500 19px/1.7 Vazir,sans-serif!important;color:var(--lime);margin:0!important}
+.ai-report .ai-status{font:12px/1.8 Vazir,sans-serif;color:var(--muted);margin:1px 0 0}
+.ai-loader{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:210px;padding:24px 12px;text-align:center;border:1px dashed rgba(216,230,168,.2);border-radius:15px;background:rgba(16,29,27,.22)}
+.ai-loader[hidden],.ai-error[hidden]{display:none}
+.ai-loader-gear{font-family:Arial,sans-serif!important;font-size:58px;line-height:1;color:var(--lime);animation:aiGearSpin 2.8s linear infinite;filter:drop-shadow(0 0 12px rgba(216,230,168,.18))}
+.ai-loader strong{font:500 clamp(16px,3.8vw,20px)/1.9 Vazir,sans-serif;color:var(--cream)}
+.ai-loader span{font:13px/1.8 Vazir,sans-serif;color:var(--muted)}
+@keyframes aiGearSpin{to{transform:rotate(360deg)}}
+.ai-output{display:grid;gap:11px;margin-top:14px;font-family:Vazir,sans-serif!important}
+.ai-output:empty{display:none}
+.ai-output-card{padding:14px 16px;border:1px solid rgba(185,214,194,.17);border-radius:13px;background:rgba(16,29,27,.34)}
+.ai-output-card h4{font:500 14px/1.8 Vazir,sans-serif!important;color:var(--lime);margin:0 0 5px}
+.ai-output-card p{font:13px/2.05 Vazir,sans-serif!important;color:#e0e8df;margin:0;white-space:pre-wrap}
+.ai-footnote{font:11px/1.9 Vazir,sans-serif!important;color:var(--muted)!important;margin:13px 2px 0}
+.ai-error{margin-top:12px;padding:12px 14px;border:1px solid rgba(240,181,169,.35);border-radius:12px;background:rgba(113,44,39,.16);font:13px/1.9 Vazir,sans-serif;color:#f0d9d4}
+@media(prefers-reduced-motion:reduce){.ai-loader-gear{animation:none}}
 </style>
 <meta property="og:site_name" content="عباس سیمری">
 <meta property="og:locale" content="fa_IR">
@@ -80,7 +103,7 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
 <div class="eyebrow">خودسنجی سلامت روان</div>
 <h1>آزمون افسردگی</h1>
 <p>این پرسشنامه شامل ۲۱ گروه جمله است. هر گروه را با دقت بخوانید و فقط یک جمله را انتخاب کنید که بهتر از همه احساس شما را در دو هفته گذشته تا امروز توصیف می‌کند. در هر گروه فقط یک گزینه را انتخاب کنید.</p>
-<div class="notice"><strong>پیش از شروع:</strong> پاسخ درست یا غلط وجود ندارد. بر اساس تجربه واقعی خود پاسخ دهید. اگر رضایت ندهید، پاسخ‌ها فقط در همین مرورگر محاسبه می‌شوند. تکمیل پرسشنامه جایگزین ارزیابی تخصصی یا تشخیص بالینی نیست.</div><div class="consent-box"><label><input id="aiConsent" type="checkbox"><span><strong>رضایت برای تحلیل هوشمند:</strong> با انتخاب این گزینه، پس از پایان آزمون، هر ۲۱ پاسخ من از جمله پاسخ حساس سؤال ۹ و نمره محاسبه‌شده به سرویس هوش مصنوعی Cloudflare ارسال و برای تولید گزارش تکمیلی پردازش می‌شود. این اطلاعات در این سایت ذخیره نمی‌شوند. تحلیل اختیاری است؛ بدون انتخاب این گزینه نیز می‌توانم آزمون را انجام دهم و گزارش اولیه را ببینم. تا پیش از پایان آزمون می‌توانم رضایت را با برداشتن تیک لغو کنم.</span></label><p class="report-note">پاسخ سؤال ۹ نیز در تحلیل هوش مصنوعی لحاظ می‌شود. با این حال، مدل نمی‌تواند صرفاً بر اساس پاسخ‌های پرسشنامه خطر فوری یا ایمن‌بودن فرد را تعیین کند؛ در صورت پاسخ غیرصفر، راهنمای ایمنی و توصیه به ارزیابی مستقیم انسانی نیز نمایش داده می‌شود.</p></div>
+<div class="notice"><strong>پیش از شروع:</strong> پاسخ درست یا غلط وجود ندارد. بر اساس تجربه واقعی خود پاسخ دهید. اگر رضایت ندهید، پاسخ‌ها فقط در همین مرورگر محاسبه می‌شوند. تکمیل پرسشنامه جایگزین ارزیابی تخصصی یا تشخیص بالینی نیست.</div><div class="ai-disclosure" role="note"><span class="ai-disclosure-icon" aria-hidden="true">✦</span><span>با تکمیل آزمون، پاسخ‌های شما (از جمله سؤال ۹) برای تهیه تفسیر تکمیلی به هوش مصنوعی ارسال می‌شود.</span></div>
 </section>
 <section class="quiz" id="quiz" aria-live="polite">
 <div class="quiz-head"><span id="stepLabel">سؤال ۱ از ۲۱</span><strong id="percentLabel">۰٪ تکمیل‌شده</strong></div>
@@ -96,7 +119,12 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
 <div class="eyebrow">نتیجه خودسنجی</div><h2>گزارش نمره شما</h2>
 <div class="result-score"><div class="score-circle"><div><strong id="scoreValue">۰</strong><small>از ۶۳</small></div></div><div><span class="band" id="bandLabel"></span><p id="bandText" style="margin:9px 0 0"></p></div></div>
 <div class="advice" id="advice"></div>
-<div class="safety" id="safetyBox"><h3>توجه مهم درباره پاسخ سؤال ۹</h3><p id="safetyText"></p><p id="safetyAction"></p><p class="report-note">این پرسشنامه به‌تنهایی نمی‌تواند میزان خطر فوری را تعیین کند. حتی اگر پاسخ شما در این سؤال صفر بوده، در صورت وجود نگرانی فعلی درباره ایمنی خود، ارزیابی مستقیم انسانی ضروری است.</p></div><div class="detailed-report" id="detailedReport" aria-live="polite"></div><section class="ai-report" id="aiReport" aria-live="polite"><h3>تفسیر تکمیلی هوش مصنوعی</h3><p class="ai-status" id="aiStatus">این بخش فقط در صورت رضایت قبلی شما فعال می‌شود.</p><div class="ai-output" id="aiOutput"></div></section>
+<div class="safety" id="safetyBox"><h3>توجه مهم درباره پاسخ سؤال ۹</h3><p id="safetyText"></p><p id="safetyAction"></p><p class="report-note">این پرسشنامه به‌تنهایی نمی‌تواند میزان خطر فوری را تعیین کند. حتی اگر پاسخ شما در این سؤال صفر بوده، در صورت وجود نگرانی فعلی درباره ایمنی خود، ارزیابی مستقیم انسانی ضروری است.</p></div><div class="detailed-report" id="detailedReport" aria-live="polite"></div><section class="ai-report" id="aiReport" aria-live="polite">
+  <div class="ai-report-heading"><span class="ai-spark" aria-hidden="true">✦</span><div><h3>تفسیر هوشمند نتایج</h3><p class="ai-status" id="aiStatus">گزارش تکمیلی آزمون شما</p></div></div>
+  <div class="ai-loader" id="aiLoader" role="status" aria-live="polite"><div class="ai-loader-gear" aria-hidden="true">⚙</div><strong>تفسیر آزمون شما در حال آماده‌شدن است</strong><span>لطفاً شکیبا باشید…</span></div>
+  <div class="ai-error" id="aiError" hidden></div><div class="ai-output" id="aiOutput"></div>
+  <p class="ai-footnote">این تفسیر بر پایه پاسخ‌های شما تهیه شده و جایگزین ارزیابی تخصصی یا تشخیص بالینی نیست.</p>
+</section>
 <section class="therapist-card" aria-label="اطلاعات درمانگر و دریافت نوبت">
 <h3 id="contactHeading">برای بررسی دقیق‌تر و دریافت نوبت</h3>
 <p class="therapist-name">عباس سیمری</p>
@@ -196,14 +224,41 @@ function renderDetailedReport(total,band){
   box.append(nextTitle,next);
   const limitation=document.createElement('p');limitation.className='report-note';limitation.textContent='محدودیت تفسیر: این گزارش بر پایه پاسخ‌های خوداظهاری و نمره کل تهیه شده است. آزمون به‌تنهایی علت نشانه‌ها، تشخیص، خطر خودکشی، یا مناسب‌ترین درمان را مشخص نمی‌کند. بررسی مدت نشانه‌ها، میزان اختلال در عملکرد، شرایط جسمی و دارویی و مصاحبه بالینی ضروری است.';box.append(limitation);
 }
-function setAIStatus(message, output=""){ $("aiStatus").textContent=message; $("aiOutput").textContent=output; }
+function renderAIReport(report){
+  const output=$("aiOutput");output.replaceChildren();
+  const sections=["خلاصه وضعیت","نکته‌های مهم","برای بررسی بیشتر","درباره پاسخ سؤال ۹"];
+  const lines=String(report||"").replace(/\r/g,"").split("\n");
+  let card=null,paragraph=[];
+  const flush=()=>{
+    const text=paragraph.join(" ").replace(/\s+/g," ").trim();
+    if(!text)return;
+    if(!card){card=document.createElement("div");card.className="ai-output-card";output.append(card);}
+    const p=document.createElement("p");p.textContent=text;card.append(p);paragraph=[];
+  };
+  lines.forEach(line=>{
+    const clean=line.trim().replace(/^#{1,4}\s*/,"").replace(/^\*\*(.*?)\*\*:?$/,"$1").replace(/:$/,"").trim();
+    const heading=sections.find(item=>clean===item);
+    if(heading){flush();card=document.createElement("div");card.className="ai-output-card";const h=document.createElement("h4");h.textContent=heading;card.append(h);output.append(card);}
+    else if(clean)paragraph.push(clean.replace(/^[-•]\s*/,""));
+    else flush();
+  });
+  flush();
+  if(!output.children.length){const p=document.createElement("p");p.textContent="متنی برای نمایش دریافت نشد.";output.append(p);}
+}
+function setAIStatus(message,output=""){$("aiStatus").textContent=message;if(output)renderAIReport(output);}
 async function requestAIReport(total,band){
-  $("aiReport").style.display="block";
-  if(!$("aiConsent").checked){setAIStatus("تحلیل هوش مصنوعی اجرا نشد؛ رضایت ارسال اطلاعات ثبت نشده است.");return;}
-  if(!AI_ENDPOINT){setAIStatus("زیرساخت هوش مصنوعی هنوز به سایت متصل نشده است. گزارش اولیه شما در دسترس است.");return;}
-  setAIStatus("در حال تحلیل هر ۲۱ پاسخ، از جمله سؤال ۹؛ لطفاً چند لحظه صبر کنید…");
+  $("aiReport").style.display="block";$("aiLoader").hidden=false;$("aiError").hidden=true;$("aiOutput").replaceChildren();
+  $("aiStatus").textContent="در حال آماده‌سازی گزارش تکمیلی";
   const payload={consent:true,testId:"bdi-ii-fa",score:total,severity:band.level,answers:answers.slice()};
-  try{const response=await fetch(AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),cache:"no-store"});const data=await response.json();if(!response.ok)throw new Error(data.error||"سرویس موقتاً در دسترس نیست.");setAIStatus("گزارش تکمیلی با بررسی هر ۲۱ پاسخ تولید شد. این متن ابزار کمکی است و تشخیص بالینی یا ارزیابی خطر فوری محسوب نمی‌شود.",data.report);}catch(error){setAIStatus("تولید گزارش با مشکل مواجه شد: "+(error.message||"خطای ارتباطی")+". گزارش اولیه آزمون همچنان در دسترس است.");}
+  try{
+    const response=await fetch(AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),cache:"no-store"});
+    const data=await response.json();if(!response.ok)throw new Error(data.error||"سرویس موقتاً در دسترس نیست.");
+    $("aiLoader").hidden=true;$("aiStatus").textContent="گزارش شما آماده است";renderAIReport(data.report);
+  }catch(error){
+    $("aiLoader").hidden=true;$("aiError").hidden=false;
+    $("aiError").textContent="آماده‌سازی تفسیر با مشکل روبه‌رو شد. گزارش نمره آزمون همچنان در دسترس است. "+(error.message||"لطفاً کمی بعد دوباره تلاش کنید.");
+    $("aiStatus").textContent="تولید گزارش انجام نشد";
+  }
 }
 function finish(){
   const total=answers.reduce((sum,a,i)=>sum+scoreAt(i,a),0);
@@ -226,7 +281,7 @@ function finish(){
 $('prevBtn').addEventListener('click',()=>{if(current>0){current--;render();}});
 $('nextBtn').addEventListener('click',()=>{if(answers[current]===null){$('error').textContent='برای ادامه، یک گزینه را انتخاب کنید.';return;}if(current<20){current++;render();}else finish();});
 $('reviewBtn').addEventListener('click',()=>{current=0;render();});
-$('restartBtn').addEventListener('click',()=>{answers.fill(null);current=0;$('aiConsent').checked=false;setAIStatus('این بخش فقط در صورت رضایت قبلی شما فعال می‌شود.');$('aiReport').style.display='block';render();});
+$('restartBtn').addEventListener('click',()=>{answers.fill(null);current=0;$('aiLoader').hidden=true;$('aiError').hidden=true;$('aiOutput').replaceChildren();$('aiStatus').textContent='گزارش تکمیلی آزمون شما';$('aiReport').style.display='block';render();});
 render();
 </script>
 </body></html>
