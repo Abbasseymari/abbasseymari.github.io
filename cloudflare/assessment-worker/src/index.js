@@ -33,8 +33,8 @@ function validate(body) {
   if (body.answers[8] !== 0) return "برای پاسخ مثبت به سؤال ایمنی، تحلیل خودکار در دسترس نیست؛ راهنمای ایمنی صفحه را دنبال کنید.";
   const score = scoreAnswers(body.answers);
   if (!Number.isInteger(body.score) || body.score !== score) return "نمره ارسالی با پاسخ‌ها مطابقت ندارد.";
-  const allowedBands = ["minimal", "mild", "moderate", "severe"];
-  if (!allowedBands.includes(body.severity)) return "سطح گزارش معتبر نیست.";
+  const expectedBand = score <= 13 ? "minimal" : score <= 19 ? "mild" : score <= 28 ? "moderate" : "severe";
+  if (body.severity !== expectedBand) return "سطح شدت با نمره محاسبه‌شده مطابقت ندارد.";
   return null;
 }
 
