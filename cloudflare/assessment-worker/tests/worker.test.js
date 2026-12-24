@@ -59,7 +59,7 @@ test("درخواست معتبر شامل پاسخ غیرصفر سؤال ۹ از 
   assert.equal(calls.ai, 1);
   assert.equal(calls.model, "@cf/google/gemma-4-26b-a4b-it");
   assert.deepEqual(calls.input.chat_template_kwargs, { enable_thinking: false });
-  assert.equal(calls.input.max_completion_tokens, 1800);
+  assert.equal(calls.input.max_completion_tokens, 2600);
   const modelPrompt = JSON.parse(calls.input.messages[1].content);
   assert.equal(modelPrompt.itemResponses.length, 21);
   assert.equal(modelPrompt.itemResponses[8].item, 9);
