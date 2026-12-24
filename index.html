@@ -252,26 +252,27 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
 .clinic-track{display:flex;align-items:center;gap:18px;overflow:hidden;padding:10px max(16%,calc((100% - 650px)/2));scroll-behavior:smooth;overscroll-behavior-inline:contain}
 .clinic-slide{position:relative;flex:0 0 min(68%,650px);min-width:0;overflow:hidden;border:1px solid rgba(216,230,168,.2);border-radius:20px;background:#1a302b;box-shadow:0 16px 42px rgba(0,0,0,.22);opacity:.48;filter:blur(3px);transform:scale(.88);transition:opacity .65s ease,filter .65s ease,transform .75s cubic-bezier(.2,.75,.2,1),box-shadow .65s ease;pointer-events:none;user-select:none;-webkit-user-select:none}
 .clinic-slide.is-active{opacity:1;filter:blur(0);transform:scale(1);box-shadow:0 22px 58px rgba(0,0,0,.32);pointer-events:auto}
-.clinic-slide img{display:block;width:100%;height:clamp(250px,34vw,360px);object-fit:cover;object-position:center;pointer-events:none;-webkit-user-drag:none;user-select:none}
-.clinic-caption{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;background:linear-gradient(110deg,rgba(29,52,44,.98),rgba(20,36,33,.98))}
-.clinic-caption strong{font:500 18px/1.7 'IP Poster','Vazir',sans-serif;color:var(--cream)}
-.clinic-caption span{color:var(--muted);font-size:12px}
+.clinic-slide img{display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:contain;object-position:center;background:#142421;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.clinic-gallery,.clinic-gallery *{font-family:'Vazir',Tahoma,sans-serif!important}
+.clinic-caption{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 20px;background:linear-gradient(110deg,rgba(29,52,44,.98),rgba(20,36,33,.98))}
+.clinic-caption strong{font-size:16px;font-weight:500;line-height:1.9;color:var(--cream)}
+.clinic-caption span{color:var(--muted);font-size:14px;line-height:1.9}
 .clinic-controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:8px}
 .clinic-arrow{width:42px;height:42px;border:1px solid rgba(216,230,168,.3);border-radius:50%;background:rgba(255,255,255,.035);color:var(--lime);font-size:22px;cursor:pointer;transition:background .25s,transform .25s}
 .clinic-arrow:hover{background:rgba(216,230,168,.12);transform:scale(1.08)}
 .clinic-dots{display:flex;align-items:center;justify-content:center;gap:8px}
 .clinic-dot{width:7px;height:7px;border:0;border-radius:20px;background:#61766a;padding:0;cursor:pointer;transition:width .3s,background .3s}
 .clinic-dot[aria-current="true"]{width:24px;background:var(--lime)}
-.clinic-note{margin:14px 0 0;text-align:center;color:#91a398;font-size:12px}
+.clinic-note{margin:14px 0 0;text-align:center;color:#aab9ae;font-size:14px;line-height:1.9}
 @media(max-width:650px){
  .clinic-gallery{padding:62px 0 66px}
  .clinic-slider{padding:6px 0 12px}
  .clinic-track{gap:12px;padding:8px 12%}
  .clinic-slide{flex-basis:76%;border-radius:16px}
- .clinic-slide img{height:clamp(190px,57vw,260px)}
+ .clinic-slide img{aspect-ratio:4/3;height:auto}
  .clinic-caption{align-items:flex-start;flex-direction:column;gap:1px;padding:11px 14px}
- .clinic-caption strong{font-size:16px}
- .clinic-caption span{font-size:10px}
+ .clinic-caption strong{font-size:15px}
+ .clinic-caption span{font-size:13px}
  .clinic-controls{gap:12px}
  .clinic-arrow{width:37px;height:37px}
 }
