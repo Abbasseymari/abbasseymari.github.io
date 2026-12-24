@@ -81,6 +81,16 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
 .ai-footnote{font:11px/1.9 Vazir,sans-serif!important;color:var(--muted)!important;margin:13px 2px 0}
 .ai-error{margin-top:12px;padding:12px 14px;border:1px solid rgba(240,181,169,.35);border-radius:12px;background:rgba(113,44,39,.16);font:13px/1.9 Vazir,sans-serif;color:#f0d9d4}
 @media(prefers-reduced-motion:reduce){.ai-loader-gear{animation:none}}
+
+.domain-chart{display:grid;gap:15px;margin:17px 0 12px;padding:17px;border:1px solid rgba(185,214,194,.18);border-radius:14px;background:rgba(16,29,27,.28)}
+.domain-row{display:grid;gap:7px}
+.domain-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--cream)}
+.domain-meta strong{font-weight:500;color:var(--mint)}
+.domain-meta span{color:var(--muted);font-variant-numeric:tabular-nums}
+.domain-track{height:10px;overflow:hidden;border-radius:20px;background:rgba(255,255,255,.09)}
+.domain-track span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,var(--mint),var(--lime));transition:width .6s ease}
+.domain-summary{margin:13px 0!important;padding:13px 15px;border-right:3px solid var(--mint);border-radius:9px;background:rgba(185,214,194,.07);font-size:13px!important;line-height:2.1!important;color:#e5ebe3!important}
+.detailed-report .report-note{font-size:11px!important;line-height:1.9!important;color:var(--muted)!important}
 </style>
 <meta property="og:site_name" content="عباس سیمری">
 <meta property="og:locale" content="fa_IR">
@@ -191,42 +201,62 @@ function render(){
 function renderDetailedReport(total,band){
   const box=$('detailedReport');
   box.replaceChildren();
-  const heading=document.createElement('h3');heading.textContent='تفسیر و گزارش تکمیلی';box.append(heading);
-  const summary=document.createElement('p');
-  const interpretations={
-    minimal:'نمره شما در بازه حداقل قرار دارد. این نتیجه به‌معنای نبود قطعی مشکل روان‌شناختی نیست؛ اگر نشانه‌هایی را تجربه می‌کنید که ادامه‌دارند یا زندگی روزمره‌تان را مختل کرده‌اند، آن‌ها را جدی بگیرید.',
-    mild:'نمره شما در بازه خفیف قرار دارد. ممکن است برخی نشانه‌های افسردگی را تجربه کنید. پیگیری تغییرات خلق، انرژی، خواب و عملکرد روزمره می‌تواند به روشن‌تر شدن وضعیت کمک کند.',
-    moderate:'نمره شما در بازه متوسط قرار دارد و نشان می‌دهد مجموعه نشانه‌های گزارش‌شده قابل توجه است. ارزیابی تخصصی برای بررسی شدت، تداوم، عوامل زمینه‌ای و نیازهای درمانی توصیه می‌شود.',
-    severe:'نمره شما در بازه شدید قرار دارد. این نتیجه نشان‌دهنده بار بالای نشانه‌های گزارش‌شده است و بهتر است برای ارزیابی بالینی و بررسی گزینه‌های درمانی در اولین فرصت با روان‌شناس یا روان‌پزشک گفت‌وگو کنید.'
-  };
-  summary.textContent=interpretations[band.level];box.append(summary);
-  const title=document.createElement('h4');title.textContent='پاسخ‌هایی که بیشترین نمره را داشته‌اند';box.append(title);
-  const ranked=answers.map((answer,i)=>({i,answer,score:scoreAt(i,answer)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.i-b.i).slice(0,5);
-  if(!ranked.length){
-    const p=document.createElement('p');p.textContent='در پاسخ‌های شما موردی با نمره بالاتر از صفر ثبت نشده است.';box.append(p);
+  const heading=document.createElement('h3');heading.textContent='نمای کلی نشانه‌های شما';box.append(heading);
+
+  const groups=[
+    {label:'هیجانی',items:[0,3,4,5,6,9,16]},
+    {label:'شناختی',items:[1,2,7,12,13,18]},
+    {label:'جسمی و رفتاری',items:[10,11,14,15,17,19,20]}
+  ];
+  const profile=groups.map(group=>{
+    const values=group.items.map(i=>scoreAt(i,answers[i]));
+    const average=values.reduce((sum,value)=>sum+value,0)/values.length;
+    return {...group,average,percent:Math.round(average/3*100)};
+  });
+  const chart=document.createElement('div');chart.className='domain-chart';
+  profile.forEach(domain=>{
+    const row=document.createElement('div');row.className='domain-row';
+    const meta=document.createElement('div');meta.className='domain-meta';
+    const name=document.createElement('strong');name.textContent=domain.label;
+    const value=document.createElement('span');value.textContent=fa(domain.average.toFixed(1))+' از ۳';
+    meta.append(name,value);
+    const track=document.createElement('div');track.className='domain-track';track.setAttribute('role','img');track.setAttribute('aria-label',domain.label+'؛ میانگین '+domain.average.toFixed(1)+' از ۳');
+    const fill=document.createElement('span');fill.style.width=domain.percent+'%';track.append(fill);
+    row.append(meta,track);chart.append(row);
+  });
+  box.append(chart);
+  const sorted=profile.slice().sort((a,b)=>b.average-a.average);
+  const paragraph=document.createElement('p');paragraph.className='domain-summary';
+  if(sorted[0].average===0){
+    paragraph.textContent='در این سه دسته، پاسخ‌های شما نمره‌ای بالاتر از صفر ندارند. با این حال، اگر در زندگی روزمره حال نامساعد یا افت عملکرد دارید، نتیجه آزمون به‌تنهایی برای رد وجود مشکل کافی نیست.';
   }else{
-    const list=document.createElement('div');list.className='report-items';
-    ranked.forEach(item=>{
-      const card=document.createElement('div');card.className='report-item';
-      const head=document.createElement('div');head.className='report-item-head';
-      const name=document.createElement('strong');name.textContent=questions[item.i].title;
-      const score=document.createElement('span');score.textContent='نمره '+fa(item.score);
-      head.append(name,score);
-      const answer=document.createElement('p');answer.textContent=questions[item.i].options[item.answer];
-      card.append(head,answer);list.append(card);
-    });
-    box.append(list);
+    const top=sorted[0],second=sorted[1];
+    const close=Math.abs(top.average-second.average)<0.25;
+    paragraph.textContent=close
+      ?'الگوی پاسخ‌های شما در حوزه‌های '+top.label+' و '+second.label+' به هم نزدیک است؛ بنابراین نشانه‌ها فقط به یک بخش محدود نیستند. نمودار، میانگین نمره پاسخ‌ها را در هر دسته نشان می‌دهد و برای شناخت الگوست، نه تشخیص یا زیرمقیاس رسمی.'
+      :'در پاسخ‌های شما، حوزه '+top.label+' میانگین بالاتری دارد؛ یعنی نشانه‌های مربوط به این بخش در پاسخ‌ها پررنگ‌تر بوده‌اند. این دسته‌بندی فقط یک نمای توصیفی از پاسخ‌هاست و زیرمقیاس رسمی یا تشخیص جداگانه محسوب نمی‌شود.';
   }
-  const note=document.createElement('p');note.className='report-note';note.textContent='این موارد صرفاً برجسته‌ترین پاسخ‌های شما بر اساس نمره‌گذاری همین پرسشنامه‌اند؛ زیرمقیاس تشخیصی یا نتیجه مستقل و اعتبارسنجی‌شده محسوب نمی‌شوند.';box.append(note);
-  const nextTitle=document.createElement('h4');nextTitle.textContent='پیشنهاد برای قدم بعدی';box.append(nextTitle);
-  const next=document.createElement('p');
-  next.textContent=total>=20?'برای بررسی دقیق‌تر، ارزیابی با متخصص سلامت روان را در اولویت قرار دهید. در جلسه، درباره زمان شروع نشانه‌ها، تغییرات عملکرد روزمره، خواب و اشتها، شرایط فشارزا و سابقه درمان صحبت کنید.':total>=14?'در صورت تداوم نشانه‌ها یا اثرگذاری آن‌ها بر کار، روابط یا مراقبت از خود، برای ارزیابی تخصصی وقت بگیرید. ثبت تغییرات خلق، خواب، انرژی و فعالیت‌های روزانه می‌تواند به گفت‌وگو با درمانگر کمک کند.':'اگر همچنان احساس ناراحتی یا افت عملکرد دارید، صرف‌نظر از نمره آزمون، برای بررسی آن با متخصص گفت‌وگو کنید. حفظ ارتباط با افراد قابل اعتماد و توجه به نظم خواب و فعالیت روزانه می‌تواند در کنار ارزیابی تخصصی مفید باشد.';
-  box.append(nextTitle,next);
-  const limitation=document.createElement('p');limitation.className='report-note';limitation.textContent='محدودیت تفسیر: این گزارش بر پایه پاسخ‌های خوداظهاری و نمره کل تهیه شده است. آزمون به‌تنهایی علت نشانه‌ها، تشخیص، خطر خودکشی، یا مناسب‌ترین درمان را مشخص نمی‌کند. بررسی مدت نشانه‌ها، میزان اختلال در عملکرد، شرایط جسمی و دارویی و مصاحبه بالینی ضروری است.';box.append(limitation);
+  box.append(paragraph);
+
+  const note=document.createElement('p');note.className='report-note';
+  note.textContent='سؤال ۹ جدا از نمودار و در بخش راهنمای ایمنی بررسی می‌شود. دسته‌بندی سه‌گانه بالا صرفاً برای خلاصه‌کردن پاسخ‌هاست و نمره تشخیصی مستقل و اعتبارسنجی‌شده نیست.';
+  box.append(note);
+
+  const nextTitle=document.createElement('h4');nextTitle.textContent='برداشت اولیه از نمره کل';box.append(nextTitle);
+  const interpretations={
+    minimal:'نمره کل در بازه حداقل است؛ با این حال، اگر نشانه‌ها ادامه دارند یا زندگی روزمره را مختل کرده‌اند، فقط به نمره پایین تکیه نکنید.',
+    mild:'نمره کل در بازه خفیف است. اگر این نشانه‌ها ادامه‌دارند یا روی کار، روابط و فعالیت‌های روزمره اثر گذاشته‌اند، بررسی بیشتر می‌تواند کمک‌کننده باشد.',
+    moderate:'نمره کل در بازه متوسط است و نشان می‌دهد نشانه‌های گزارش‌شده قابل توجه‌اند. ارزیابی تخصصی برای روشن شدن وضعیت و نیازهای حمایتی توصیه می‌شود.',
+    severe:'نمره کل در بازه شدید است و نشان‌دهنده بار زیاد نشانه‌های گزارش‌شده در دو هفته اخیر است. بهتر است ارزیابی تخصصی را به تعویق نیندازید.'
+  };
+  const interpretation=document.createElement('p');interpretation.textContent=interpretations[band.level];box.append(interpretation);
+  const limitation=document.createElement('p');limitation.className='report-note';
+  limitation.textContent='این پرسشنامه به‌تنهایی تشخیص، علت نشانه‌ها یا میزان خطر فوری را مشخص نمی‌کند. برای ارزیابی دقیق، مدت نشانه‌ها، اثر آن‌ها بر زندگی و گفت‌وگوی مستقیم با متخصص اهمیت دارد.';
+  box.append(limitation);
 }
 function renderAIReport(report){
   const output=$("aiOutput");output.replaceChildren();
-  const sections=["خلاصه وضعیت","نکته‌های مهم","برای بررسی بیشتر","درباره پاسخ سؤال ۹"];
+  const sections=["وضعیت فعلی","شدت نشانه‌ها","آیا پیگیری لازم است؟","پیشنهاد","جمع‌بندی"];
   const lines=String(report||"").replace(/\r/g,"").split("\n");
   let card=null,paragraph=[];
   const flush=()=>{
