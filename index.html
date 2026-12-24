@@ -308,6 +308,36 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
       .messenger-icon{width:50px;height:50px}
       .messenger-icon img{width:30px;height:30px}
     }
+
+    /* معرفی یکپارچه و فشرده */
+    .profile-section{padding:82px 0 88px;background:linear-gradient(180deg,#101d1b 0%,#142421 100%)}
+    .profile-anchor{display:block;position:relative;top:-90px;visibility:hidden}
+    .profile-heading{margin-bottom:30px}
+    .profile-heading h2{font-size:clamp(28px,3.2vw,39px);line-height:1.5;margin:8px 0 4px}
+    .profile-heading p{color:var(--muted);font-size:14px;margin:0}
+    .profile-layout{display:grid;grid-template-columns:.88fr 1.12fr;gap:18px;align-items:stretch}
+    .profile-intro{padding:27px;border:1px solid rgba(216,230,168,.24);border-radius:20px;background:linear-gradient(145deg,#203a32,#172b25);display:flex;flex-direction:column}
+    .profile-intro-top{display:flex;align-items:center;gap:15px;padding-bottom:19px;border-bottom:1px solid var(--line)}
+    .profile-monogram{width:60px;height:60px;flex:0 0 60px;display:grid;place-items:center;border-radius:18px;background:var(--lime);color:#17241e;font-family:'IP Poster','Vazir',sans-serif;font-size:23px}
+    .profile-eyebrow{display:block;color:var(--lime);font-size:11px}
+    .profile-intro h3{font-size:25px;line-height:1.4;margin:2px 0}
+    .profile-degree{font-size:12px;color:#b6c6ba}
+    .profile-intro>p{font-size:14px;line-height:2.2;color:#d0dbd1;margin:18px 0}
+    .profile-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
+    .profile-tags span{padding:6px 10px;border:1px solid rgba(216,230,168,.2);border-radius:999px;color:#dce7d9;font-size:11px}
+    .profile-license{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:19px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:#b8c8bb}
+    .profile-license strong{color:var(--lime);font-size:12px;white-space:nowrap}
+    .profile-records{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+    .profile-record{display:flex;gap:12px;padding:17px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.035);min-width:0}
+    .profile-record-icon{width:31px;height:31px;flex:0 0 31px;display:grid;place-items:center;border-radius:10px;background:rgba(216,230,168,.12);color:var(--lime);font-size:10px;font-weight:700}
+    .profile-record h3{font-size:15px;margin:1px 0 9px;color:#edf1e8}
+    .profile-record p{margin:0 0 9px;font-size:12px;line-height:1.9;color:#d1ddd2}
+    .profile-record p:last-child{margin-bottom:0}
+    .profile-record p strong{display:block;font-weight:600}
+    .profile-record p small{display:block;color:#9fb1a4;font-size:11px;line-height:1.8}
+    .profile-quote{margin:17px 0 0;padding:12px 17px;border-right:2px solid var(--lime);color:#cbd8cc;font-size:13px;line-height:2;background:rgba(255,255,255,.018);border-radius:0 10px 10px 0}
+    @media(max-width:850px){.profile-layout{grid-template-columns:1fr}.profile-intro{min-height:0}.profile-records{grid-template-columns:1fr 1fr}}
+    @media(max-width:650px){.profile-section{padding:65px 0}.profile-heading{margin-bottom:22px}.profile-heading h2{font-size:28px}.profile-intro{padding:21px}.profile-intro h3{font-size:23px}.profile-records{grid-template-columns:1fr;gap:9px}.profile-record{padding:15px}.profile-license{align-items:flex-start;flex-direction:column;gap:4px}.profile-quote{font-size:12px}}
 </style>
 <meta property="og:site_name" content="روانشناسی سیمری">
 <meta property="og:locale" content="fa_IR">
@@ -399,59 +429,46 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
     </div>
   </section>
 
-  <section id="about"><div class="wrap about-grid">
-    <div class="about-copy reveal"><span class="kicker">درباره من / ABOUT</span><div class="section-head"><h2>درمان، یک مسیر مشترک برای فهم و تغییر</h2></div>
-      <p>من عباس سیمری، روان‌شناس و روان‌درمانگر شناختی‌رفتاری (CBT) هستم. در جلسات درمان تلاش می‌کنم مسئله هر فرد را با توجه به تجربه‌ها، شرایط و هدف‌های خودش بررسی کنیم و برای تغییر، مسیری روشن و قابل پیگیری داشته باشیم.</p>
-      <p>فعالیت حرفه‌ای من بر روان‌درمانی و مشاوره فردی بزرگسالان متمرکز است. در این مسیر، رابطه درمانی بر پایه احترام، همکاری و توجه به تفاوت‌های فردی شکل می‌گیرد.</p>
-      <div class="about-quote">قرار نیست همه‌چیز یک‌باره تغییر کند؛ مهم این است که مسئله را دقیق‌تر بشناسیم و قدم بعدی را آگاهانه انتخاب کنیم.</div>
+  <section class="profile-section" id="about">
+    <span id="credentials" class="profile-anchor" aria-hidden="true"></span>
+    <div class="wrap">
+      <div class="profile-heading reveal">
+        <span class="kicker">ABOUT & BACKGROUND / درباره من</span>
+        <h2>شناخت دقیق‌تر، قدم اول تغییر</h2>
+        <p>درباره رویکرد درمانی، تحصیلات و تجربه حرفه‌ای من</p>
+      </div>
+      <div class="profile-layout">
+        <article class="profile-intro reveal">
+          <div class="profile-intro-top">
+            <span class="profile-monogram" aria-hidden="true">ع‌س</span>
+            <div><span class="profile-eyebrow">روان‌شناس و روان‌درمانگر</span><h3>عباس سیمری</h3><span class="profile-degree">کارشناسی ارشد روان‌شناسی عمومی</span></div>
+          </div>
+          <p>در جلسات درمان، تلاش می‌کنم مسئله هر فرد را با توجه به تجربه‌ها، شرایط و هدف‌های خودش بررسی کنیم و با همکاری یکدیگر، مسیری روشن و قابل پیگیری برای تغییر بسازیم.</p>
+          <div class="profile-tags"><span>روان‌درمانی فردی بزرگسالان</span><span>درمان شناختی‌رفتاری (CBT)</span><span>حضوری در آبادان و آنلاین</span></div>
+          <div class="profile-license"><span>عضو سازمان نظام روان‌شناسی و مشاوره</span><strong>شماره پروانه: ۴۹۵۸۸</strong></div>
+        </article>
+        <div class="profile-records">
+          <article class="profile-record reveal delay-1">
+            <span class="profile-record-icon" aria-hidden="true">01</span>
+            <div><h3>تحصیلات دانشگاهی</h3><p><strong>کارشناسی ارشد روان‌شناسی عمومی</strong><small>دانشگاه گیلان · رشت</small></p><p><strong>کارشناسی علوم سلولی و مولکولی</strong><small>دانشگاه گیلان · رشت</small></p></div>
+          </article>
+          <article class="profile-record reveal delay-2">
+            <span class="profile-record-icon" aria-hidden="true">02</span>
+            <div><h3>تجربه حرفه‌ای</h3><p><strong>۳.۵ سال تجربه در محیط‌های درمانی و مشاوره‌ای</strong><small>۱.۵ سال دستیاری روان‌پزشک و ۲ سال فعالیت به‌عنوان مشاور در بهداری نیروی زمینی ارتش</small></p></div>
+          </article>
+          <article class="profile-record reveal delay-1">
+            <span class="profile-record-icon" aria-hidden="true">03</span>
+            <div><h3>آموزش‌های تخصصی</h3><p><strong>تربیت درمانگر حرفه‌ای CBT · ۱۰۰ ساعت</strong><small>تربیت مربی مهارت‌های زندگی (TOT) · ۴۸ ساعت</small></p><p><strong>دوره‌های تکمیلی</strong><small>مداخله در سوگ و بحران خودکشی، نوروساینس و ارزیابی‌های روان‌شناختی</small></p></div>
+          </article>
+          <article class="profile-record reveal delay-2">
+            <span class="profile-record-icon" aria-hidden="true">04</span>
+            <div><h3>فعالیت پژوهشی</h3><p><strong>پژوهش بین‌رشته‌ای در ژنتیک و روان‌پزشکی</strong><small>انتشار مقاله علمی درباره ارتباط VNTR ژنی با اختلال بی‌توجهی در کودکان</small></p></div>
+          </article>
+        </div>
+      </div>
+      <p class="profile-quote reveal">«قرار نیست همه‌چیز یک‌باره تغییر کند؛ مهم این است که مسئله را دقیق‌تر بشناسیم و قدم بعدی را آگاهانه انتخاب کنیم.»</p>
     </div>
-    <aside class="credential-panel reveal delay-2"><p class="credential-title">اطلاعات حرفه‌ای</p>
-      <div class="credential"><small>نام و نام خانوادگی</small><strong>عباس سیمری</strong></div>
-      <div class="credential"><small>تحصیلات</small><strong>کارشناسی ارشد روان‌شناسی عمومی</strong></div>
-      <div class="credential"><small>حوزه فعالیت</small><strong>روان‌درمانی فردی بزرگسالان</strong></div>
-      <div class="credential"><small>رویکرد درمانی</small><strong>درمان شناختی‌رفتاری (CBT)</strong></div>
-      <div class="credential"><small>شماره نظام روان‌شناسی</small><strong>۴۹۵۸۸</strong></div>
-      <div class="credential"><small>محل ارائه خدمات حضوری</small><strong>آبادان</strong></div>
-    </aside>
-  </div></section>
-  <section class="services-section" id="services"><div class="wrap">
-    <div class="section-head reveal"><span class="kicker">AREAS OF WORK / حوزه‌های کاری</span><h2>در چه زمینه‌هایی می‌توانیم کار کنیم؟</h2><p>جلسات درمان و مشاوره فردی برای بزرگسالان، متناسب با مسئله و هدف‌های هر فرد.</p></div>
-    <div class="services-grid">
-      <article class="service reveal"><div class="service-media"><img src="/assets/images/anxiety.webp" alt="" loading="lazy" decoding="async"></div><div class="service-copy"><span class="service-num">01 / ANXIETY</span><h3>اضطراب و نگرانی</h3><p>اضطراب فراگیر، اضطراب اجتماعی، نگرانی‌های مداوم و دشواری در تحمل عدم‌قطعیت.</p><a class="service-reading" href="/articles/gad/">مطالعه مقاله مرتبط: اضطراب فراگیر <span>←</span></a></div></article>
-      <article class="service reveal delay-1"><div class="service-media"><img src="/assets/images/panic-phobia.webp" alt="" loading="lazy" decoding="async"></div><div class="service-copy"><span class="service-num">02 / PANIC & PHOBIA</span><h3>حملات پانیک و فوبیا</h3><p>ترس‌های شدید، حملات اضطرابی و اجتناب از موقعیت‌ها یا محرک‌های ترس‌آور.</p><a class="service-reading" href="/articles/panic/">مطالعه مقاله مرتبط: حمله پنیک <span>←</span></a></div></article>
-      <article class="service reveal delay-2"><div class="service-media"><img src="/assets/images/depression.webp" alt="" loading="lazy" decoding="async"></div><div class="service-copy"><span class="service-num">03 / DEPRESSION</span><h3>افسردگی</h3><p>خلق پایین، بی‌انگیزگی، کاهش لذت و دشواری در انجام فعالیت‌های روزمره.</p><a class="service-reading" href="/articles/depression/">مطالعه مقاله مرتبط: افسردگی <span>←</span></a><a class="service-reading test-reading" href="/tests/depression/">انجام آزمون خودسنجی افسردگی <span>←</span></a></div></article>
-      <article class="service reveal"><div class="service-media"><img src="/assets/images/ocd.webp" alt="" loading="lazy" decoding="async"></div><div class="service-copy"><span class="service-num">04 / OCD</span><h3>وسواس فکری و عملی</h3><p>افکار مزاحم، تردیدهای تکرارشونده و رفتارها یا آیین‌های اجباری.</p></div></article>
-      <article class="service reveal delay-1"><div class="service-media"><img src="/assets/images/trauma-grief.webp" alt="" loading="lazy" decoding="async"></div><div class="service-copy"><span class="service-num">05 / TRAUMA & GRIEF</span><h3>تروما و سوگ</h3><p>پرداختن به پیامدهای تجربه‌های آسیب‌زا و دشواری‌های سازگاری با فقدان.</p></div></article>
-      <article class="service reveal delay-2"><div class="service-media"><img src="/assets/images/life-skills.webp" alt="" loading="lazy" decoding="async"></div><div class="service-copy"><span class="service-num">06 / LIFE SKILLS</span><h3>مهارت‌های زندگی و مدیریت خشم</h3><p>تنظیم هیجان، تصمیم‌گیری، حل مسئله، جرئت‌مندی و مهارت درخواست کردن.</p></div></article>
-    </div>
-  </div></section>
-  <section class="free-tests-section" id="free-tests"><div class="wrap">
-    <div class="section-head reveal"><span class="kicker">SELF-ASSESSMENT / خودسنجی</span><h2>آزمون‌های رایگان</h2><p>با پاسخ دادن به پرسشنامه‌های خودسنجی، دید اولیه‌ای درباره وضعیت روان‌شناختی خود به دست آورید.</p></div>
-    <article class="free-test-card reveal">
-      <div><span class="service-num">01 / DEPRESSION</span><h3>آزمون خودسنجی افسردگی</h3><p>پرسشنامه‌ای برای بررسی اولیه نشانه‌های افسردگی و کمک به تصمیم‌گیری درباره مراجعه برای ارزیابی تخصصی. نتیجه به‌تنهایی تشخیص قطعی نیست.</p></div>
-      <a class="free-test-link" href="/tests/depression/">شروع آزمون رایگان <span> ←</span></a>
-    </article>
-  </div></section>
-  <section id="approach"><div class="wrap method-grid">
-    <div class="method-visual reveal"><img src="/assets/images/cbt-cycle.webp" alt="چرخه درمان شناختی‌رفتاری؛ ارتباط متقابل فکر، احساس و رفتار" width="1024" height="768" loading="lazy" decoding="async"></div>
-    <div class="method-copy reveal delay-1"><span class="kicker">THERAPEUTIC APPROACH / رویکرد درمانی</span><h2>درمان شناختی‌رفتاری<br>(CBT) چیست؟</h2>
-      <p>درمان شناختی‌رفتاری رویکردی ساختارمند و مبتنی بر شواهد علمی است که ارتباط میان افکار، هیجان‌ها و رفتارها را بررسی می‌کند. در این رویکرد، درمانگر و مراجع با همکاری یکدیگر مسئله و هدف‌های درمان را مشخص می‌کنند و از مهارت‌ها و تمرین‌های متناسب با نیاز فرد کمک می‌گیرند.</p>
-      <a class="method-reading" href="/articles/cbt/">بیشتر درباره درمان شناختی‌رفتاری بخوانید <span>←</span></a><div class="method-points"><div class="method-point">تعیین هدف‌های روشن</div><div class="method-point">همکاری درمانگر و مراجع</div><div class="method-point">بررسی الگوهای فکری</div><div class="method-point">تمرین مهارت‌های کاربردی</div></div>
-    </div>
-  </div></section>
-  <section class="resume" id="credentials"><div class="wrap">
-    <div class="section-head reveal"><span class="kicker">EDUCATION & EXPERIENCE / سوابق</span><h2>مسیر تحصیلی و حرفه‌ای</h2><p>بخشی از سوابق دانشگاهی، پژوهشی و دوره‌های تخصصی.</p></div>
-    <div class="timeline">
-      <article class="timeline-card reveal"><span class="timeline-icon">⌂</span><div><h3>کارشناسی ارشد روان‌شناسی عمومی</h3><p>دانشگاه گیلان ـ رشت</p></div></article>
-      <article class="timeline-card reveal delay-1"><span class="timeline-icon">⌘</span><div><h3>کارشناسی علوم سلولی و مولکولی</h3><p>دانشگاه گیلان ـ رشت</p></div></article>
-      <article class="timeline-card reveal delay-2"><span class="timeline-icon">✧</span><div><h3>دوره ۱۰۰ ساعته تربیت درمانگر حرفه‌ای CBT</h3><p>آموزش تخصصی درمان شناختی‌رفتاری</p></div></article>
-      <article class="timeline-card reveal"><span class="timeline-icon">✧</span><div><h3>دوره ۴۸ ساعته تربیت مربی مهارت‌های زندگی (TOT)</h3><p>آموزش مهارت‌های زندگی</p></div></article>
-      <article class="timeline-card reveal delay-1"><span class="timeline-icon">＋</span><div><h3>دوره‌های مداخله در سوگ و بحران خودکشی</h3><p>آموزش مداخلات مبتنی بر CBT</p></div></article>
-      <article class="timeline-card reveal delay-2"><span class="timeline-icon">◎</span><div><h3>سابقه فعالیت درمانی و پژوهشی</h3><p>۱.۵ سال دستیاری روان‌پزشک و ۲ سال فعالیت به‌عنوان مشاور در بهداری نیروی زمینی ارتش.</p></div></article>
-      <article class="timeline-card reveal"><span class="timeline-icon">⌁</span><div><h3>فعالیت پژوهشی</h3><p>انتشار مقاله علمی درباره ارتباط VNTR ژنی با اختلال بی‌توجهی در کودکان.</p></div></article>
-      <article class="timeline-card reveal delay-1"><span class="timeline-icon">◌</span><div><h3>آموزش‌های تکمیلی</h3><p>گذراندن دوره‌هایی در زمینه نوروساینس و ارزیابی‌های روان‌شناختی.</p></div></article>
-    </div>
-  </div></section>
+  </section>
   <section id="articles"><div class="wrap">
     <div class="section-head reveal"><span class="kicker">ARTICLES / مقاله‌ها</span><h2>مطالعه و شناخت بیشتر</h2><p>مطالب آموزشی روان‌شناسی با زبان ساده و بر پایه رویکرد علمی.</p></div>
     <a class="service reveal" href="/articles/panic/" style="display:block;max-width:760px;min-height:0;padding:28px;border-color:rgba(216,230,168,.25)">
