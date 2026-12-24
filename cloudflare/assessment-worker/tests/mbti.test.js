@@ -9,6 +9,20 @@ test("پرسشنامه MBTI دقیقاً ۸۷ سؤال دوتایی دارد",()
   assert.ok(QUESTIONS.every(q=>q.options.length===2&&q.axis>=0&&q.axis<4));
 });
 
+test("متن سؤال ۵۰ با نسخه کامل منتشرشده از همین پرسشنامه تطبیق دارد",()=>{
+  assert.equal(QUESTIONS[49].options[0],"مردم خیلی دوست دارند که شما آن را انجام دهید");
+  assert.equal(QUESTIONS[49].options[1],"این منطقی‌ترین کاری است که انجام می‌دهید");
+  assert.equal(QUESTIONS[49].axis,2);
+});
+
+test("همه نمره‌های جدول منبع در بازه صفر تا دو و با ساختار دوگزینه‌ای هستند",()=>{
+  assert.equal(QUESTIONS.length,87);
+  for(const q of QUESTIONS){
+    assert.equal(q.a.length,2);assert.equal(q.b.length,2);
+    for(const score of [...q.a,...q.b]) assert.ok(Number.isInteger(score)&&score>=0&&score<=2);
+  }
+});
+
 test("هر چهار بُعد در داده‌ها حضور دارند",()=>{
   assert.deepEqual([...new Set(QUESTIONS.map(q=>q.axis))],[0,1,2,3]);
   assert.equal(AXES.length,4);
