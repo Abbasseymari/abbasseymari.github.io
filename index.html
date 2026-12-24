@@ -342,7 +342,8 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
     .profile-record p strong{display:block;font-weight:600}
     .profile-record p small{display:block;color:#9fb1a4;font-size:11px;line-height:1.8}
     .research-title{display:block;margin-top:9px;color:#c5d2c8;font-family:Georgia,'Times New Roman',serif;font-size:13px;font-weight:600;line-height:1.55;letter-spacing:0;text-align:justify;text-justify:inter-word;direction:ltr;overflow-wrap:anywhere}
-    .research-links{display:flex;align-items:flex-start;gap:17px;margin-top:13px;direction:ltr}
+    .profile-record p strong::before,.research-title::before{content:"";display:inline-block;width:5px;height:5px;margin-inline-end:8px;margin-bottom:2px;border-radius:50%;background:var(--lime);vertical-align:middle;box-shadow:0 0 7px rgba(216,230,168,.35)}
+    .research-links{display:flex;align-items:flex-start;justify-content:center;width:100%;gap:24px;margin-top:16px;direction:ltr}
     .research-link{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:58px;color:#dce7d9;text-decoration:none;font-size:10px;line-height:1.4;transition:transform .2s ease,color .2s ease}
     .research-link:hover{transform:translateY(-2px);color:var(--lime)}
     .research-link img{display:block;width:48px;height:48px;border-radius:50%;object-fit:contain;background:#fff;box-shadow:0 3px 12px rgba(0,0,0,.18)}
