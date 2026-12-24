@@ -111,7 +111,9 @@ export default {
           { role: "system", content: system },
           { role: "user", content: JSON.stringify(prompt) }
         ],
-        max_tokens: 1100,
+        // Gemma 4 may spend its generation budget on internal reasoning unless thinking is disabled.
+        chat_template_kwargs: { enable_thinking: false },
+        max_completion_tokens: 1800,
         temperature: 0.2
       });
 
