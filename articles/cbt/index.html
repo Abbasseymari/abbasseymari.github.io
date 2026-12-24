@@ -42,6 +42,50 @@ h1,h2,h3,h4,h5,h6{font-family:'IP Poster',Vazir,Tahoma,sans-serif!important}
 h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+
+/* Mobile typography and spacing refinement */
+@media (max-width: 650px) {
+  html { scroll-padding-top: 76px; }
+  body { line-height: 1.95; }
+  h1, h2, h3, h4, h5, h6 {
+    line-height: 1.65 !important;
+    overflow-wrap: normal;
+    word-break: normal;
+    text-wrap: pretty;
+  }
+  p, li { text-wrap: pretty; }
+  p { margin-block: 0 1rem; }
+  h1 { margin-block: 0 1.15rem; }
+  h2 { margin-block: 2rem .8rem; }
+  h3 { margin-block: 1.45rem .65rem; }
+  .hero h1 { margin: 0 0 1.2rem; line-height: 1.65 !important; }
+  .hero p, .subtitle, .intro { margin-top: .65rem; margin-bottom: 1.35rem; line-height: 2.05; }
+  .section-head h2 { margin: .55rem 0 .85rem; line-height: 1.7 !important; }
+  .section-head p { margin-top: .35rem; line-height: 2.05; }
+  .content { text-align: right !important; text-justify: auto !important; }
+  .content h2 { margin: 2.25rem 0 .85rem !important; line-height: 1.7 !important; }
+  .content h3 { margin: 1.65rem 0 .65rem !important; line-height: 1.7 !important; }
+  .content p, .content ul, .content ol, .content li {
+    text-align: right !important;
+    line-height: 2.05 !important;
+  }
+  .content p { margin: 0 0 1.15rem; }
+  .content ul, .content ol { padding-right: 1.35rem; margin: .5rem 0 1.2rem; }
+  .service h3, .timeline-card h3 { line-height: 1.7 !important; margin: .8rem 0 .55rem; }
+  .service p, .timeline-card p { line-height: 2.05 !important; }
+  .method-copy h2 { line-height: 1.7 !important; margin: .65rem 0 1rem; }
+  .method-copy p { line-height: 2.1 !important; margin-bottom: 1rem; }
+  .free-test-card h3 { line-height: 1.7 !important; margin: .65rem 0 .6rem; }
+  .free-test-card p { line-height: 2.05 !important; }
+  .wrap { max-width: 100%; }
+}
+@media (max-width: 390px) {
+  .hero h1 { font-size: clamp(32px, 9.2vw, 37px) !important; letter-spacing: -.5px !important; }
+  .section-head h2 { font-size: clamp(25px, 7.3vw, 29px) !important; }
+  .content h2 { font-size: 23px !important; }
+  .content h3 { font-size: 18px !important; }
+}
+
 </style>
 <meta property="og:site_name" content="عباس سیمری">
 <meta name="twitter:card" content="summary">
