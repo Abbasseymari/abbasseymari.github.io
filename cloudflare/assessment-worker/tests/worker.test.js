@@ -63,7 +63,7 @@ test("درخواست معتبر شامل پاسخ غیرصفر سؤال ۹ از 
   const modelPrompt = JSON.parse(calls.input.messages[1].content);
   assert.equal(modelPrompt.itemResponses.length, 21);
   assert.equal(modelPrompt.itemResponses[8].item, 9);
-  assert.equal(modelPrompt.itemResponses[8].selectedSeverity, 2);
+  assert.equal(modelPrompt.itemResponses[8].selectedScore, 2);
   assert.equal(modelPrompt.itemResponses[8].selectedResponse, "دلم می‌خواهد خودم را بکشم.");
 });
 
