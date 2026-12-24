@@ -318,7 +318,7 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
     .profile-layout{display:grid;grid-template-columns:.88fr 1.12fr;gap:18px;align-items:stretch}
     .profile-intro{padding:27px;border:1px solid rgba(216,230,168,.24);border-radius:20px;background:linear-gradient(145deg,#203a32,#172b25);display:flex;flex-direction:column}
     .profile-intro-top{display:flex;align-items:center;gap:15px;padding-bottom:19px;border-bottom:1px solid var(--line)}
-    .profile-monogram{width:60px;height:60px;flex:0 0 60px;display:grid;place-items:center;border-radius:18px;background:var(--lime);color:#17241e;font-family:'IP Poster','Vazir',sans-serif;font-size:23px}
+    .profile-photo{display:block;width:68px;height:68px;flex:0 0 68px;border-radius:50%;object-fit:cover;object-position:center;border:2px solid rgba(216,230,168,.5);box-shadow:0 4px 16px rgba(0,0,0,.2)}
     .profile-eyebrow{display:block;color:var(--lime);font-size:11px}
     .profile-intro h3{font-size:25px;line-height:1.4;margin:2px 0}
     .profile-degree{font-size:12px;color:#b6c6ba}
@@ -448,8 +448,8 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
       <div class="profile-layout">
         <article class="profile-intro reveal">
           <div class="profile-intro-top">
-            <span class="profile-monogram" aria-hidden="true">ع‌س</span>
-            <div><span class="profile-eyebrow">روان‌شناس و روان‌درمانگر</span><h3>عباس سیمری</h3><span class="profile-degree">کارشناسی ارشد روان‌شناسی عمومی</span></div>
+            <img class="profile-photo" src="/assets/images/profile-photo.webp" alt="عباس سیمری">
+            <div><h3>عباس سیمری</h3><span class="profile-degree">کارشناسی ارشد روان‌شناسی عمومی</span></div>
           </div>
           <p>در جلسات درمان، تلاش می‌کنم مسئله هر فرد را با توجه به تجربه‌ها، شرایط و هدف‌های خودش بررسی کنیم و با همکاری یکدیگر، مسیری روشن و قابل پیگیری برای تغییر بسازیم.</p>
           <div class="profile-tags"><span>روان‌درمانی فردی بزرگسالان</span><span>درمان شناختی‌رفتاری (CBT)</span><span>حضوری در آبادان و آنلاین</span></div>
