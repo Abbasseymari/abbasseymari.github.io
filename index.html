@@ -243,6 +243,37 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
   .content h3 { font-size: 18px !important; }
 }
 
+
+/* Clinic photo gallery */
+.clinic-gallery{padding:88px 0 94px;background:linear-gradient(180deg,rgba(20,36,33,.72),rgba(16,29,27,.96));border-block:1px solid var(--line)}
+.clinic-gallery .section-head{margin-bottom:28px}
+.clinic-slider{position:relative}
+.clinic-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-inline:contain;scrollbar-width:none;padding:4px 2px 18px}
+.clinic-track::-webkit-scrollbar{display:none}
+.clinic-slide{position:relative;flex:0 0 min(78%,860px);scroll-snap-align:center;overflow:hidden;border:1px solid rgba(216,230,168,.2);border-radius:22px;background:#1a302b;box-shadow:0 20px 55px rgba(0,0,0,.24)}
+.clinic-slide img{display:block;width:100%;height:clamp(260px,48vw,510px);object-fit:cover;object-position:center}
+.clinic-caption{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 22px;background:linear-gradient(110deg,rgba(29,52,44,.98),rgba(20,36,33,.98))}
+.clinic-caption strong{font:500 19px/1.7 'IP Poster','Vazir',sans-serif;color:var(--cream)}
+.clinic-caption span{color:var(--muted);font-size:12px}
+.clinic-controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px}
+.clinic-arrow{width:42px;height:42px;border:1px solid rgba(216,230,168,.3);border-radius:50%;background:rgba(255,255,255,.035);color:var(--lime);font-size:22px;cursor:pointer;transition:background .2s,transform .2s}
+.clinic-arrow:hover{background:rgba(216,230,168,.12);transform:translateY(-2px)}
+.clinic-dots{display:flex;align-items:center;justify-content:center;gap:8px}
+.clinic-dot{width:7px;height:7px;border:0;border-radius:20px;background:#61766a;padding:0;cursor:pointer;transition:width .25s,background .25s}
+.clinic-dot[aria-current="true"]{width:24px;background:var(--lime)}
+.clinic-note{margin:17px 0 0;text-align:center;color:#91a398;font-size:12px}
+@media(max-width:650px){
+ .clinic-gallery{padding:66px 0 70px}
+ .clinic-slide{flex-basis:88%;border-radius:17px}
+ .clinic-slide img{height:clamp(230px,66vw,340px)}
+ .clinic-caption{align-items:flex-start;flex-direction:column;gap:2px;padding:13px 15px}
+ .clinic-caption strong{font-size:17px}
+ .clinic-caption span{font-size:11px}
+ .clinic-controls{gap:12px}
+ .clinic-arrow{width:38px;height:38px}
+}
+@media(prefers-reduced-motion:reduce){.clinic-track{scroll-behavior:auto}.clinic-arrow,.clinic-dot{transition:none}}
+
 </style>
 <meta property="og:site_name" content="روانشناسی سیمری">
 <meta property="og:locale" content="fa_IR">
@@ -284,6 +315,53 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
     <div class="trust-item"><b>۰۳</b><span>جلسات حضوری<small>در شهر آبادان</small></span></div>
     <div class="trust-item"><b>۰۴</b><span>جلسات آنلاین<small>با هماهنگی قبلی</small></span></div>
   </div></div>
+
+  <section class="clinic-gallery" id="clinic" aria-labelledby="clinic-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">THE CLINIC / فضای مطب</span>
+        <h2 id="clinic-title">نگاهی به فضای مطب</h2>
+        <p>برای آشنایی بیشتر با محیطی که جلسات حضوری در آن برگزار می‌شود.</p>
+      </div>
+      <div class="clinic-slider reveal">
+        <div class="clinic-track" id="clinicTrack" aria-label="تصاویر فضای مطب">
+          <figure class="clinic-slide">
+            <img src="/assets/images/clinic-building-entrance.webp" alt="ورودی ساختمان محل مطب" loading="lazy" decoding="async">
+            <figcaption class="clinic-caption"><strong>ورودی ساختمان</strong><span>مسیر ورود به محل مطب</span></figcaption>
+          </figure>
+          <figure class="clinic-slide">
+            <img src="/assets/images/clinic-ground-floor-sign.webp" alt="تابلوی راهنمای مطب در طبقه همکف" loading="lazy" decoding="async">
+            <figcaption class="clinic-caption"><strong>تابلوی راهنما</strong><span>راهنمای مراجعه در طبقه همکف</span></figcaption>
+          </figure>
+          <figure class="clinic-slide">
+            <img src="/assets/images/clinic-waiting-room.webp" alt="سالن انتظار مطب" loading="lazy" decoding="async">
+            <figcaption class="clinic-caption"><strong>سالن انتظار</strong><span>فضای انتظار مراجعان</span></figcaption>
+          </figure>
+          <figure class="clinic-slide">
+            <img src="/assets/images/clinic-interior.webp" alt="نمای داخلی فضای مطب" loading="lazy" decoding="async">
+            <figcaption class="clinic-caption"><strong>فضای داخلی مطب</strong><span>نمایی از محیط داخلی</span></figcaption>
+          </figure>
+          <figure class="clinic-slide">
+            <img src="/assets/images/clinic-therapy-room.webp" alt="اتاق درمان و برگزاری جلسات" loading="lazy" decoding="async">
+            <figcaption class="clinic-caption"><strong>اتاق درمان</strong><span>محل برگزاری جلسات حضوری</span></figcaption>
+          </figure>
+        </div>
+        <div class="clinic-controls" aria-label="کنترل تصاویر مطب">
+          <button class="clinic-arrow" type="button" id="clinicPrev" aria-label="تصویر قبلی">›</button>
+          <div class="clinic-dots" id="clinicDots">
+            <button class="clinic-dot" type="button" aria-label="تصویر ۱" aria-current="true"></button>
+            <button class="clinic-dot" type="button" aria-label="تصویر ۲" aria-current="false"></button>
+            <button class="clinic-dot" type="button" aria-label="تصویر ۳" aria-current="false"></button>
+            <button class="clinic-dot" type="button" aria-label="تصویر ۴" aria-current="false"></button>
+            <button class="clinic-dot" type="button" aria-label="تصویر ۵" aria-current="false"></button>
+          </div>
+          <button class="clinic-arrow" type="button" id="clinicNext" aria-label="تصویر بعدی">‹</button>
+        </div>
+        <p class="clinic-note">در تلفن همراه می‌توانید تصاویر را با کشیدن انگشت جابه‌جا کنید.</p>
+      </div>
+    </div>
+  </section>
+
   <section id="about"><div class="wrap about-grid">
     <div class="about-copy reveal"><span class="kicker">درباره من / ABOUT</span><div class="section-head"><h2>درمان، یک مسیر مشترک برای فهم و تغییر</h2></div>
       <p>من عباس سیمری، روان‌شناس و روان‌درمانگر شناختی‌رفتاری (CBT) هستم. در جلسات درمان تلاش می‌کنم مسئله هر فرد را با توجه به تجربه‌ها، شرایط و هدف‌های خودش بررسی کنیم و برای تغییر، مسیری روشن و قابل پیگیری داشته باشیم.</p>
@@ -373,6 +451,37 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
     }, {threshold: 0.1, rootMargin: '0px 0px -45px 0px'});
     revealItems.forEach(item => observer.observe(item));
   } else { revealItems.forEach(item => item.classList.add('show')); }
+
+
+  const clinicTrack = document.getElementById('clinicTrack');
+  if (clinicTrack) {
+    const clinicSlides = [...clinicTrack.querySelectorAll('.clinic-slide')];
+    const clinicDots = [...document.querySelectorAll('#clinicDots .clinic-dot')];
+    let clinicIndex = 0;
+    const showClinicSlide = (index) => {
+      clinicIndex = (index + clinicSlides.length) % clinicSlides.length;
+      clinicSlides[clinicIndex].scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'nearest', inline:'center'});
+      clinicDots.forEach((dot,i) => dot.setAttribute('aria-current', String(i === clinicIndex)));
+    };
+    document.getElementById('clinicPrev').addEventListener('click', () => showClinicSlide(clinicIndex - 1));
+    document.getElementById('clinicNext').addEventListener('click', () => showClinicSlide(clinicIndex + 1));
+    clinicDots.forEach((dot,i) => dot.addEventListener('click', () => showClinicSlide(i)));
+    let clinicScrollTimer;
+    clinicTrack.addEventListener('scroll', () => {
+      window.clearTimeout(clinicScrollTimer);
+      clinicScrollTimer = window.setTimeout(() => {
+        const center = clinicTrack.getBoundingClientRect().left + clinicTrack.getBoundingClientRect().width / 2;
+        let nearest = 0, distance = Infinity;
+        clinicSlides.forEach((slide,i) => {
+          const rect = slide.getBoundingClientRect();
+          const d = Math.abs(rect.left + rect.width / 2 - center);
+          if (d < distance) { distance = d; nearest = i; }
+        });
+        clinicIndex = nearest;
+        clinicDots.forEach((dot,i) => dot.setAttribute('aria-current', String(i === clinicIndex)));
+      }, 70);
+    }, {passive:true});
+  }
 
   const progress = document.getElementById('scrollProgress');
   const topButton = document.querySelector('.back-to-top');
