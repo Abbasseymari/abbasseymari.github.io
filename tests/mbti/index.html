@@ -108,6 +108,7 @@ function makeSVG(profile){
   labels.forEach(([t,x,y])=>{const el=add("text",{x,y,fill:"#dce7dc","font-size":11,"text-anchor":"middle","font-family":"Vazir"});el.textContent=t;});
 }
 function renderResults(result){
+  $("aiOutput").replaceChildren();$("aiError").classList.remove("show");$("aiLoader").classList.remove("show");$("aiStatus").textContent="گزارش جامع بر پایه الگوی پاسخ‌های شما";$("aiButton").disabled=false;$("aiConsent").checked=false;
   $("questionView").style.display="none";$("result").classList.add("show");
   $("typeCode").textContent=result.type;$("typeName").textContent=TYPE_NAMES[result.type]||"الگوی ترجیحات";
   $("typeLead").textContent="این کد خلاصه چهار ترجیح غالب در پاسخ‌های شماست؛ نه تعریف کامل شخصیت و نه برچسبی تغییرناپذیر.";
