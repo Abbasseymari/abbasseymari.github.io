@@ -66,7 +66,7 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
 .ai-report-heading{display:flex;align-items:center;gap:12px;margin-bottom:16px}
 .ai-spark{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border-radius:14px;background:rgba(216,230,168,.13);color:var(--lime);font-size:23px}
 .ai-report h3{font:500 19px/1.7 Vazir,sans-serif!important;color:var(--lime);margin:0!important}
-.ai-report .ai-status{font:12px/1.8 Vazir,sans-serif;color:var(--muted);margin:1px 0 0}
+.ai-report .ai-status{font:12px/1.8 Vazir,sans-serif;color:var(--muted);margin:1px 0 0}.ai-button{display:block;width:100%;margin:18px 0 14px;padding:16px 22px;border:0;border-radius:13px;background:var(--lime);color:#17241e;font:500 16px Vazir,sans-serif;cursor:pointer;transition:transform .2s,opacity .2s}.ai-button:hover:not(:disabled){transform:translateY(-2px)}.ai-button:disabled{opacity:.65;cursor:wait}
 .ai-loader{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:210px;padding:24px 12px;text-align:center;border:1px dashed rgba(216,230,168,.2);border-radius:15px;background:rgba(16,29,27,.22)}
 .ai-loader[hidden],.ai-error[hidden]{display:none}
 .ai-loader-gear{font-family:Arial,sans-serif!important;font-size:58px;line-height:1;color:var(--lime);animation:aiGearSpin 2.8s linear infinite;filter:drop-shadow(0 0 12px rgba(216,230,168,.18))}
@@ -175,7 +175,7 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
 <div class="advice" id="advice"></div>
 <div class="safety" id="safetyBox"><h3>توجه مهم درباره پاسخ سؤال ۹</h3><p id="safetyText"></p><p id="safetyAction"></p><p class="report-note">این پرسشنامه به‌تنهایی نمی‌تواند میزان خطر فوری را تعیین کند. حتی اگر پاسخ شما در این سؤال صفر بوده، در صورت وجود نگرانی فعلی درباره ایمنی خود، ارزیابی مستقیم انسانی ضروری است.</p></div><div class="detailed-report" id="detailedReport" aria-live="polite"></div><section class="ai-report" id="aiReport" aria-live="polite">
   <div class="ai-report-heading"><span class="ai-spark" aria-hidden="true">✦</span><div><h3>تفسیر هوشمند نتایج</h3><p class="ai-status" id="aiStatus">گزارش تکمیلی آزمون شما</p></div></div>
-  <div class="ai-loader" id="aiLoader" role="status" aria-live="polite"><div class="ai-loader-gear" aria-hidden="true">⚙</div><strong>تفسیر آزمون شما در حال آماده‌شدن است</strong><span>لطفاً شکیبا باشید…</span></div>
+  <button class="ai-button" id="aiButton" type="button">تفسیر با هوش مصنوعی</button><div class="ai-loader" id="aiLoader" role="status" aria-live="polite" hidden><div class="ai-loader-gear" aria-hidden="true">⚙</div><strong>تفسیر آزمون شما در حال آماده‌شدن است</strong><span>لطفاً شکیبا باشید…</span></div>
   <div class="ai-error" id="aiError" hidden></div><div class="ai-output" id="aiOutput"></div>
   <p class="ai-footnote">این تفسیر بر پایه پاسخ‌های شما تهیه شده و جایگزین ارزیابی تخصصی یا تشخیص بالینی نیست.</p>
 </section>
@@ -319,17 +319,17 @@ function renderAIReport(report){
 }
 function setAIStatus(message,output=""){$("aiStatus").textContent=message;if(output)renderAIReport(output);}
 async function requestAIReport(total,band){
-  $("aiReport").style.display="block";$("aiLoader").hidden=false;$("aiError").hidden=true;$("aiOutput").replaceChildren();
+  const button=$("aiButton");button.disabled=true;button.textContent="در حال تهیه تفسیر…";$("aiLoader").hidden=false;$("aiError").hidden=true;$("aiOutput").replaceChildren();
   $("aiStatus").textContent="در حال آماده‌سازی گزارش تکمیلی";
   const payload={consent:true,testId:"bdi-ii-fa",score:total,severity:band.level,answers:answers.slice()};
   try{
     const response=await fetch(AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),cache:"no-store"});
-    const data=await response.json();if(!response.ok)throw new Error(data.error||"سرویس موقتاً در دسترس نیست.");
-    $("aiLoader").hidden=true;$("aiStatus").textContent="گزارش شما آماده است";renderAIReport(data.report);
+    const data=await response.json();if(!response.ok)throw new Error(data.error||"سرویس موقتاً در دسترس نیست.");if(!data.report)throw new Error("گزارش قابل استفاده‌ای دریافت نشد.");
+    $("aiLoader").hidden=true;$("aiStatus").textContent="گزارش شما آماده است";renderAIReport(data.report);button.hidden=true;
   }catch(error){
     $("aiLoader").hidden=true;$("aiError").hidden=false;
     $("aiError").textContent="آماده‌سازی تفسیر با مشکل روبه‌رو شد. گزارش نمره آزمون همچنان در دسترس است. "+(error.message||"لطفاً کمی بعد دوباره تلاش کنید.");
-    $("aiStatus").textContent="تولید گزارش انجام نشد";
+    $("aiStatus").textContent="تولید گزارش انجام نشد";button.disabled=false;button.textContent="تلاش مجدد برای تفسیر";
   }
 }
 function finish(){
@@ -346,14 +346,14 @@ function finish(){
     $('safetyAction').textContent='اگر اکنون قصد یا برنامه‌ای برای آسیب‌زدن به خود دارید، وسیله یا امکان اقدام در دسترس شماست، یا مطمئن نیستید بتوانید ایمن بمانید: تنها نمانید، از یک فرد قابل اعتماد بخواهید کنار شما بماند، از دسترسی به وسایل آسیب‌رسان فاصله بگیرید و همین حالا به نزدیک‌ترین اورژانس بیمارستان مراجعه کنید یا با خدمات اورژانسی محل زندگی خود تماس بگیرید.';
   }
   renderDetailedReport(total,band);
-  requestAIReport(total,band);
   $('stepLabel').textContent='پایان پرسشنامه';$('percentLabel').textContent='۱۰۰٪ تکمیل‌شده';$('progressBar').style.width='100%';$('progress').setAttribute('aria-valuenow','21');
   window.scrollTo({top:0,behavior:'smooth'});
 }
 $('prevBtn').addEventListener('click',()=>{if(current>0){current--;render();}});
 
 $('reviewBtn').addEventListener('click',()=>{current=0;render();});
-$('restartBtn').addEventListener('click',()=>{answers.fill(null);current=0;$('aiLoader').hidden=true;$('aiError').hidden=true;$('aiOutput').replaceChildren();$('aiStatus').textContent='گزارش تکمیلی آزمون شما';$('aiReport').style.display='block';render();});
+$("aiButton").addEventListener("click",()=>{const total=answers.reduce((sum,a,i)=>sum+scoreAt(i,a),0);const bands=[{max:13,label:"حداقل",level:"minimal"},{max:19,label:"خفیف",level:"mild"},{max:28,label:"متوسط",level:"moderate"},{max:63,label:"شدید",level:"severe"}];const band=bands.find(b=>total<=b.max);requestAIReport(total,band);});
+$("restartBtn").addEventListener('click',()=>{answers.fill(null);current=0;$('aiLoader').hidden=true;$('aiError').hidden=true;$('aiOutput').replaceChildren();$('aiStatus').textContent='گزارش تکمیلی آزمون شما';$("aiButton").hidden=false;$("aiButton").disabled=false;$("aiButton").textContent="تفسیر با هوش مصنوعی";$('aiReport').style.display='block';render();});
 render();
 </script>
 </body></html>
