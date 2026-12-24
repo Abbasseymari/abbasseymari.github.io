@@ -67,8 +67,8 @@ test("پاسخ سؤال ۹ همراه با متن گزینه انتخاب‌شد
   assert.equal(prompt.itemResponses.length, 21);
   assert.equal(item9.selectedSeverity, 2);
   assert.equal(item9.selectedResponse, "دلم می‌خواهد خودم را بکشم.");
-  assert.match(system, /پاسخ سؤال ۹ را نادیده نگیر/);
-  assert.match(system, /اعلام نکن که فرد ایمن است/);
+  assert.match(system, /پاسخ سؤال ۹ را در نظر بگیر/);
+  assert.match(system, /ایمن بودن فرد نتیجه‌گیری نکن/);
 });
 
 test("نمره یا سطح شدت دستکاری‌شده پذیرفته نمی‌شود", () => {
