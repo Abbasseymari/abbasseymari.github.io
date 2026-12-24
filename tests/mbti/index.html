@@ -107,13 +107,12 @@ body,button,input{font-family:Vazir,Tahoma,sans-serif}h1,h2,h3,h4{font-family:'I
 <div class="result-block"><h3>نمره‌های چهار بُعد</h3><div class="axis-grid" id="axisGrid"></div></div>
 <div class="result-block"><h3>نیم‌رخ گرافیکی ترجیحات</h3><div class="profile-chart"><svg id="radar" class="radar" viewBox="0 0 320 300" role="img" aria-label="نمودار چهار بُعد ترجیحات"></svg><div class="chart-legend" id="chartLegend"></div></div></div>
 <div class="result-block"><h3>برداشت اولیه</h3><div id="localInsight" class="insight"></div></div>
-<div class="consent-box"><label><input type="checkbox" id="aiConsent"><span>با ارسال پاسخ‌های ۸۷ سؤال به سرویس هوش مصنوعی برای تهیه گزارش تحلیلی موافقم. پاسخ‌ها برای تولید گزارش پردازش می‌شوند و در کد این سایت ذخیره نمی‌شوند. اگر موافق نیستم، می‌توانم فقط نتیجه و نمودار اولیه را ببینم.</span></label></div>
 <section class="ai-report" id="aiReport">
 <div class="ai-heading"><span class="ai-icon" aria-hidden="true">✦</span><div><h3>گزارش تحلیلی هوش مصنوعی</h3><p class="ai-status" id="aiStatus">گزارش جامع بر پایه الگوی پاسخ‌های شما</p></div></div>
 <div class="ai-loader" id="aiLoader"><div><div class="spinner"></div><strong>در حال تحلیل پاسخ‌ها و آماده‌سازی گزارش…</strong></div></div>
 <div class="ai-error" id="aiError"></div><div class="ai-output" id="aiOutput"></div>
 <p class="caution">نتایج این آزمون جایگزین ارزیابی انسانی نمی‌شود.</p>
-<div class="actions"><button class="btn primary" id="aiButton" type="button">تهیه گزارش هوشمند</button><button class="btn secondary" id="saveReportBtn" type="button" disabled>ذخیره گزارش PDF</button></div>
+<div class="actions"><button class="btn secondary" id="saveReportBtn" type="button" disabled>ذخیره گزارش PDF</button></div>
 </section>
 
 <div class="actions screen-actions"><button class="btn secondary" id="reviewBtn" type="button">بازبینی پاسخ‌ها</button><button class="btn secondary" id="restartBtn" type="button">شروع دوباره</button></div>
@@ -162,7 +161,7 @@ function makeSVG(profile){
 }
 function renderResults(result){
   $("saveReportBtn").disabled=true;
-  $("aiOutput").replaceChildren();$("aiError").classList.remove("show");$("aiLoader").classList.remove("show");$("aiStatus").textContent="گزارش جامع بر پایه الگوی پاسخ‌های شما";$("aiButton").disabled=false;$("aiConsent").checked=false;
+  $("aiOutput").replaceChildren();$("aiError").classList.remove("show");$("aiLoader").classList.remove("show");$("aiStatus").textContent="گزارش هوشمند پس از تکمیل آزمون به‌صورت خودکار آماده می‌شود";
   $("questionView").style.display="none";$("result").classList.add("show");
   $("typeCode").textContent=result.type;$("typeName").textContent=TYPE_NAMES[result.type]||"الگوی ترجیحات";
   $("typeLead").textContent="این کد خلاصه چهار ترجیح غالب در پاسخ‌های شماست؛ نه تعریف کامل شخصیت و نه برچسبی تغییرناپذیر.";
@@ -201,28 +200,26 @@ function renderAI(text){
   });
 }
 async function requestAI(){
-  if(!$("aiConsent").checked){$("aiError").textContent="برای ارسال پاسخ‌ها باید رضایت خود را فعال کنید. نتیجه اولیه بدون ارسال پاسخ‌ها در دسترس است.";$("aiError").classList.add("show");return;}
-  $("aiButton").disabled=true;$("aiLoader").classList.add("show");$("aiError").classList.remove("show");$("aiOutput").replaceChildren();$("aiStatus").textContent="در حال تحلیل الگوی پاسخ‌ها";
+  $("aiLoader").classList.add("show");$("aiError").classList.remove("show");$("aiOutput").replaceChildren();$("aiStatus").textContent="در حال تحلیل الگوی پاسخ‌ها";
   try{
     const response=await fetch(AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({consent:true,testId:"mbti-87-fa",type:lastResult.type,answers:answers.slice()}),cache:"no-store"});
     const data=await response.json();if(!response.ok)throw new Error(data.error||"سرویس موقتاً در دسترس نیست.");
     $("aiLoader").classList.remove("show");$("aiStatus").textContent="گزارش تحلیلی آماده است";renderAI(data.report);$("saveReportBtn").disabled=false;
   }catch(error){$("aiLoader").classList.remove("show");$("aiError").textContent="تولید گزارش با مشکل مواجه شد؛ نتیجه و نمودار اولیه همچنان در دسترس است. "+(error.message||"");$("aiError").classList.add("show");$("aiStatus").textContent="گزارش هوشمند تولید نشد";}
-  finally{$("aiButton").disabled=false;}
+  finally{}
 }
-function finish(){lastResult=scoreMBTI(answers);renderResults(lastResult);}
+function finish(){lastResult=scoreMBTI(answers);renderResults(lastResult);requestAI();}
 $("prevBtn").addEventListener("click",()=>{if(current>0){current--;renderQuestion();}});
 
 $("reviewBtn").addEventListener("click",()=>{current=0;renderQuestion();window.scrollTo({top:0,behavior:"smooth"});});
-$("restartBtn").addEventListener("click",()=>{answers.fill(null);current=0;lastResult=null;$("saveReportBtn").disabled=true;$("aiOutput").replaceChildren();$("aiError").classList.remove("show");$("aiLoader").classList.remove("show");$("aiStatus").textContent="گزارش جامع بر پایه الگوی پاسخ‌های شما";$("aiConsent").checked=false;renderQuestion();window.scrollTo({top:0,behavior:"smooth"});});
+$("restartBtn").addEventListener("click",()=>{answers.fill(null);current=0;lastResult=null;$("saveReportBtn").disabled=true;$("aiOutput").replaceChildren();$("aiError").classList.remove("show");$("aiLoader").classList.remove("show");$("aiStatus").textContent="گزارش جامع بر پایه الگوی پاسخ‌های شما";renderQuestion();window.scrollTo({top:0,behavior:"smooth"});});
 $("saveReportBtn").addEventListener("click",()=>{
   if(!$("aiOutput").textContent.trim())return;
   $("printDate").textContent="تاریخ تهیه: "+new Intl.DateTimeFormat("fa-IR",{dateStyle:"long"}).format(new Date());
   $("printTypeCode").textContent=lastResult?.type||"";
   $("printTypeName").textContent=$("typeName").textContent;
-  window.print();
+  if(typeof window.print==="function"){window.focus();window.print();}else{throw new Error("چاپ در این مرورگر پشتیبانی نمی‌شود.");}
 });
-$("aiButton").addEventListener("click",requestAI);
 renderQuestion();
 </script>
 </body></html>
