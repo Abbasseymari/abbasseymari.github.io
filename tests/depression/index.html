@@ -38,7 +38,7 @@ main{padding:42px 0 80px}.intro{margin-bottom:26px}.eyebrow{color:var(--lime);fo
 .therapist-phone{color:var(--cream);direction:ltr;unicode-bidi:isolate}
 .therapist-instagram{font-size:11px!important;color:#aebdb2!important;margin:13px 0 0!important}
 .therapist-instagram a{color:var(--lime);text-decoration:underline;text-underline-offset:3px}
-.detailed-report{margin:22px 0;padding:20px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.025)}.detailed-report h3{font:400 20px/1.8 'IP Poster',Vazir,sans-serif;color:var(--lime);margin:0 0 8px}.detailed-report h4{font:500 15px Vazir,sans-serif;color:var(--cream);margin:18px 0 7px}.detailed-report p{font-size:14px;line-height:2;color:#d1dbd2;margin:7px 0}.report-items{display:grid;gap:10px;margin:12px 0}.report-item{padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.025)}.report-item-head{display:flex;justify-content:space-between;gap:12px;color:var(--lime);font-size:13px}.report-item p{margin:5px 0 0;font-size:13px}.report-note{font-size:12px!important;color:var(--muted)!important}.report-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.safety p{font-size:14px;line-height:2}
+.ai-report{margin:22px 0;padding:20px;border:1px solid rgba(185,214,194,.3);border-radius:15px;background:rgba(185,214,194,.045)}.ai-report h3{font:400 20px/1.8 "IP Poster",Vazir,sans-serif;color:var(--lime);margin:0 0 8px}.ai-report p{font-size:14px;line-height:2;color:#d1dbd2}.ai-report .ai-output{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/2 Vazir,sans-serif;color:#e5ebe3;margin-top:12px}.ai-status{font-size:13px;color:var(--muted)}.consent-box{margin:18px 0;padding:15px 17px;border:1px solid rgba(185,214,194,.28);border-radius:13px;background:rgba(185,214,194,.045);font-size:13px;color:#d1dbd2}.consent-box label{display:flex;align-items:flex-start;gap:10px;cursor:pointer}.consent-box input{width:18px;height:18px;flex:0 0 18px;margin-top:5px;accent-color:var(--lime)}.detailed-report{margin:22px 0;padding:20px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.025)}.detailed-report h3{font:400 20px/1.8 'IP Poster',Vazir,sans-serif;color:var(--lime);margin:0 0 8px}.detailed-report h4{font:500 15px Vazir,sans-serif;color:var(--cream);margin:18px 0 7px}.detailed-report p{font-size:14px;line-height:2;color:#d1dbd2;margin:7px 0}.report-items{display:grid;gap:10px;margin:12px 0}.report-item{padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.025)}.report-item-head{display:flex;justify-content:space-between;gap:12px;color:var(--lime);font-size:13px}.report-item p{margin:5px 0 0;font-size:13px}.report-note{font-size:12px!important;color:var(--muted)!important}.report-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.safety p{font-size:14px;line-height:2}
 .fineprint{font-size:12px;color:#b6c2b9;border-top:1px solid var(--line);padding-top:18px;margin-top:24px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 footer{border-top:1px solid var(--line);padding:23px 0;color:#91a196;font-size:12px;text-align:center}
 @media(max-width:520px){main{padding-top:28px}.quiz{border-radius:17px}.option{padding:13px}.option-text{font-size:14px}.controls .btn{padding:11px 15px}.top{height:65px}}
@@ -80,7 +80,7 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
 <div class="eyebrow">خودسنجی سلامت روان</div>
 <h1>آزمون افسردگی</h1>
 <p>این پرسشنامه شامل ۲۱ گروه جمله است. هر گروه را با دقت بخوانید و فقط یک جمله را انتخاب کنید که بهتر از همه احساس شما را در دو هفته گذشته تا امروز توصیف می‌کند. در هر گروه فقط یک گزینه را انتخاب کنید.</p>
-<div class="notice"><strong>پیش از شروع:</strong> پاسخ درست یا غلط وجود ندارد. بر اساس تجربه واقعی خود پاسخ دهید. پاسخ‌ها فقط در همین مرورگر محاسبه می‌شوند و برای ما ارسال یا ذخیره نمی‌شوند. تکمیل پرسشنامه جایگزین ارزیابی تخصصی یا تشخیص بالینی نیست.</div>
+<div class="notice"><strong>پیش از شروع:</strong> پاسخ درست یا غلط وجود ندارد. بر اساس تجربه واقعی خود پاسخ دهید. اگر رضایت ندهید، پاسخ‌ها فقط در همین مرورگر محاسبه می‌شوند. تکمیل پرسشنامه جایگزین ارزیابی تخصصی یا تشخیص بالینی نیست.</div><div class="consent-box"><label><input id="aiConsent" type="checkbox"><span><strong>رضایت برای تحلیل هوشمند:</strong> با انتخاب این گزینه، پس از پایان آزمون، پاسخ‌های من (به‌جز پاسخ سؤال ۹) و نمره محاسبه‌شده به سرویس هوش مصنوعی Cloudflare ارسال می‌شود تا گزارش تکمیلی تولید شود. این اطلاعات برای تولید پاسخ پردازش می‌شوند و در این سایت ذخیره نمی‌شوند. تحلیل اختیاری است؛ بدون انتخاب این گزینه نیز می‌توانم آزمون را انجام دهم و گزارش اولیه را ببینم. تا پیش از پایان آزمون می‌توانم رضایت را با برداشتن تیک لغو کنم.</span></label><p class="report-note">پاسخ سؤال ۹ درباره افکار خودکشی یا آسیب به خود هرگز به مدل هوش مصنوعی ارسال نمی‌شود. در صورت انتخاب هر گزینه غیر از صفر در این سؤال، تحلیل خودکار اجرا نخواهد شد و راهنمای ایمنی انسانی نمایش داده می‌شود.</p></div>
 </section>
 <section class="quiz" id="quiz" aria-live="polite">
 <div class="quiz-head"><span id="stepLabel">سؤال ۱ از ۲۱</span><strong id="percentLabel">۰٪ تکمیل‌شده</strong></div>
@@ -96,7 +96,7 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
 <div class="eyebrow">نتیجه خودسنجی</div><h2>گزارش نمره شما</h2>
 <div class="result-score"><div class="score-circle"><div><strong id="scoreValue">۰</strong><small>از ۶۳</small></div></div><div><span class="band" id="bandLabel"></span><p id="bandText" style="margin:9px 0 0"></p></div></div>
 <div class="advice" id="advice"></div>
-<div class="safety" id="safetyBox"><h3>توجه مهم درباره پاسخ سؤال ۹</h3><p id="safetyText"></p><p id="safetyAction"></p><p class="report-note">این پرسشنامه به‌تنهایی نمی‌تواند میزان خطر فوری را تعیین کند. حتی اگر پاسخ شما در این سؤال صفر بوده، در صورت وجود نگرانی فعلی درباره ایمنی خود، ارزیابی مستقیم انسانی ضروری است.</p></div><div class="detailed-report" id="detailedReport" aria-live="polite"></div>
+<div class="safety" id="safetyBox"><h3>توجه مهم درباره پاسخ سؤال ۹</h3><p id="safetyText"></p><p id="safetyAction"></p><p class="report-note">این پرسشنامه به‌تنهایی نمی‌تواند میزان خطر فوری را تعیین کند. حتی اگر پاسخ شما در این سؤال صفر بوده، در صورت وجود نگرانی فعلی درباره ایمنی خود، ارزیابی مستقیم انسانی ضروری است.</p></div><div class="detailed-report" id="detailedReport" aria-live="polite"></div><section class="ai-report" id="aiReport" aria-live="polite"><h3>تفسیر تکمیلی هوش مصنوعی</h3><p class="ai-status" id="aiStatus">این بخش فقط در صورت رضایت قبلی شما فعال می‌شود.</p><div class="ai-output" id="aiOutput"></div></section>
 <section class="therapist-card" aria-label="اطلاعات درمانگر و دریافت نوبت">
 <h3 id="contactHeading">برای بررسی دقیق‌تر و دریافت نوبت</h3>
 <p class="therapist-name">عباس سیمری</p>
@@ -138,6 +138,7 @@ const questions = [
 {title:"۲۰. خستگی",options:["بیش از حد معمول، خسته یا ناتوان نیستم.","زودتر از حد معمول، احساس خستگی یا ناتوانی می‌کنم.","خسته‌تر یا ناتوان‌تر از آن هستم که بتوانم بسیاری از کارهایی را که قبلاً انجام می‌دادم، انجام دهم.","خسته‌تر یا ناتوان‌تر از آن هستم که بتوانم بیشتر کارهایی را که قبلاً انجام می‌دادم، انجام دهم."]},
 {title:"۲۱. کاهش علاقه جنسی",options:["تغییر تازه‌ای در علاقه من به امور جنسی پدید نیامده است.","علاقه‌ام به امور جنسی کمتر از گذشته شده است.","علاقه‌ام به امور جنسی در حال حاضر خیلی کمتر شده است.","علاقه به امور جنسی را کاملاً از دست داده‌ام."]}
 ];
+const AI_ENDPOINT = "https://seymari-assessment-ai.seymari1994.workers.dev/";
 const answers = Array(questions.length).fill(null);
 let current = 0;
 const $ = id => document.getElementById(id);
@@ -196,6 +197,16 @@ function renderDetailedReport(total,band){
   box.append(nextTitle,next);
   const limitation=document.createElement('p');limitation.className='report-note';limitation.textContent='محدودیت تفسیر: این گزارش بر پایه پاسخ‌های خوداظهاری و نمره کل تهیه شده است. آزمون به‌تنهایی علت نشانه‌ها، تشخیص، خطر خودکشی، یا مناسب‌ترین درمان را مشخص نمی‌کند. بررسی مدت نشانه‌ها، میزان اختلال در عملکرد، شرایط جسمی و دارویی و مصاحبه بالینی ضروری است.';box.append(limitation);
 }
+function setAIStatus(message, output=""){ $("aiStatus").textContent=message; $("aiOutput").textContent=output; }
+async function requestAIReport(total,band){
+  $("aiReport").style.display="block";
+  if(!$("aiConsent").checked){setAIStatus("تحلیل هوش مصنوعی اجرا نشد؛ رضایت ارسال اطلاعات ثبت نشده است.");return;}
+  if(answers[8]!==0){setAIStatus("به دلیل پاسخ غیرصفر به سؤال ۹، پاسخ‌های شما به هوش مصنوعی ارسال نمی‌شود. راهنمای ایمنی بالا را دنبال کنید و برای ارزیابی مستقیم با متخصص یا خدمات فوری محل زندگی خود تماس بگیرید.");return;}
+  if(!AI_ENDPOINT){setAIStatus("زیرساخت هوش مصنوعی هنوز به سایت متصل نشده است. گزارش اولیه شما در دسترس است.");return;}
+  setAIStatus("در حال تولید گزارش تکمیلی؛ لطفاً چند لحظه صبر کنید…");
+  const payload={consent:true,testId:"bdi-ii-fa",score:total,severity:band.level,answers:answers.filter((_,index)=>index!==8)};
+  try{const response=await fetch(AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),cache:"no-store"});const data=await response.json();if(!response.ok)throw new Error(data.error||"سرویس موقتاً در دسترس نیست.");setAIStatus("گزارش تکمیلی تولید شد. این متن ابزار کمکی است و تشخیص بالینی محسوب نمی‌شود.",data.report);}catch(error){setAIStatus("تولید گزارش با مشکل مواجه شد: "+(error.message||"خطای ارتباطی")+". گزارش اولیه آزمون همچنان در دسترس است.");}
+}
 function finish(){
   const total=answers.reduce((sum,a,i)=>sum+scoreAt(i,a),0);
   const bands=[{max:13,label:'حداقل',level:'minimal',color:'#83c995',text:'نمره در بازه حداقل قرار گرفته است.'},{max:19,label:'خفیف',level:'mild',color:'#b5cf82',text:'نمره در بازه خفیف قرار گرفته است.'},{max:28,label:'متوسط',level:'moderate',color:'#f0ad55',text:'نمره در بازه متوسط قرار گرفته است.'},{max:63,label:'شدید',level:'severe',color:'#f07870',text:'نمره در بازه شدید قرار گرفته است.'}];
@@ -210,13 +221,14 @@ function finish(){
     $('safetyAction').textContent='اگر اکنون قصد یا برنامه‌ای برای آسیب‌زدن به خود دارید، وسیله یا امکان اقدام در دسترس شماست، یا مطمئن نیستید بتوانید ایمن بمانید: تنها نمانید، از یک فرد قابل اعتماد بخواهید کنار شما بماند، از دسترسی به وسایل آسیب‌رسان فاصله بگیرید و همین حالا به نزدیک‌ترین اورژانس بیمارستان مراجعه کنید یا با خدمات اورژانسی محل زندگی خود تماس بگیرید.';
   }
   renderDetailedReport(total,band);
+  requestAIReport(total,band);
   $('stepLabel').textContent='پایان پرسشنامه';$('percentLabel').textContent='۱۰۰٪ تکمیل‌شده';$('progressBar').style.width='100%';$('progress').setAttribute('aria-valuenow','21');
   window.scrollTo({top:0,behavior:'smooth'});
 }
 $('prevBtn').addEventListener('click',()=>{if(current>0){current--;render();}});
 $('nextBtn').addEventListener('click',()=>{if(answers[current]===null){$('error').textContent='برای ادامه، یک گزینه را انتخاب کنید.';return;}if(current<20){current++;render();}else finish();});
 $('reviewBtn').addEventListener('click',()=>{current=0;render();});
-$('restartBtn').addEventListener('click',()=>{answers.fill(null);current=0;render();});
+$('restartBtn').addEventListener('click',()=>{answers.fill(null);current=0;$('aiConsent').checked=false;setAIStatus('این بخش فقط در صورت رضایت قبلی شما فعال می‌شود.');$('aiReport').style.display='block';render();});
 render();
 </script>
 </body></html>

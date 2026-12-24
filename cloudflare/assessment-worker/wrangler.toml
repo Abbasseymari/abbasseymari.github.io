@@ -1,0 +1,17 @@
+name = "seymari-assessment-ai"
+main = "src/index.js"
+compatibility_date = "2026-12-24"
+
+[ai]
+binding = "AI"
+
+[vars]
+MODEL = "@cf/google/gemma-4-26b-a4b-it"
+
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "123456"
+
+[ratelimits.simple]
+limit = 5
+period = 60
