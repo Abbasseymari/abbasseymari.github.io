@@ -204,7 +204,7 @@ async function requestAIReport(total,band){
   if(answers[8]!==0){setAIStatus("به دلیل پاسخ غیرصفر به سؤال ۹، پاسخ‌های شما به هوش مصنوعی ارسال نمی‌شود. راهنمای ایمنی بالا را دنبال کنید و برای ارزیابی مستقیم با متخصص یا خدمات فوری محل زندگی خود تماس بگیرید.");return;}
   if(!AI_ENDPOINT){setAIStatus("زیرساخت هوش مصنوعی هنوز به سایت متصل نشده است. گزارش اولیه شما در دسترس است.");return;}
   setAIStatus("در حال تولید گزارش تکمیلی؛ لطفاً چند لحظه صبر کنید…");
-  const payload={consent:true,testId:"bdi-ii-fa",score:total,severity:band.level,answers:answers.slice()};
+  const payload={consent:true,testId:"bdi-ii-fa",score:total,severity:band.level,answers:answers.filter((_,index)=>index!==8)};
   try{const response=await fetch(AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),cache:"no-store"});const data=await response.json();if(!response.ok)throw new Error(data.error||"سرویس موقتاً در دسترس نیست.");setAIStatus("گزارش تکمیلی تولید شد. این متن ابزار کمکی است و تشخیص بالینی محسوب نمی‌شود.",data.report);}catch(error){setAIStatus("تولید گزارش با مشکل مواجه شد: "+(error.message||"خطای ارتباطی")+". گزارش اولیه آزمون همچنان در دسترس است.");}
 }
 function finish(){
