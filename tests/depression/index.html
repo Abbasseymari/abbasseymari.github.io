@@ -38,6 +38,7 @@ main{padding:42px 0 80px}.intro{margin-bottom:26px}.eyebrow{color:var(--lime);fo
 .therapist-phone{color:var(--cream);direction:ltr;unicode-bidi:isolate}
 .therapist-instagram{font-size:11px!important;color:#aebdb2!important;margin:13px 0 0!important}
 .therapist-instagram a{color:var(--lime);text-decoration:underline;text-underline-offset:3px}
+.detailed-report{margin:22px 0;padding:20px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.025)}.detailed-report h3{font:400 20px/1.8 'IP Poster',Vazir,sans-serif;color:var(--lime);margin:0 0 8px}.detailed-report h4{font:500 15px Vazir,sans-serif;color:var(--cream);margin:18px 0 7px}.detailed-report p{font-size:14px;line-height:2;color:#d1dbd2;margin:7px 0}.report-items{display:grid;gap:10px;margin:12px 0}.report-item{padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.025)}.report-item-head{display:flex;justify-content:space-between;gap:12px;color:var(--lime);font-size:13px}.report-item p{margin:5px 0 0;font-size:13px}.report-note{font-size:12px!important;color:var(--muted)!important}.report-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.safety p{font-size:14px;line-height:2}
 .fineprint{font-size:12px;color:#b6c2b9;border-top:1px solid var(--line);padding-top:18px;margin-top:24px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 footer{border-top:1px solid var(--line);padding:23px 0;color:#91a196;font-size:12px;text-align:center}
 @media(max-width:520px){main{padding-top:28px}.quiz{border-radius:17px}.option{padding:13px}.option-text{font-size:14px}.controls .btn{padding:11px 15px}.top{height:65px}}
@@ -95,7 +96,7 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
 <div class="eyebrow">نتیجه خودسنجی</div><h2>گزارش نمره شما</h2>
 <div class="result-score"><div class="score-circle"><div><strong id="scoreValue">۰</strong><small>از ۶۳</small></div></div><div><span class="band" id="bandLabel"></span><p id="bandText" style="margin:9px 0 0"></p></div></div>
 <div class="advice" id="advice"></div>
-<div class="safety" id="safetyBox"><h3>توجه مهم درباره پاسخ سؤال ۹</h3><p>پاسخ شما نشان می‌دهد در دو هفته اخیر به آسیب‌زدن به خود یا خودکشی فکر کرده‌اید. این پاسخ، مستقل از نمره کل، نیازمند بررسی مستقیم و گفت‌وگو با متخصص سلامت روان است.</p><p>اگر اکنون قصد یا برنامه‌ای برای آسیب‌زدن به خود دارید، یا مطمئن نیستید که می‌توانید ایمن بمانید، تنها نمانید؛ همین حالا با فردی قابل اعتماد تماس بگیرید و به نزدیک‌ترین اورژانس بیمارستان مراجعه کنید.</p></div>
+<div class="safety" id="safetyBox"><h3>توجه مهم درباره پاسخ سؤال ۹</h3><p id="safetyText"></p><p id="safetyAction"></p><p class="report-note">این پرسشنامه به‌تنهایی نمی‌تواند میزان خطر فوری را تعیین کند. حتی اگر پاسخ شما در این سؤال صفر بوده، در صورت وجود نگرانی فعلی درباره ایمنی خود، ارزیابی مستقیم انسانی ضروری است.</p></div><div class="detailed-report" id="detailedReport" aria-live="polite"></div>
 <section class="therapist-card" aria-label="اطلاعات درمانگر و دریافت نوبت">
 <h3 id="contactHeading">برای بررسی دقیق‌تر و دریافت نوبت</h3>
 <p class="therapist-name">عباس سیمری</p>
@@ -159,14 +160,56 @@ function render(){
   $('nextBtn').textContent=current===20?'مشاهده نتیجه ←':'سؤال بعدی ←';
   
 }
+function renderDetailedReport(total,band){
+  const box=$('detailedReport');
+  box.replaceChildren();
+  const heading=document.createElement('h3');heading.textContent='تفسیر و گزارش تکمیلی';box.append(heading);
+  const summary=document.createElement('p');
+  const interpretations={
+    minimal:'نمره شما در بازه حداقل قرار دارد. این نتیجه به‌معنای نبود قطعی مشکل روان‌شناختی نیست؛ اگر نشانه‌هایی را تجربه می‌کنید که ادامه‌دارند یا زندگی روزمره‌تان را مختل کرده‌اند، آن‌ها را جدی بگیرید.',
+    mild:'نمره شما در بازه خفیف قرار دارد. ممکن است برخی نشانه‌های افسردگی را تجربه کنید. پیگیری تغییرات خلق، انرژی، خواب و عملکرد روزمره می‌تواند به روشن‌تر شدن وضعیت کمک کند.',
+    moderate:'نمره شما در بازه متوسط قرار دارد و نشان می‌دهد مجموعه نشانه‌های گزارش‌شده قابل توجه است. ارزیابی تخصصی برای بررسی شدت، تداوم، عوامل زمینه‌ای و نیازهای درمانی توصیه می‌شود.',
+    severe:'نمره شما در بازه شدید قرار دارد. این نتیجه نشان‌دهنده بار بالای نشانه‌های گزارش‌شده است و بهتر است برای ارزیابی بالینی و بررسی گزینه‌های درمانی در اولین فرصت با روان‌شناس یا روان‌پزشک گفت‌وگو کنید.'
+  };
+  summary.textContent=interpretations[band.level];box.append(summary);
+  const title=document.createElement('h4');title.textContent='پاسخ‌هایی که بیشترین نمره را داشته‌اند';box.append(title);
+  const ranked=answers.map((answer,i)=>({i,answer,score:scoreAt(i,answer)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.i-b.i).slice(0,5);
+  if(!ranked.length){
+    const p=document.createElement('p');p.textContent='در پاسخ‌های شما موردی با نمره بالاتر از صفر ثبت نشده است.';box.append(p);
+  }else{
+    const list=document.createElement('div');list.className='report-items';
+    ranked.forEach(item=>{
+      const card=document.createElement('div');card.className='report-item';
+      const head=document.createElement('div');head.className='report-item-head';
+      const name=document.createElement('strong');name.textContent=questions[item.i].title;
+      const score=document.createElement('span');score.textContent='نمره '+fa(item.score);
+      head.append(name,score);
+      const answer=document.createElement('p');answer.textContent=questions[item.i].options[item.answer];
+      card.append(head,answer);list.append(card);
+    });
+    box.append(list);
+  }
+  const note=document.createElement('p');note.className='report-note';note.textContent='این موارد صرفاً برجسته‌ترین پاسخ‌های شما بر اساس نمره‌گذاری همین پرسشنامه‌اند؛ زیرمقیاس تشخیصی یا نتیجه مستقل و اعتبارسنجی‌شده محسوب نمی‌شوند.';box.append(note);
+  const nextTitle=document.createElement('h4');nextTitle.textContent='پیشنهاد برای قدم بعدی';box.append(nextTitle);
+  const next=document.createElement('p');
+  next.textContent=total>=20?'برای بررسی دقیق‌تر، ارزیابی با متخصص سلامت روان را در اولویت قرار دهید. در جلسه، درباره زمان شروع نشانه‌ها، تغییرات عملکرد روزمره، خواب و اشتها، شرایط فشارزا و سابقه درمان صحبت کنید.':total>=14?'در صورت تداوم نشانه‌ها یا اثرگذاری آن‌ها بر کار، روابط یا مراقبت از خود، برای ارزیابی تخصصی وقت بگیرید. ثبت تغییرات خلق، خواب، انرژی و فعالیت‌های روزانه می‌تواند به گفت‌وگو با درمانگر کمک کند.':'اگر همچنان احساس ناراحتی یا افت عملکرد دارید، صرف‌نظر از نمره آزمون، برای بررسی آن با متخصص گفت‌وگو کنید. حفظ ارتباط با افراد قابل اعتماد و توجه به نظم خواب و فعالیت روزانه می‌تواند در کنار ارزیابی تخصصی مفید باشد.';
+  box.append(nextTitle,next);
+  const limitation=document.createElement('p');limitation.className='report-note';limitation.textContent='محدودیت تفسیر: این گزارش بر پایه پاسخ‌های خوداظهاری و نمره کل تهیه شده است. آزمون به‌تنهایی علت نشانه‌ها، تشخیص، خطر خودکشی، یا مناسب‌ترین درمان را مشخص نمی‌کند. بررسی مدت نشانه‌ها، میزان اختلال در عملکرد، شرایط جسمی و دارویی و مصاحبه بالینی ضروری است.';box.append(limitation);
+}
 function finish(){
   const total=answers.reduce((sum,a,i)=>sum+scoreAt(i,a),0);
   const bands=[{max:13,label:'حداقل',level:'minimal',color:'#83c995',text:'نمره در بازه حداقل قرار گرفته است.'},{max:19,label:'خفیف',level:'mild',color:'#b5cf82',text:'نمره در بازه خفیف قرار گرفته است.'},{max:28,label:'متوسط',level:'moderate',color:'#f0ad55',text:'نمره در بازه متوسط قرار گرفته است.'},{max:63,label:'شدید',level:'severe',color:'#f07870',text:'نمره در بازه شدید قرار گرفته است.'}];
   const band=bands.find(b=>total<=b.max);
   $('questionView').style.display='none';$('result').classList.add('show');
   $('scoreValue').textContent=fa(total);$('bandLabel').textContent='بازه نمره: '+band.label;$('bandLabel').dataset.level=band.level;$('bandLabel').style.setProperty('--band-color',band.color);$('scoreValue').style.color=band.color;$('scoreValue').closest('.score-circle').style.borderColor=band.color;$('scoreValue').closest('.score-circle').style.background='color-mix(in srgb,'+band.color+' 9%,transparent)';$('bandText').textContent=band.text;
-  $('advice').textContent=total>=14?'با توجه به نمره به‌دست‌آمده، توصیه می‌شود برای ارزیابی دقیق‌تر و بررسی نیاز به درمان، از روان‌شناس یا روان‌پزشک وقت بگیرید. می‌توانید از طریق دکمه زیر مستقیماً زمان‌های خالی و نوبت‌های من را مشاهده کنید.':'نمره شما در بازه حداقل قرار دارد؛ بااین‌حال اگر نشانه‌ها ادامه‌دارند، ناراحت‌کننده‌اند یا عملکرد روزمره‌تان را مختل کرده‌اند، می‌توانید برای بررسی دقیق‌تر با درمانگر گفت‌وگو کنید.';
-  $('safetyBox').classList.toggle('show',answers[8]>0);
+  $('advice').textContent=total>=20?'با توجه به نمره به‌دست‌آمده، ارزیابی تخصصی را در اولویت قرار دهید. نمره آزمون به‌تنهایی تشخیص محسوب نمی‌شود.':total>=14?'در صورت تداوم نشانه‌ها یا اختلال در عملکرد روزمره، ارزیابی با متخصص سلامت روان توصیه می‌شود.':'اگر با وجود این نمره همچنان نشانه‌های آزاردهنده یا افت عملکرد دارید، می‌توانید برای بررسی دقیق‌تر با متخصص گفت‌وگو کنید.';
+  const safety=answers[8];
+  $('safetyBox').classList.toggle('show',safety>0);
+  if(safety>0){
+    $('safetyText').textContent=safety===1?'پاسخ شما حاکی از تجربه فکر آسیب‌زدن به خود است، هرچند گفته‌اید قصد عمل به آن را ندارید. مهم است این افکار را پنهان نکنید و در اولین فرصت با متخصص سلامت روان درباره آن‌ها صحبت کنید.':safety===2?'پاسخ شما نشان می‌دهد میل به خودکشی را تجربه کرده‌اید. لازم است همین امروز ارزیابی مستقیم و فوری توسط متخصص یا خدمات اورژانسی دریافت کنید.':'پاسخ شما نشان‌دهنده احتمال اقدام در صورت فراهم شدن فرصت است. این وضعیت نیازمند کمک فوری و ارزیابی حضوری است.';
+    $('safetyAction').textContent='اگر اکنون قصد یا برنامه‌ای برای آسیب‌زدن به خود دارید، وسیله یا امکان اقدام در دسترس شماست، یا مطمئن نیستید بتوانید ایمن بمانید: تنها نمانید، از یک فرد قابل اعتماد بخواهید کنار شما بماند، از دسترسی به وسایل آسیب‌رسان فاصله بگیرید و همین حالا به نزدیک‌ترین اورژانس بیمارستان مراجعه کنید یا با خدمات اورژانسی محل زندگی خود تماس بگیرید.';
+  }
+  renderDetailedReport(total,band);
   $('stepLabel').textContent='پایان پرسشنامه';$('percentLabel').textContent='۱۰۰٪ تکمیل‌شده';$('progressBar').style.width='100%';$('progress').setAttribute('aria-valuenow','21');
   window.scrollTo({top:0,behavior:'smooth'});
 }
