@@ -113,7 +113,7 @@ export default {
         ],
         // Gemma 4 may spend its generation budget on internal reasoning unless thinking is disabled.
         chat_template_kwargs: { enable_thinking: false },
-        max_completion_tokens: 1800,
+        max_completion_tokens: 2600,
         temperature: 0.2
       });
 
