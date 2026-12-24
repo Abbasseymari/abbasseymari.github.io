@@ -4,11 +4,12 @@ import worker from "../src/index.js";
 
 const origin = "https://seymari.ir";
 const endpoint = "https://worker.example/";
-const answers = Array(20).fill(0);
+const answers = Array(21).fill(0);
+answers[8] = 2;
 const validPayload = {
   consent: true,
   testId: "bdi-ii-fa",
-  score: 0,
+  score: 2,
   severity: "minimal",
   answers
 };
@@ -44,7 +45,7 @@ function request({ method = "POST", body, requestOrigin = origin, headers = {} }
   return new Request(endpoint, init);
 }
 
-test("درخواست معتبر از دامنه اصلی گزارش تولید می‌کند", async () => {
+test("درخواست معتبر شامل پاسخ غیرصفر سؤال ۹ از دامنه اصلی گزارش تولید می‌کند", async () => {
   const { env, calls } = makeEnv();
   const response = await worker.fetch(request({ body: validPayload }), env);
   const data = await response.json();
@@ -58,8 +59,10 @@ test("درخواست معتبر از دامنه اصلی گزارش تولید �
   assert.equal(calls.ai, 1);
   assert.equal(calls.model, "@cf/google/gemma-4-26b-a4b-it");
   const modelPrompt = JSON.parse(calls.input.messages[1].content);
-  assert.equal(modelPrompt.itemResponses.length, 20);
-  assert.equal(modelPrompt.itemResponses.some(item => item.item === 9), false);
+  assert.equal(modelPrompt.itemResponses.length, 21);
+  assert.equal(modelPrompt.itemResponses[8].item, 9);
+  assert.equal(modelPrompt.itemResponses[8].selectedSeverity, 2);
+  assert.equal(modelPrompt.itemResponses[8].selectedResponse, "دلم می‌خواهد خودم را بکشم.");
 });
 
 test("درخواست preflight مجاز بدون فراخوانی مدل پاسخ می‌گیرد", async () => {
