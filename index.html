@@ -326,7 +326,11 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
     .profile-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
     .profile-tags span{padding:6px 10px;border:1px solid rgba(216,230,168,.2);border-radius:999px;color:#dce7d9;font-size:11px}
     .profile-license{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:19px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:#b8c8bb}
+    .profile-license-info{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
     .profile-license strong{color:var(--lime);font-size:12px;white-space:nowrap}
+    .license-verify{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 13px;border:1px solid rgba(216,230,168,.42);border-radius:999px;background:rgba(216,230,168,.10);color:var(--lime);font-size:11px;font-weight:700;white-space:nowrap;transition:background .2s,border-color .2s,transform .2s}
+    .license-verify:hover{background:rgba(216,230,168,.2);border-color:var(--lime);transform:translateY(-2px)}
+    .license-verify svg{width:14px;height:14px;flex:none}
     .profile-records{display:grid;grid-template-columns:1fr 1fr;gap:11px}
     .profile-record{display:flex;gap:12px;padding:17px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.035);min-width:0}
     .profile-record-icon{width:31px;height:31px;flex:0 0 31px;display:grid;place-items:center;border-radius:10px;background:rgba(216,230,168,.12);color:var(--lime);font-size:10px;font-weight:700}
@@ -453,7 +457,7 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
           </div>
           <p>در جلسات درمان، تلاش می‌کنم مسئله هر فرد را با توجه به تجربه‌ها، شرایط و هدف‌های خودش بررسی کنیم و با همکاری یکدیگر، مسیری روشن و قابل پیگیری برای تغییر بسازیم.</p>
           <div class="profile-tags"><span>روان‌درمانی فردی بزرگسالان</span><span>درمان شناختی‌رفتاری (CBT)</span><span>حضوری در آبادان و آنلاین</span></div>
-          <div class="profile-license"><span>عضو سازمان نظام روان‌شناسی و مشاوره</span><strong>شماره پروانه: ۴۹۵۸۸</strong></div>
+          <div class="profile-license"><span>عضو سازمان نظام روان‌شناسی و مشاوره</span><div class="profile-license-info"><strong>شماره پروانه: ۴۹۵۸۸</strong><a class="license-verify" href="https://my.pcoiran.ir/member/49588/7f541d29-e8c0-4793-bccb-5d7a78398b88/" target="_blank" rel="noopener noreferrer" aria-label="استعلام اعتبار پروانه در سامانه سازمان نظام روان‌شناسی و مشاوره">استعلام اعتبار <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg></a></div></div>
         </article>
         <div class="profile-records">
           <article class="profile-record education-record reveal delay-1">
