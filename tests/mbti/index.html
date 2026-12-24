@@ -90,7 +90,7 @@ body,button,input{font-family:Vazir,Tahoma,sans-serif}h1,h2,h3,h4{font-family:'I
 <p class="question-sub">یکی از دو گزینه را انتخاب کنید. بر اساس حالت معمول خود پاسخ دهید.</p>
 <div class="options" id="options"></div>
 <div class="error" id="error" role="alert"></div>
-<div class="controls"><button class="btn secondary" id="prevBtn" type="button" disabled>قبلی</button><button class="btn primary" id="nextBtn" type="button" disabled>سؤال بعدی ←</button></div>
+<div class="controls"><button class="btn secondary" id="prevBtn" type="button" disabled>بازگشت به سؤال قبل</button></div>
 </div>
 </section>
 <section class="result-panel" id="result" aria-live="polite">\n<section class="print-header" aria-hidden="true">
@@ -141,12 +141,11 @@ function renderQuestion(){
   q.options.forEach((text,index)=>{
     const label=document.createElement("label");label.className="option";
     const input=document.createElement("input");input.type="radio";input.name="answer";input.value=String(index);input.checked=answers[current]===index;
-    input.addEventListener("change",()=>{answers[current]=index;$("nextBtn").disabled=false;$("error").textContent="";});
+    input.addEventListener("change",()=>{answers[current]=index;$("error").textContent="";window.setTimeout(()=>{if(current<QUESTIONS.length-1){current++;renderQuestion();}else finish();window.scrollTo({top:document.getElementById("quiz").offsetTop-18,behavior:"smooth"});},140);});
     const span=document.createElement("span");span.className="option-text";span.textContent=(index===0?"الف) ":"ب) ")+text;
     label.append(input,span);$("options").append(label);
   });
-  $("prevBtn").disabled=current===0;$("nextBtn").disabled=answers[current]===null;
-  $("nextBtn").textContent=current===QUESTIONS.length-1?"مشاهده نتیجه ←":"سؤال بعدی ←";
+  $("prevBtn").disabled=current===0;
 }
 function makeSVG(profile){
   const svg=$("radar");svg.replaceChildren();const ns="http://www.w3.org/2000/svg";
@@ -213,7 +212,7 @@ async function requestAI(){
 }
 function finish(){lastResult=scoreMBTI(answers);renderResults(lastResult);}
 $("prevBtn").addEventListener("click",()=>{if(current>0){current--;renderQuestion();}});
-$("nextBtn").addEventListener("click",()=>{if(answers[current]===null){$("error").textContent="برای ادامه یکی از گزینه‌ها را انتخاب کنید.";return;}if(current<QUESTIONS.length-1){current++;renderQuestion();}else finish();});
+
 $("reviewBtn").addEventListener("click",()=>{current=0;renderQuestion();window.scrollTo({top:0,behavior:"smooth"});});
 $("restartBtn").addEventListener("click",()=>{answers.fill(null);current=0;lastResult=null;$("saveReportBtn").disabled=true;$("aiOutput").replaceChildren();$("aiError").classList.remove("show");$("aiLoader").classList.remove("show");$("aiStatus").textContent="گزارش جامع بر پایه الگوی پاسخ‌های شما";$("aiConsent").checked=false;renderQuestion();window.scrollTo({top:0,behavior:"smooth"});});
 $("saveReportBtn").addEventListener("click",()=>{
