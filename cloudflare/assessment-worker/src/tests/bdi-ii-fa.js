@@ -50,27 +50,23 @@ function validate(body) {
     return { ok: false, error: "رضایت معتبر برای تحلیل ثبت نشده است." };
   }
 
-  if (!Array.isArray(body.answers) || body.answers.length !== 21) {
+  // قرارداد API فقط ۲۰ پاسخ دارد؛ پاسخ سؤال ۹ در مرورگر می‌ماند و ارسال نمی‌شود.
+  if (!Array.isArray(body.answers) || body.answers.length !== 20) {
     return { ok: false, error: "پاسخ‌های آزمون کامل نیستند." };
   }
 
+  const originalIndexes = body.answers.map((_, index) => index < 8 ? index : index + 1);
   const validAnswers = body.answers.every((value, index) =>
-    Number.isInteger(value) && value >= 0 && value <= MAX_CHOICES[index]
+    Number.isInteger(value) && value >= 0 && value <= MAX_CHOICES[originalIndexes[index]]
   );
   if (!validAnswers) {
     return { ok: false, error: "ساختار پاسخ‌های آزمون معتبر نیست." };
   }
 
-  // پاسخ سؤال ۹ فقط در مرورگر برای مسیر ایمنی استفاده می‌شود.
-  // هر پاسخ غیرصفر، تحلیل خودکار را متوقف می‌کند.
-  if (body.answers[8] !== 0) {
-    return {
-      ok: false,
-      error: "برای پاسخ غیرصفر به سؤال ایمنی، تحلیل خودکار اجرا نمی‌شود؛ راهنمای ایمنی صفحه را دنبال کنید."
-    };
-  }
-
-  const score = scoreAnswers(body.answers);
+  // برای محاسبه نمره، جای سؤال ۹ با مقدار صفر پر می‌شود؛ مقدار واقعی هرگز از مرورگر خارج نمی‌شود.
+  const answersWithoutSafetyItem = body.answers.slice();
+  const answers = answersWithoutSafetyItem.slice(0, 8).concat(0, answersWithoutSafetyItem.slice(8));
+  const score = scoreAnswers(answers);
   if (!Number.isInteger(body.score) || body.score !== score) {
     return { ok: false, error: "نمره ارسالی با پاسخ‌های آزمون مطابقت ندارد." };
   }
@@ -80,7 +76,7 @@ function validate(body) {
     return { ok: false, error: "سطح شدت ارسالی با نمره محاسبه‌شده مطابقت ندارد." };
   }
 
-  return { ok: true, data: { answers: body.answers.slice(), score, severity } };
+  return { ok: true, data: { answers, score, severity } };
 }
 
 function buildPrompt({ answers, score, severity }) {
