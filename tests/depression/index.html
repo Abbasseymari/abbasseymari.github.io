@@ -167,7 +167,7 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
 <p class="question-sub">فقط یک گزینه را انتخاب کنید.</p>
 <div class="options" id="options"></div>
 <div class="error" id="error" role="alert"></div>
-<div class="controls"><button class="btn secondary" id="prevBtn" type="button" disabled>قبلی</button><button class="btn primary" id="nextBtn" type="button" disabled>سؤال بعدی ←</button></div>
+<div class="controls"><button class="btn secondary" id="prevBtn" type="button" disabled>بازگشت به سؤال قبل</button></div>
 </div>
 <div class="result" id="result" aria-live="polite">
 <div class="eyebrow">نتیجه خودسنجی</div><h2>گزارش نمره شما</h2>
@@ -234,12 +234,11 @@ function render(){
   q.options.forEach((text,i)=>{
     const label=document.createElement('label');label.className='option';
     const input=document.createElement('input');input.type='radio';input.name='answer';input.value=String(i);input.checked=answers[current]===i;
-    input.addEventListener('change',()=>{answers[current]=i;$('nextBtn').disabled=false;$('error').textContent='';});
+    input.addEventListener('change',()=>{answers[current]=i;$('error').textContent='';window.setTimeout(()=>{if(current<20){current++;render();}else finish();window.scrollTo({top:document.querySelector('.quiz').offsetTop-18,behavior:'smooth'});},140);});
     const span=document.createElement('span');span.className='option-text';span.textContent=text;
     label.append(input,span);$('options').append(label);
   });
-  $('prevBtn').disabled=current===0;$('nextBtn').disabled=answers[current]===null;
-  $('nextBtn').textContent=current===20?'مشاهده نتیجه ←':'سؤال بعدی ←';
+  $('prevBtn').disabled=current===0;
   
 }
 function renderDetailedReport(total,band){
@@ -353,7 +352,7 @@ function finish(){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 $('prevBtn').addEventListener('click',()=>{if(current>0){current--;render();}});
-$('nextBtn').addEventListener('click',()=>{if(answers[current]===null){$('error').textContent='برای ادامه، یک گزینه را انتخاب کنید.';return;}if(current<20){current++;render();}else finish();});
+
 $('reviewBtn').addEventListener('click',()=>{current=0;render();});
 $('restartBtn').addEventListener('click',()=>{answers.fill(null);current=0;$('aiLoader').hidden=true;$('aiError').hidden=true;$('aiOutput').replaceChildren();$('aiStatus').textContent='گزارش تکمیلی آزمون شما';$('aiReport').style.display='block';render();});
 render();
