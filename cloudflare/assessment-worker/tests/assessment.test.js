@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { ASSESSMENTS } from "../src/registry.js";
 import { bdiII, scoreAnswers, severityForScore } from "../src/tests/bdi-ii-fa.js";
 
-const zeroAnswers = Array(21).fill(0);
+const zeroAnswers = Array(20).fill(0);
 
 test("آزمون BDI-II در Registry ثبت شده است", () => {
   assert.equal(ASSESSMENTS["bdi-ii-fa"], bdiII);
@@ -42,13 +42,11 @@ test("درخواست معتبر با رضایت و نمره صحیح پذیرف�
   assert.equal(result.ok, true);
 });
 
-test("پاسخ غیرصفر سؤال ۹ تحلیل خودکار را متوقف می‌کند", () => {
-  const answers = zeroAnswers.slice();
-  answers[8] = 1;
+test("قرارداد API پاسخ سؤال ۹ را نمی‌پذیرد و فقط ۲۰ پاسخ دریافت می‌کند", () => {
   const result = bdiII.validate({
     consent: true,
-    answers,
-    score: 1,
+    answers: zeroAnswers.concat(0),
+    score: 0,
     severity: "minimal"
   });
   assert.equal(result.ok, false);
