@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { QUESTIONS, AXES, scoreMBTI } from "../../../../tests/mbti/data.js";
+import { QUESTIONS, AXES, scoreMBTI } from "../../../tests/mbti/data.js";
 import { mbtiFa } from "../src/tests/mbti-87-fa.js";
 import { ASSESSMENTS } from "../src/registry.js";
 
