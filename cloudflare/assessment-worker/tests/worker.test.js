@@ -27,7 +27,7 @@ function makeEnv(overrides = {}) {
         calls.ai++;
         calls.model = model;
         calls.input = input;
-        return { response: "گزارش نمونه و معتبر برای آزمون مسیر HTTP سرویس." };
+        return { response: "این یک گزارش نمونه فارسی با طول کافی است تا اعتبارسنجی حداقل طول پاسخ در مسیر HTTP سرویس نیز با موفقیت انجام شود." };
       }
     },
     ...overrides
