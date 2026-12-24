@@ -31,7 +31,47 @@ footer{border-top:1px solid var(--line);padding:23px 0;color:#91a196;font-size:1
 @media(max-width:620px){main{padding-top:28px}.quiz,.result-panel{border-radius:17px}.option{padding:13px}.option-text{font-size:14px}.controls .btn{padding:11px 15px}.top{height:65px}.axis-grid{grid-template-columns:1fr}.profile-chart{grid-template-columns:1fr}.radar{max-width:250px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 body,button,input{font-family:Vazir,Tahoma,sans-serif}h1,h2,h3,h4{font-family:'IP Poster',Vazir,Tahoma,sans-serif}
-</style>
+ 
+.print-header{display:none}
+@media print{
+  @page{size:A4;margin:13mm 14mm}
+  html,body{background:#fff!important;color:#203a33!important;min-height:0!important}
+  body{font-family:Vazir,Tahoma,sans-serif!important;font-size:10.5pt!important;line-height:1.9!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body>*{display:none!important}
+  main.wrap{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+  #result.result-panel,#result.result-panel.show{display:block!important;background:#fff!important;color:#203a33!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;margin:0!important}
+  .print-header{display:block!important;border-bottom:2px solid #d8e6a8;padding:0 0 12px;margin:0 0 16px}
+  .print-brand{display:flex;align-items:center;gap:12px}
+  .print-brand img{width:62px;height:62px;object-fit:cover;border-radius:50%;border:2px solid #d8e6a8}
+  .print-brand strong{display:block;font:700 18pt 'IP Poster',Vazir,sans-serif;color:#203a33}
+  .print-brand span{display:block;font-size:9pt;color:#61756a}
+  .print-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;color:#203a33}
+  .print-title strong{font-size:14pt}
+  .print-title span{font-size:9pt;color:#61756a}
+  .print-type{display:flex;align-items:center;gap:12px;margin-top:10px;padding:9px 13px;background:#203a33!important;color:#f1eee5!important;border-radius:9px}
+  .print-type span:first-child{font:700 25pt 'IP Poster',Vazir,sans-serif;letter-spacing:2px;direction:ltr;color:#d8e6a8!important}
+  .print-type span:last-child{font-size:12pt;color:#f1eee5!important}
+  .eyebrow{color:#607b68!important}
+  .type-code,.type-name,.result-lead{display:none!important}
+  .result-block{background:#fff!important;border:1px solid #dce5dc!important;border-radius:10px!important;padding:13px!important;margin:12px 0!important;break-inside:avoid}
+  .result-block h3{color:#345b48!important;font-size:12pt!important}
+  .axis-card,.ai-card{background:#f7f8f3!important;border:1px solid #dce5dc!important;color:#203a33!important;break-inside:avoid}
+  .axis-head strong,.axis-score,.axis-caption,.legend-item,.ai-card p{color:#30463b!important}
+  .axis-head span,.ai-card h4{color:#52745b!important}
+  .axis-track{background:#e8eee8!important}
+  .ai-report{background:#fff!important;border:0!important;padding:0!important;margin:14px 0!important}
+  .ai-heading{border-bottom:1px solid #dce5dc;padding-bottom:8px}
+  .ai-heading h3{color:#345b48!important}
+  .ai-icon,.ai-status,.aiButton,.actions,.consent-box,.caution,.screen-actions,.ai-loader,.ai-error{display:none!important}
+  .ai-output{display:block!important}
+  .ai-card{margin:8px 0!important;padding:10px 12px!important}
+  .ai-card h4{font-size:11pt!important}
+  .ai-card p{font-size:9.5pt!important;line-height:1.9!important}
+  .print-footer{display:block!important;margin-top:18px;padding:12px 0 0;border-top:2px solid #d8e6a8;color:#40584a!important;font-size:8.5pt!important;line-height:1.9!important;break-inside:avoid}
+  .print-footer strong{color:#203a33!important}
+  a{color:#345b48!important;text-decoration:none!important}
+}
+\n</style>
 </head>
 <body>
 <header><div class="wrap top"><a class="brand" href="/">عباس سیمری<small>روان‌شناس و روان‌درمانگر CBT</small></a><a class="back" href="/">بازگشت به وب‌سایت ←</a></div></header>
@@ -53,7 +93,15 @@ body,button,input{font-family:Vazir,Tahoma,sans-serif}h1,h2,h3,h4{font-family:'I
 <div class="controls"><button class="btn secondary" id="prevBtn" type="button" disabled>قبلی</button><button class="btn primary" id="nextBtn" type="button" disabled>سؤال بعدی ←</button></div>
 </div>
 </section>
-<section class="result-panel" id="result" aria-live="polite">
+<section class="result-panel" id="result" aria-live="polite">\n<section class="print-header" aria-hidden="true">
+  <div class="print-brand">
+    <img src="/assets/images/Profile.png" alt="">
+    <div><strong>عباس سیمری</strong><span>روان‌شناس و روان‌درمانگر شناختی‌رفتاری (CBT)</span></div>
+  </div>
+  <div class="print-title"><strong>گزارش نتایج پرسشنامه MBTI</strong><span id="printDate"></span></div>
+  <div class="print-type"><span id="printTypeCode"></span><span id="printTypeName"></span></div>
+</section>
+
 <div class="eyebrow">نمایه ترجیحات شما</div>
 <div class="result-top"><div><div class="type-code" id="typeCode">----</div><h2 class="type-name" id="typeName"></h2><p class="result-lead" id="typeLead"></p></div></div>
 <div class="result-block"><h3>نمره‌های چهار بُعد</h3><div class="axis-grid" id="axisGrid"></div></div>
@@ -65,13 +113,18 @@ body,button,input{font-family:Vazir,Tahoma,sans-serif}h1,h2,h3,h4{font-family:'I
 <div class="ai-loader" id="aiLoader"><div><div class="spinner"></div><strong>در حال تحلیل پاسخ‌ها و آماده‌سازی گزارش…</strong></div></div>
 <div class="ai-error" id="aiError"></div><div class="ai-output" id="aiOutput"></div>
 <p class="caution">نتایج این آزمون جایگزین ارزیابی انسانی نمی‌شود.</p>
-<div class="actions"><button class="btn primary" id="aiButton" type="button">تهیه گزارش هوشمند</button></div>
+<div class="actions"><button class="btn primary" id="aiButton" type="button">تهیه گزارش هوشمند</button><button class="btn secondary" id="saveReportBtn" type="button" disabled>ذخیره گزارش PDF</button></div>
 </section>
 
-<div class="actions"><button class="btn secondary" id="reviewBtn" type="button">بازبینی پاسخ‌ها</button><button class="btn secondary" id="restartBtn" type="button">شروع دوباره</button></div>
+<div class="actions screen-actions"><button class="btn secondary" id="reviewBtn" type="button">بازبینی پاسخ‌ها</button><button class="btn secondary" id="restartBtn" type="button">شروع دوباره</button></div>
 </section>
 </main>
 <footer><div class="wrap">عباس سیمری | روان‌شناس و روان‌درمانگر شناختی‌رفتاری (CBT)</div></footer>
+<div class="print-footer" id="printFooter" aria-hidden="true">
+  <strong>عباس سیمری | روان‌شناس و روان‌درمانگر شناختی‌رفتاری (CBT)</strong><br>
+  نشانی: آبادان، محله امیری، خیابان کلیسا (زند)، ساختمان مرکز MRI پیام سلامتی، طبقه دوم، واحد ۱۳<br>
+  وب‌سایت: https://seymari.ir
+</div>
 <script type="module">
 import { QUESTIONS, AXES, TYPE_NAMES, scoreMBTI } from "./data.js";
 const AI_ENDPOINT="https://seymari-assessment-ai.seymari1994.workers.dev/";
@@ -152,7 +205,7 @@ async function requestAI(){
   try{
     const response=await fetch(AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({consent:true,testId:"mbti-87-fa",type:lastResult.type,answers:answers.slice()}),cache:"no-store"});
     const data=await response.json();if(!response.ok)throw new Error(data.error||"سرویس موقتاً در دسترس نیست.");
-    $("aiLoader").classList.remove("show");$("aiStatus").textContent="گزارش تحلیلی آماده است";renderAI(data.report);
+    $("aiLoader").classList.remove("show");$("aiStatus").textContent="گزارش تحلیلی آماده است";renderAI(data.report);$("saveReportBtn").disabled=false;
   }catch(error){$("aiLoader").classList.remove("show");$("aiError").textContent="تولید گزارش با مشکل مواجه شد؛ نتیجه و نمودار اولیه همچنان در دسترس است. "+(error.message||"");$("aiError").classList.add("show");$("aiStatus").textContent="گزارش هوشمند تولید نشد";}
   finally{$("aiButton").disabled=false;}
 }
@@ -161,6 +214,13 @@ $("prevBtn").addEventListener("click",()=>{if(current>0){current--;renderQuestio
 $("nextBtn").addEventListener("click",()=>{if(answers[current]===null){$("error").textContent="برای ادامه یکی از گزینه‌ها را انتخاب کنید.";return;}if(current<QUESTIONS.length-1){current++;renderQuestion();}else finish();});
 $("reviewBtn").addEventListener("click",()=>{current=0;renderQuestion();window.scrollTo({top:0,behavior:"smooth"});});
 $("restartBtn").addEventListener("click",()=>{answers.fill(null);current=0;lastResult=null;$("aiOutput").replaceChildren();$("aiError").classList.remove("show");$("aiLoader").classList.remove("show");$("aiStatus").textContent="گزارش جامع بر پایه الگوی پاسخ‌های شما";$("aiConsent").checked=false;renderQuestion();window.scrollTo({top:0,behavior:"smooth"});});
+$("saveReportBtn").addEventListener("click",()=>{
+  if(!$("aiOutput").textContent.trim())return;
+  $("printDate").textContent="تاریخ تهیه: "+new Intl.DateTimeFormat("fa-IR",{dateStyle:"long"}).format(new Date());
+  $("printTypeCode").textContent=lastResult?.type||"";
+  $("printTypeName").textContent=$("typeName").textContent;
+  window.print();
+});
 $("aiButton").addEventListener("click",requestAI);
 renderQuestion();
 </script>
