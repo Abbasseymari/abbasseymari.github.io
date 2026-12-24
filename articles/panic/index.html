@@ -80,7 +80,10 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
   .content h3 { font-size: 18px !important; }
 }
 
-</style>
+
+    /* Performance: avoid repaint-heavy sticky header blur */
+    .top{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(16,29,27,.97)!important}
+  </style>
 <meta property="og:site_name" content="عباس سیمری">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="حمله وحشت‌زدگی (پنیک) به زبان ساده | عباس سیمری">
