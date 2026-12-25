@@ -1,28 +1,49 @@
-/* فهرست ویدئوها: پس از آماده شدن هر ویدئو، یک مورد به آرایه همان بستر اضافه شود.
-نمونه یوتیوب: {title:"عنوان",description:"توضیح کوتاه",embedUrl:"https://www.youtube-nocookie.com/embed/VIDEO_ID"}
-نمونه آپارات: {title:"عنوان",description:"توضیح کوتاه",embedUrl:"https://www.aparat.com/video/video/embed/videohash/VIDEO_HASH"}
-*/
+/* فهرست ویدئوها؛ ترتیب نهایی بر اساس تاریخ انتشار تنظیم می‌شود. */
 window.VIDEO_LIBRARY = window.VIDEO_LIBRARY || {youtube:[],aparat:[]};
 (function(){
  const root=document.querySelector('[data-video-platform]');
  if(!root)return;
  const platform=root.dataset.videoPlatform;
- const items=(window.VIDEO_LIBRARY[platform]||[]).filter(v=>v&&v.title&&v.embedUrl);
+ const items=(window.VIDEO_LIBRARY[platform]||[]).filter(v=>v&&v.title&&v.videoId);
  const grid=document.getElementById('videoGrid');
  const empty=document.getElementById('videoEmpty');
+ if(!grid||!empty)return;
  if(!items.length){empty.hidden=false;return;}
  empty.hidden=true;
- items.forEach(video=>{
+ const sorted=[...items].sort((a,b)=>{
+  const da=Date.parse(a.publishedAt||'')||0;
+  const db=Date.parse(b.publishedAt||'')||0;
+  return db-da || (a.order||0)-(b.order||0);
+ });
+ sorted.forEach(video=>{
   const card=document.createElement('article');card.className='video-card';
   const frame=document.createElement('div');frame.className='video-frame';
-  const iframe=document.createElement('iframe');
-  iframe.src=video.embedUrl;iframe.title=video.title;iframe.loading='lazy';
-  iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-  iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';
-  frame.appendChild(iframe);
+  const cover=document.createElement('img');
+  cover.className='video-cover';
+  cover.src='https://i.ytimg.com/vi/'+encodeURIComponent(video.videoId)+'/hqdefault.jpg';
+  cover.alt='کاور ویدئو: '+video.title;cover.loading='lazy';cover.decoding='async';
+  const play=document.createElement('button');
+  play.className='video-play';play.type='button';play.setAttribute('aria-label','پخش '+video.title);
+  play.innerHTML='<span aria-hidden="true"></span>';
+  play.addEventListener('click',()=>{
+   const iframe=document.createElement('iframe');
+   const start=Number.isFinite(video.startSeconds)&&video.startSeconds>0?'&start='+video.startSeconds:'';
+   iframe.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(video.videoId)+'?autoplay=1&rel=0&playsinline=1'+start;
+   iframe.title=video.title;iframe.loading='eager';
+   iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+   iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';
+   frame.replaceChildren(iframe);
+  },{once:true});
+  frame.append(cover,play);
   const info=document.createElement('div');info.className='video-info';
-  const title=document.createElement('h2');title.textContent=video.title;info.appendChild(title);
-  if(video.description){const desc=document.createElement('p');desc.textContent=video.description;info.appendChild(desc);}
+  const title=document.createElement('h2');title.textContent=video.title;
+  info.appendChild(title);
   card.append(frame,info);grid.appendChild(card);
+  if(video.fetchTitle){
+   const endpoint='https://www.youtube.com/oembed?url='+encodeURIComponent('https://www.youtube.com/watch?v='+video.videoId)+'&format=json';
+   fetch(endpoint).then(r=>{if(!r.ok)throw new Error('metadata unavailable');return r.json();})
+    .then(data=>{if(data.title){title.textContent=data.title;play.setAttribute('aria-label','پخش '+data.title);cover.alt='کاور ویدئو: '+data.title;}})
+    .catch(()=>{});
+  }
  });
 })();
