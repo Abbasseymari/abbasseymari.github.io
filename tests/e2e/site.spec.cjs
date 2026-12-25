@@ -6,7 +6,7 @@ const pages = [
   "/articles/ocd/", "/articles/panic/", "/articles/ptsd/", "/articles/social-anxiety/",
   "/videos/", "/videos/aparat/", "/videos/youtube/",
   "/tests/bai/", "/tests/depression/", "/tests/mbti/",
-  "/tests/perfectionism/", "/tests/perfectionism/private-stats/", "/tests/scl90/"
+  "/tests/perfectionism/", "/tests/perfectionism/private-stats.html", "/tests/scl90/"
 ];
 const viewports = [
   { width: 320, height: 740, label: "small phone" },
@@ -29,7 +29,7 @@ for (const viewport of viewports) {
         await expect(page.locator("html")).toHaveAttribute("lang", "fa");
         await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
         await expect(page).toHaveTitle(/.+/);
-        await expect(page.locator("main").first()).toBeVisible();
+        if (route === "/tests/depression/") {\n          await page.locator("#accessPassword").fill("0000");\n          await page.locator("#accessForm button[type=submit]").click();\n        }\n        await expect(page.locator("main").first()).toBeVisible();
         const overflow = await page.evaluate(() => ({
           viewport: document.documentElement.clientWidth,
           content: document.documentElement.scrollWidth
