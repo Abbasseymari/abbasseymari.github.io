@@ -121,6 +121,8 @@ test("perfectionism assessment submits 59 complete answers from a mobile viewpor
     });
   });
   await page.goto("/tests/perfectionism/");
+  await expect(page.locator("#startView")).toBeVisible();
+  await expect(page.locator("#questionView")).toBeHidden();
   await page.locator("#startBtn").click();
   for (let question = 0; question < 59; question++) {
     await page.locator("#options .option").first().click();
