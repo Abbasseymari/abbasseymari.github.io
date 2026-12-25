@@ -74,9 +74,10 @@ for (const quiz of quizzes) {
     const options = page.locator("#options input[type=radio]");
     await expect(options.first()).toBeVisible();
     expect(await options.count()).toBeGreaterThan(1);
-    await options.first().check({ force: true });
+    await page.locator("#options .option").first().click();
     await expect(step).not.toHaveText(before, { timeout: 5000 });
     await expect(page.locator("#prevBtn")).toBeEnabled();
+    await expect(page.locator("#prevBtn")).toBeVisible();
     await page.locator("#prevBtn").click();
     await expect(step).toHaveText(before);
   });
@@ -122,7 +123,7 @@ test("perfectionism assessment submits 59 complete answers from a mobile viewpor
   await page.goto("/tests/perfectionism/");
   await page.locator("#startBtn").click();
   for (let question = 0; question < 59; question++) {
-    await page.locator("#options input[type=radio]").first().check({ force: true });
+    await page.locator("#options .option").first().click();
   }
   await expect(page.locator("#stepLabel")).toContainText("پایان پرسشنامه");
   await expect(page.locator("#result")).toHaveClass(/show/);
