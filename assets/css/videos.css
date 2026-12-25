@@ -15,3 +15,5 @@ h1,h2,h3{font-family:IP Poster,Vazir,sans-serif;line-height:1.6}h1{font-size:cla
 footer{border-top:1px solid var(--line);padding:22px 0;color:#8fa095;font-size:11px}.footer-inner{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 a:focus-visible{outline:3px solid var(--lime);outline-offset:4px}
 @media(max-width:620px){main{padding:48px 0 65px}.choices,.video-grid{grid-template-columns:1fr;gap:16px}.top-inner{min-height:66px}.brand{font-size:16px}.panel{border-radius:17px}}
+
+.video-open-link{display:inline-block;margin-top:7px;color:var(--lime);font-size:12px;line-height:1.8;text-decoration:underline;text-underline-offset:3px}.video-open-link:hover{color:var(--cream)}
