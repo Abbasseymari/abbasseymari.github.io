@@ -165,11 +165,41 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
 .assessment-end-cta .cta-address strong{color:#d8e6a8;font-weight:500}
 @media(max-width:650px){.assessment-end-cta{margin:28px 14px 20px;padding:21px 18px}.assessment-end-cta h2{font-size:19px}.assessment-end-cta .cta-actions{flex-direction:column}.assessment-end-cta a{width:100%}}
 </style>
+
+<style>
+.access-gate{min-height:calc(100vh - 72px);display:grid;place-items:center;padding:35px 0 50px}
+.access-card{width:min(560px,100%);padding:clamp(22px,5vw,38px);border:1px solid rgba(216,230,168,.25);border-radius:22px;background:linear-gradient(145deg,rgba(32,58,51,.96),rgba(25,47,41,.98));box-shadow:0 24px 70px rgba(0,0,0,.24)}
+.access-card h1{font:400 clamp(27px,5vw,36px)/1.7 'IP Poster',Vazir,sans-serif;margin:7px 0 12px;color:var(--cream)}
+.access-card>p{margin:0 0 22px;color:#d4dfd5;font-size:14px;line-height:2.2}
+.access-card form{display:grid;gap:11px}
+.access-card label{font-size:13px;color:var(--mint)}
+.access-card input{width:100%;height:52px;padding:10px 14px;border:1px solid rgba(225,239,225,.22);border-radius:11px;background:rgba(16,29,27,.7);color:var(--cream);font:18px Vazir,sans-serif;letter-spacing:5px;direction:ltr;text-align:center}
+.access-card input:focus{outline:2px solid var(--lime);outline-offset:2px}
+.access-card button{width:100%;min-height:49px;margin-top:5px}
+.access-error{min-height:24px;margin:0;color:var(--danger);font-size:12px}
+@media(max-width:520px){.access-gate{min-height:calc(100vh - 65px);padding-top:22px}.access-card{border-radius:17px}}
+</style>
+
 </head>
 <body>
+
+<section class="access-gate wrap" id="accessGate" aria-labelledby="accessTitle">
+  <div class="access-card">
+    <div class="eyebrow">دسترسی محدود</div>
+    <h1 id="accessTitle">ورود به آزمون افسردگی</h1>
+    <p>به علت حساسیت نتایج این آزمون و اهمیت بررسی صحیح آن‌ها، دسترسی به آزمون نیازمند اجازه مستقیم درمانگر و هماهنگی با ایشان است.</p>
+    <form id="accessForm" novalidate>
+      <label for="accessPassword">رمز ورود</label>
+      <input id="accessPassword" name="password" type="password" inputmode="numeric" autocomplete="off" maxlength="20" required aria-describedby="accessError">
+      <button class="btn primary" type="submit">ورود به آزمون</button>
+      <p class="access-error" id="accessError" role="alert" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
 <a class="skip-link" href="#main-content">پرش به محتوای اصلی</a>
 <header><div class="wrap top"><a class="brand" href="/">عباس سیمری<small>روان‌شناس و روان‌درمانگر CBT</small></a><a class="back" href="/">بازگشت به وب‌سایت ←</a></div></header>
-<main class="wrap" id="main-content">
+<main class="wrap" id="main-content" hidden>
 <section class="intro">
 <div class="eyebrow">خودسنجی سلامت روان</div>
 <h1>آزمون افسردگی</h1>
@@ -377,5 +407,31 @@ render();
 (()=>{const blocked=e=>e.target.closest?.('.question-title,.options');['copy','cut','contextmenu','selectstart','dragstart'].forEach(type=>document.addEventListener(type,e=>{if(blocked(e))e.preventDefault();}));})();
 </script>
 
+
+
+<script>
+(() => {
+  const TEST_ACCESS_CODE = "0000";
+  const gate = document.getElementById("accessGate");
+  const main = document.getElementById("main-content");
+  const form = document.getElementById("accessForm");
+  const password = document.getElementById("accessPassword");
+  const error = document.getElementById("accessError");
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (password.value === TEST_ACCESS_CODE) {
+      gate.hidden = true;
+      main.hidden = false;
+      error.textContent = "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      error.textContent = "رمز واردشده صحیح نیست. دوباره تلاش کنید.";
+      password.value = "";
+      password.focus();
+    }
+  });
+  password.focus();
+})();
+</script>
 
 </body></html>
