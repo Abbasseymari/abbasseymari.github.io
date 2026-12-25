@@ -21,6 +21,8 @@ jobs:
         run: node scripts/check-site.mjs
       - name: Check shared and existing JavaScript syntax
         run: node --check assets/js/site-ui.js && node --check assets/js/video-library.js && node --check assets/js/video-data.js
+      - name: Run Cloudflare Worker unit tests
+        run: cd cloudflare/assessment-worker && npm test
   browser-tests:
     runs-on: ubuntu-latest
     steps:
