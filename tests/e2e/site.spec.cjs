@@ -101,3 +101,36 @@ test("shared accessibility helpers are available without breaking the homepage",
   expect(api.loaded).toBe(true);
   expect(api.methods).toEqual(["announce", "setBusy", "setStatus"]);
 });
+
+
+test("perfectionism assessment submits 59 complete answers from a mobile viewport", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  let aiPayload = null;
+  await page.route("https://seymari-assessment-ai.seymari1994.workers.dev/**", async route => {
+    const url = new URL(route.request().url());
+    if (url.pathname.endsWith("/event")) {
+      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true }) });
+      return;
+    }
+    aiPayload = route.request().postDataJSON();
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ report: "این گزارش آزمایشی برای بررسی مسیر ارسال پاسخ‌های کامل آزمون است و نتیجه بالینی محسوب نمی‌شود." })
+    });
+  });
+  await page.goto("/tests/perfectionism/");
+  await page.locator("#startBtn").click();
+  for (let question = 0; question < 59; question++) {
+    await page.locator("#options input[type=radio]").first().check({ force: true });
+  }
+  await expect(page.locator("#stepLabel")).toContainText("پایان پرسشنامه");
+  await expect(page.locator("#result")).toHaveClass(/show/);
+  await page.locator("#aiButton").click();
+  await expect(page.locator("#aiStatus")).toContainText("آماده");
+  expect(aiPayload).not.toBeNull();
+  expect(aiPayload.testId).toBe("perfectionism-59-fa");
+  expect(aiPayload.consent).toBe(true);
+  expect(aiPayload.answers).toHaveLength(59);
+  expect(aiPayload.answers.every(value => Number.isInteger(value) && value >= 1 && value <= 5)).toBe(true);
+});
