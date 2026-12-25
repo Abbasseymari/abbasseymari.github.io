@@ -17,7 +17,38 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Validate required HTML foundations
+      - name: Validate document structure and local assets
         run: node scripts/check-site.mjs
-      - name: Check shared JavaScript syntax
+      - name: Check shared and existing JavaScript syntax
         run: node --check assets/js/site-ui.js && node --check assets/js/video-library.js && node --check assets/js/video-data.js
+  browser-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: npm install --no-save @playwright/test
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Start static site server
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/site-server.log 2>&1 &
+          for attempt in {1..20}; do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/site-server.log
+          exit 1
+      - name: Run responsive and interaction browser tests
+        run: npx playwright test
+      - name: Upload browser traces on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-results
+          path: test-results/
+          if-no-files-found: ignore
