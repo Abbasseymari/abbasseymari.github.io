@@ -69,9 +69,10 @@ test("درخواست معتبر شامل پاسخ غیرصفر سؤال ۹ از 
 
 test("درخواست preflight مجاز بدون فراخوانی مدل پاسخ می‌گیرد", async () => {
   const { env, calls } = makeEnv();
-  const response = await worker.fetch(request({ method: "OPTIONS" }), env);
+  const response = await worker.fetch(request({ method: "OPTIONS", headers: { "Access-Control-Request-Headers": "authorization,content-type" } }), env);
   assert.equal(response.status, 204);
   assert.equal(response.headers.get("Access-Control-Allow-Methods"), "GET, POST, OPTIONS");
+  assert.match(response.headers.get("Access-Control-Allow-Headers") || "", /authorization/i);
   assert.equal(calls.ai, 0);
   assert.equal(calls.rate, 0);
 });
