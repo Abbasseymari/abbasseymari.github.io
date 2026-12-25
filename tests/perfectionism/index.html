@@ -68,6 +68,14 @@
   .result-actions{grid-template-columns:1fr}
   .report-author{gap:8px}
 }
+/* Explicit mobile visibility for dynamically-created answer choices. */
+@media (max-width:600px){
+  #questionView{display:block!important;visibility:visible!important}
+  #options.options{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;visibility:visible!important;opacity:1!important;height:auto!important;max-height:none!important;overflow:visible!important}
+  #options.options>.option{display:flex!important;visibility:visible!important;opacity:1!important;width:100%!important;min-height:52px!important;box-sizing:border-box!important}
+  #options .option-text{display:block!important;visibility:visible!important;opacity:1!important;flex:1 1 auto!important}
+  #options .option input{display:block!important;visibility:visible!important;opacity:1!important;flex:0 0 21px!important}
+}
 /* Prevent copying or selecting only the questionnaire statements and answer choices. */
 #questionTitle,#options,#options *{
   -webkit-user-select:none!important;user-select:none!important;
