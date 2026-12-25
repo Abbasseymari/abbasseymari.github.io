@@ -352,6 +352,45 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
     .profile-quote{margin:17px 0 0;padding:12px 17px;border-right:2px solid var(--lime);color:#cbd8cc;font-size:13px;line-height:2;background:rgba(255,255,255,.018);border-radius:0 10px 10px 0}
     @media(max-width:850px){.profile-layout{grid-template-columns:1fr}.profile-intro{min-height:0}.profile-records{grid-template-columns:1fr 1fr}}
     @media(max-width:650px){.profile-section{padding:65px 0}.profile-heading{margin-bottom:22px}.profile-heading h2{font-size:28px}.profile-intro{padding:21px}.profile-intro h3{font-size:23px}.profile-records{grid-template-columns:1fr;gap:9px}.profile-record{padding:15px}.profile-license{align-items:flex-start;flex-direction:column;gap:4px}.profile-quote{font-size:12px}}
+
+    /* دسته‌بندی آزمون‌های روان‌شناختی */
+    .assessment-category{margin-top:38px}
+    .assessment-category-head{display:flex;align-items:flex-start;gap:17px;margin-bottom:18px}
+    .assessment-category-icon{flex:0 0 48px;width:48px;height:48px;display:grid;place-items:center;border:1px solid rgba(216,230,168,.3);border-radius:15px;background:rgba(216,230,168,.08);color:var(--lime);font-size:24px}
+    .assessment-category-head h3{font-size:23px;line-height:1.6;margin:3px 0 4px}
+    .assessment-category-head p{font-size:14px;color:#aebdb2;margin:0;line-height:1.9}
+    .assessment-category .free-tests-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .assessment-category:first-of-type .free-tests-grid{grid-template-columns:minmax(0,1fr)}
+    .assessment-category .free-test-card{height:100%;min-height:190px}
+    .assessment-coming-soon{display:flex;align-items:center;gap:15px;padding:19px 22px;border:1px dashed rgba(216,230,168,.25);border-radius:16px;background:rgba(255,255,255,.018);color:var(--cream)}
+    .coming-soon-mark{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:12px;background:rgba(216,230,168,.1);color:var(--lime);font-size:23px}
+    .assessment-coming-soon strong{font-size:15px;color:var(--lime)}
+    .assessment-coming-soon p{margin:2px 0 0;color:var(--muted);font-size:13px}
+    .assessment-contact{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 28px;margin-top:48px;padding:28px 30px;border:1px solid rgba(216,230,168,.28);border-radius:20px;background:linear-gradient(125deg,rgba(216,230,168,.1),rgba(32,58,49,.6))}
+    .assessment-contact-copy h3{font-size:22px;line-height:1.6;margin:7px 0}
+    .assessment-contact-copy p{font-size:14px;color:#bdc9c0;margin:0;line-height:2}
+    .assessment-contact-actions{display:flex;flex-direction:column;gap:10px;justify-content:center;min-width:210px}
+    .assessment-booking,.assessment-phone{display:flex;align-items:center;justify-content:center;padding:11px 16px;border-radius:11px;font-size:13px;font-weight:700;text-align:center}
+    .assessment-booking{background:var(--lime);color:#17241e}
+    .assessment-phone{border:1px solid rgba(216,230,168,.3);color:var(--cream)}
+    .assessment-address{grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px;display:flex;flex-wrap:wrap;gap:8px 15px;font-size:13px}
+    .assessment-address span{color:var(--lime);white-space:nowrap}
+    .assessment-address strong{font-weight:400;color:#d1dbd2}
+    @media(max-width:650px){
+      .assessment-category{margin-top:30px}
+      .assessment-category-head{gap:12px}
+      .assessment-category-icon{flex-basis:40px;width:40px;height:40px;border-radius:12px;font-size:20px}
+      .assessment-category-head h3{font-size:19px}
+      .assessment-category-head p{font-size:12px}
+      .assessment-category .free-tests-grid,.assessment-category:first-of-type .free-tests-grid{grid-template-columns:1fr}
+      .assessment-category .free-test-card{min-height:0}
+      .assessment-contact{grid-template-columns:1fr;padding:22px 18px;margin-top:35px;gap:16px}
+      .assessment-contact-copy h3{font-size:19px}
+      .assessment-contact-copy p{font-size:13px}
+      .assessment-contact-actions{min-width:0}
+      .assessment-address{grid-column:auto;flex-direction:column;gap:4px}
+    }
+
 </style>
 <meta property="og:site_name" content="روانشناسی سیمری">
 <meta property="og:locale" content="fa_IR">
@@ -500,11 +539,32 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
     </a>
   </div></section>
   <section class="free-tests-section" id="assessments"><div class="wrap">
-    <div class="section-head reveal"><span class="kicker">ابزارهای خودشناسی</span><h2>آزمون‌های آنلاین</h2><p>پرسشنامه‌ها را تکمیل کنید و نتیجه اولیه و گزارش تحلیلی را در همان صفحه ببینید.</p></div>
-    <div class="free-tests-grid">
-      <article class="free-test-card reveal"><div><span class="kicker">۸۷ سؤال · حدود ۱۵ تا ۲۵ دقیقه</span><h3>پرسشنامه MBTI</h3><p>بررسی چهار بُعد ترجیحی، نمایش نیم‌رخ گرافیکی و دریافت گزارش تحلیلی هوش مصنوعی. مناسب خودشناسی، نه تشخیص یا انتخاب قطعی شغل.</p></div><a class="free-test-link" href="/tests/mbti/">شروع آزمون ←</a></article>
-      <article class="free-test-card reveal delay-1"><div><span class="kicker">۲۱ سؤال · خودسنجی</span><h3>پرسشنامه افسردگی</h3><p>بررسی نشانه‌های افسردگی، مشاهده نمره و دریافت تفسیر تکمیلی. نتیجه جایگزین ارزیابی تخصصی نیست.</p></div><a class="free-test-link" href="/tests/depression/">شروع آزمون ←</a></article>
-      <article class="free-test-card reveal delay-2"><div><span class="kicker">۹۰ سؤال · حدود ۱۵ تا ۲۰ دقیقه</span><h3>پرسشنامه SCL-90-R</h3><p>بررسی ۹ حوزه نشانه‌های روان‌شناختی و سه شاخص کلی؛ همراه با نمره‌گذاری خودکار و تفسیر تکمیلی اختیاری.</p></div><a class="free-test-link" href="/tests/scl90/">شروع آزمون ←</a></article>
+    <div class="section-head reveal"><span class="kicker">مرکز ارزیابی و خودشناسی</span><h2>آزمون‌های روان‌شناختی آنلاین</h2><p>آزمون موردنظر خود را از دسته‌بندی‌های زیر انتخاب کنید. پس از تکمیل، نتیجه و گزارش مربوط به همان آزمون نمایش داده می‌شود.</p></div>
+
+    <div class="assessment-category reveal" aria-labelledby="personality-tests-title">
+      <div class="assessment-category-head"><span class="assessment-category-icon" aria-hidden="true">◈</span><div><span class="kicker">شناخت ترجیحات و ویژگی‌ها</span><h3 id="personality-tests-title">آزمون‌های شخصیت و خودشناسی</h3><p>برای شناخت بهتر ترجیحات فردی و الگوهای شخصیتی؛ نه تشخیص بالینی.</p></div></div>
+      <div class="free-tests-grid">
+        <article class="free-test-card reveal"><div><span class="kicker">۸۷ سؤال · حدود ۱۵ تا ۲۵ دقیقه</span><h3>پرسشنامه تیپ شخصیتی MBTI</h3><p>بررسی چهار بُعد ترجیحی، نمایش نیم‌رخ گرافیکی و دریافت گزارش تحلیلی هوش مصنوعی. نتیجه را به‌عنوان ابزاری برای خودشناسی ببینید، نه تشخیص یا انتخاب قطعی شغل.</p></div><a class="free-test-link" href="/tests/mbti/">شروع آزمون ←</a></article>
+      </div>
+    </div>
+
+    <div class="assessment-category reveal" aria-labelledby="clinical-tests-title">
+      <div class="assessment-category-head"><span class="assessment-category-icon" aria-hidden="true">✳</span><div><span class="kicker">بررسی نشانه‌ها و سلامت روان</span><h3 id="clinical-tests-title">پرسشنامه‌های بالینی و غربالگری</h3><p>برای بررسی اولیه نشانه‌ها و شناخت بهتر وضعیت روان‌شناختی؛ نتایج به‌تنهایی تشخیص محسوب نمی‌شوند.</p></div></div>
+      <div class="free-tests-grid">
+        <article class="free-test-card reveal"><div><span class="kicker">۲۱ سؤال · خودسنجی</span><h3>پرسشنامه افسردگی بک (BDI)</h3><p>بررسی شدت نشانه‌های افسردگی، مشاهده نمره و دریافت تفسیر تکمیلی. نتیجه جایگزین مصاحبه و ارزیابی تخصصی نیست.</p></div><a class="free-test-link" href="/tests/depression/">شروع آزمون ←</a></article>
+        <article class="free-test-card reveal delay-1"><div><span class="kicker">۹۰ سؤال · حدود ۱۵ تا ۲۰ دقیقه</span><h3>پرسشنامه SCL-90-R</h3><p>بررسی ۹ حوزه نشانه‌های روان‌شناختی و سه شاخص کلی؛ همراه با نمره‌گذاری خودکار و امکان دریافت تفسیر تکمیلی.</p></div><a class="free-test-link" href="/tests/scl90/">شروع آزمون ←</a></article>
+      </div>
+    </div>
+
+    <div class="assessment-category reveal" aria-labelledby="short-tests-title">
+      <div class="assessment-category-head"><span class="assessment-category-icon" aria-hidden="true">✧</span><div><span class="kicker">آزمون‌های سبک و تعاملی</span><h3 id="short-tests-title">آزمون‌های کوتاه و جذاب</h3><p>آزمون‌های کوتاه و عمومی برای افزایش آگاهی و شروعی ساده برای خودشناسی.</p></div></div>
+      <article class="assessment-coming-soon"><span class="coming-soon-mark" aria-hidden="true">+</span><div><strong>به‌زودی</strong><p>آزمون‌های کوتاه و تعاملی جدید به این بخش اضافه می‌شوند.</p></div></article>
+    </div>
+
+    <div class="assessment-contact reveal">
+      <div class="assessment-contact-copy"><span class="kicker">پس از مشاهده نتیجه</span><h3>برای بررسی دقیق‌تر، می‌توانید وقت مشاوره بگیرید.</h3><p>امکان درخواست جلسه حضوری در آبادان و جلسه آنلاین وجود دارد. زمان‌های قابل رزرو و جزئیات نوبت را در صفحه نوبت‌دهی مشاهده کنید.</p></div>
+      <div class="assessment-contact-actions"><a class="assessment-booking" href="https://nobat.ir/abbasseymari" target="_blank" rel="noopener noreferrer">مشاهده نوبت‌های قابل رزرو ↗</a><a class="assessment-phone" href="tel:+989981528573" dir="ltr">۰۹۹۸ ۱۵۲ ۸۵۷۳</a></div>
+      <div class="assessment-address"><span>نشانی مطب</span><strong>آبادان، محله امیری، خیابان کلیسا (زند)، ساختمان مرکز MRI پیام سلامتی، طبقه دوم، واحد ۱۳</strong></div>
     </div>
   </div></section>
   <section id="contact"><div class="wrap">
