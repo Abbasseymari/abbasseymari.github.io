@@ -1,0 +1,23 @@
+name: Site quality checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  html-basics:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate required HTML foundations
+        run: node scripts/check-site.mjs
+      - name: Check shared JavaScript syntax
+        run: node --check assets/js/site-ui.js && node --check assets/js/video-library.js && node --check assets/js/video-data.js
