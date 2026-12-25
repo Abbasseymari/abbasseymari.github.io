@@ -10,6 +10,7 @@ if(!/<meta\b[^>]*name=["']viewport["']/i.test(html))errors.push(`${rel}: متا�
 if(!/<title>\s*[^<]+\s*<\/title>/i.test(html))errors.push(`${rel}: عنوان صفحه وجود ندارد.`);
 const ids=[...html.matchAll(/\bid=["']([^"']+)["']/g)].map(m=>m[1]),seen=new Set();for(const id of ids){if(seen.has(id))warnings.push(`${rel}: شناسه تکراری #${id}`);seen.add(id);}
 if(!html.includes("/assets/css/design-system.css"))errors.push(`${rel}: فایل سیستم طراحی مشترک بارگذاری نشده است.`);
+if(!html.includes("/assets/js/site-ui.js"))errors.push(`${rel}: ابزارهای مشترک رابط کاربری بارگذاری نشده‌اند.`);
 }
 console.log(`HTML pages checked: ${htmlFiles.length}`);if(warnings.length){console.log(`Warnings: ${warnings.length}`);for(const w of warnings)console.log(`WARN ${w}`);}
 if(errors.length){console.error(`Errors: ${errors.length}`);for(const e of errors)console.error(`ERROR ${e}`);process.exitCode=1;}else console.log("Required document checks passed.");
