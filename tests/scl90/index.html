@@ -44,6 +44,19 @@ body,button{font-family:Vazir,Tahoma,sans-serif}
 .assessment-end-cta .cta-address strong{color:#d8e6a8;font-weight:500}
 @media(max-width:650px){.assessment-end-cta{margin:28px 14px 20px;padding:21px 18px}.assessment-end-cta h2{font-size:19px}.assessment-end-cta .cta-actions{flex-direction:column}.assessment-end-cta a{width:100%}}
 </style>
+<style>
+.result-consultation{max-width:1080px;margin:34px auto 24px;padding:24px 26px;border:1px solid rgba(185,214,194,.35);border-radius:18px;background:linear-gradient(135deg,#1d352e,#142722);color:#f1eee5;font-family:Vazir,Tahoma,sans-serif;box-shadow:0 14px 36px rgba(0,0,0,.1)}
+.result-consultation *{box-sizing:border-box}
+.result-consultation h3{margin:0 0 7px;font-size:20px;line-height:1.8;color:#e6edda}
+.result-consultation p{margin:0;color:#b9c8bd;font-size:14px;line-height:2}
+.result-consultation .consult-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.result-consultation a{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:9px 17px;border-radius:10px;text-decoration:none;font-size:13px;font-weight:700}
+.result-consultation .consult-book{background:#d8e6a8;color:#17241e}
+.result-consultation .consult-call{border:1px solid rgba(216,230,168,.35);color:#f1eee5}
+.result-consultation .consult-address{margin-top:15px;padding-top:12px;border-top:1px solid rgba(225,239,225,.13);font-size:13px;color:#d2ddd3}
+.result-consultation .consult-address strong{color:#d8e6a8;font-weight:500}
+@media(max-width:650px){.result-consultation{margin:25px 0 18px;padding:20px 17px}.result-consultation h3{font-size:18px}.result-consultation p{font-size:13px}.result-consultation .consult-actions{flex-direction:column}.result-consultation a{width:100%}}
+</style>
 </head><body>
 <header><div class="wrap top"><a class="brand" href="/">عباس سیمری<small>روان‌شناس و روان‌درمانگر CBT</small></a><a class="back" href="/">بازگشت به وب‌سایت ←</a></div></header>
 <main class="wrap">
@@ -56,6 +69,15 @@ body,button{font-family:Vazir,Tahoma,sans-serif}
 <div class="safety" id="safetyNote" role="alert"></div><div class="note" id="interpretationNote"></div>
 <div class="ai-report"><h3>تفسیر تکمیلی هوش مصنوعی</h3><div class="ai-status" id="aiStatus">برای دریافت گزارش، دکمه زیر را انتخاب کنید.</div><button class="ai-button" id="aiButton" type="button">تفسیر با هوش مصنوعی</button><div class="ai-output" id="aiOutput"></div><div class="ai-error" id="aiError" role="alert"></div></div>
 <p class="fineprint">این پرسشنامه ابزار غربالگری است، نه وسیله تشخیص قطعی. نمره‌های بالا یا پایین باید با مصاحبه بالینی، سابقه فرد و میزان اختلال در عملکرد بررسی شوند. اگر در پاسخ به سؤال ۱۵ افکار فعلی خودکشی یا قصد آسیب به خود دارید، منتظر گزارش آزمون نمانید و فوراً از خدمات اورژانسی محل زندگی یا یک متخصص کمک بگیرید.</p>
+<section class="result-consultation" aria-label="رزرو جلسه و اطلاعات تماس">
+  <h3>برای بررسی دقیق‌تر نتیجه، می‌توانید وقت مشاوره بگیرید.</h3>
+  <p>امکان برگزاری جلسه به‌صورت حضوری در آبادان و آنلاین وجود دارد. برای مشاهده زمان‌های قابل رزرو و انتخاب نوبت، وارد صفحه نوبت‌دهی شوید.</p>
+  <div class="consult-actions">
+    <a class="consult-book" href="https://nobat.ir/abbasseymari" target="_blank" rel="noopener noreferrer">مشاهده نوبت‌های قابل رزرو ↗</a>
+    <a class="consult-call" href="tel:+989981528573" dir="ltr">تماس: ۰۹۹۸ ۱۵۲ ۸۵۷۳</a>
+  </div>
+  <div class="consult-address"><strong>نشانی مطب:</strong> آبادان، محله امیری، خیابان کلیسا (زند)، ساختمان مرکز MRI پیام سلامتی، طبقه دوم، واحد ۱۳</div>
+</section>
 <div class="actions"><button class="btn secondary" id="reviewBtn" type="button">مرور پاسخ‌ها</button><button class="btn primary" id="restartBtn" type="button">شروع دوباره آزمون</button></div></section>
 </main><footer><div class="wrap">عباس سیمری | روان‌شناس و روان‌درمانگر شناختی‌رفتاری (CBT)</div></footer>
 <script>
@@ -107,13 +129,5 @@ $('prevBtn').addEventListener('click',()=>{if(current>0){current--;render();}});
 // Disable copying, selection and context menu only for question/answer content.
 (()=>{const blocked=e=>e.target.closest?.('.question-title,.options');['copy','cut','contextmenu','selectstart','dragstart'].forEach(type=>document.addEventListener(type,e=>{if(blocked(e))e.preventDefault();}));})();
 </script>
-<section class="assessment-end-cta" aria-label="رزرو جلسه و اطلاعات تماس">
-  <h2>برای بررسی دقیق‌تر نتیجه، امکان دریافت نوبت مشاوره وجود دارد.</h2>
-  <p>جلسات به‌صورت حضوری در آبادان و آنلاین ارائه می‌شوند. برای مشاهده زمان‌های قابل رزرو و هماهنگی نوع جلسه از صفحه نوبت‌دهی استفاده کنید.</p>
-  <div class="cta-actions">
-    <a class="cta-book" href="https://nobat.ir/abbasseymari" target="_blank" rel="noopener noreferrer">مشاهده نوبت‌های قابل رزرو ↗</a>
-    <a class="cta-call" href="tel:+989981528573" dir="ltr">تماس: ۰۹۹۸ ۱۵۲ ۸۵۷۳</a>
-  </div>
-  <div class="cta-address"><strong>نشانی مطب:</strong> آبادان، محله امیری، خیابان کلیسا (زند)، ساختمان مرکز MRI پیام سلامتی، طبقه دوم، واحد ۱۳</div>
-</section>
+
 </body></html>
