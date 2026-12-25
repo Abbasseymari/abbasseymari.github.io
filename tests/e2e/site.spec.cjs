@@ -29,7 +29,11 @@ for (const viewport of viewports) {
         await expect(page.locator("html")).toHaveAttribute("lang", "fa");
         await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
         await expect(page).toHaveTitle(/.+/);
-        if (route === "/tests/depression/") {\n          await page.locator("#accessPassword").fill("0000");\n          await page.locator("#accessForm button[type=submit]").click();\n        }\n        await expect(page.locator("main").first()).toBeVisible();
+        if (route === "/tests/depression/") {
+          await page.locator("#accessPassword").fill("0000");
+          await page.locator("#accessForm button[type=submit]").click();
+        }
+        await expect(page.locator("main").first()).toBeVisible();
         const overflow = await page.evaluate(() => ({
           viewport: document.documentElement.clientWidth,
           content: document.documentElement.scrollWidth
