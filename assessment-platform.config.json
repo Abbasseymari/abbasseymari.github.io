@@ -16,7 +16,8 @@
   "assessmentIds": [
     "mbti-87-fa",
     "bdi-ii-fa",
-    "scl-90-r-fa"
+    "scl-90-r-fa",
+    "bai-21-fa"
   ],
   "privacy": {
     "collectIdentity": false,
