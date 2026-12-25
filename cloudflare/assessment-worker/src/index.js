@@ -112,7 +112,8 @@ export default {
 
     const clientIp = request.headers.get("CF-Connecting-IP") || "unknown";
     try {
-      const rate = await env.RATE_LIMITER.limit({ key: clientIp });
+      const rateKey = url.pathname === "/event" ? `event:${clientIp}` : `ai:${clientIp}`;
+      const rate = await env.RATE_LIMITER.limit({ key: rateKey });
       if (!rate.success) {
         return errorResponse("تعداد درخواست‌ها بیش از حد مجاز است. کمی بعد دوباره تلاش کنید.", 429, origin);
       }
