@@ -391,6 +391,110 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
       .assessment-address{grid-column:auto;flex-direction:column;gap:4px}
     }
 
+
+/* Mobile-first navigation and compact layout refinement */
+.mobile-tabbar{display:none}
+@media(max-width:650px){
+  .mobile-booking{display:none!important}
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
+  .mobile-tabbar{
+    position:fixed;z-index:40;inset:auto 0 0;display:grid;
+    grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;
+    padding:7px 8px calc(7px + env(safe-area-inset-bottom));
+    background:rgba(16,29,27,.98);border-top:1px solid rgba(216,230,168,.2);
+    box-shadow:0 -8px 28px rgba(0,0,0,.24);
+  }
+  .mobile-tab{
+    min-width:0;min-height:51px;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:2px;border-radius:11px;
+    color:#aebdb2;font-size:10px;line-height:1.35;font-weight:500;
+    -webkit-tap-highlight-color:transparent
+  }
+  .mobile-tab .tab-icon{font-family:Arial,sans-serif!important;font-size:21px;line-height:1.15;color:#cbd8cc}
+  .mobile-tab:active,.mobile-tab:focus-visible{background:rgba(216,230,168,.12);color:var(--lime)}
+  .mobile-tab:active .tab-icon,.mobile-tab:focus-visible .tab-icon{color:var(--lime)}
+  .wrap{width:calc(100% - 30px)}
+  section{padding:46px 0}
+  .hero{padding:38px 0 32px;gap:0}
+  .hero h1{font-size:clamp(32px,8.5vw,39px)!important;line-height:1.55!important;margin-bottom:10px}
+  .hero-desc{font-size:14px;line-height:1.9;margin-bottom:18px}
+  .hero-meta{margin-top:20px;gap:10px 16px;font-size:11px}
+  .hero-portrait-wrap{height:285px;margin-top:0}
+  .hero-portrait{height:280px;width:min(100%,290px)}
+  .portrait-caption{bottom:4px}
+  .trust{padding:13px 0;gap:9px}
+  .trust-item{font-size:10px;gap:8px}
+  .section-head{margin-bottom:22px}
+  .section-head h2,.profile-heading h2{font-size:25px!important;line-height:1.55!important}
+  .section-head p{font-size:13px;line-height:1.9}
+  .services-grid{grid-template-columns:1fr;gap:9px}
+  .services-grid .service{
+    display:block!important;min-height:0;padding:15px 16px!important;
+    border-radius:14px
+  }
+  .services-grid .service h3{font-size:16px!important;margin:5px 0 4px!important;line-height:1.6!important}
+  .services-grid .service p{font-size:12px!important;line-height:1.85!important}
+  .services-grid .service-reading{margin-top:7px;font-size:11px}
+  .clinic-gallery{padding:42px 0 46px}
+  .clinic-track{padding-inline:8%}
+  .clinic-slide{flex-basis:84%}
+  .clinic-note{font-size:11px}
+  .profile-section{padding:45px 0}
+  .profile-heading{margin-bottom:18px}
+  .profile-intro{padding:17px}
+  .profile-intro>p{font-size:13px;line-height:1.95;margin:12px 0}
+  .profile-tags{gap:5px}
+  .profile-tags span{font-size:10px;padding:5px 8px}
+  .profile-records{gap:8px}
+  .profile-record{padding:12px}
+  .profile-record h3{font-size:14px}
+  .profile-record p{font-size:11px;line-height:1.8}
+  #articles{padding:44px 0}
+  #articles .service{
+    display:block!important;max-width:none!important;padding:17px!important;
+    margin-top:10px!important
+  }
+  #articles .service h3{font-size:17px!important;line-height:1.6!important}
+  #articles .service p{font-size:12px!important;line-height:1.9!important}
+  .instagram-section{padding:4px 0 42px}
+  .instagram-feature{padding:16px}
+  .instagram-copy strong{font-size:22px}
+  .free-tests-section{padding:45px 0}
+  .assessment-category{margin-top:25px}
+  .assessment-category-head{gap:11px;margin-bottom:12px}
+  .assessment-category-icon{width:40px;height:40px;flex-basis:40px}
+  .assessment-category-head h3{font-size:17px;line-height:1.55}
+  .assessment-category-head p{font-size:11px;line-height:1.8}
+  .assessment-category .free-tests-grid{grid-template-columns:1fr;gap:9px}
+  .assessment-category .free-test-card{min-height:0;padding:16px}
+  .free-test-card h3{font-size:16px!important}
+  .free-test-card p{font-size:12px;line-height:1.9}
+  .free-test-link{min-height:42px}
+  #contact{padding:42px 0 35px}
+  .contact-box{padding:22px 18px;gap:15px}
+  .contact-box h2{font-size:21px}
+  .contact-box p{font-size:12px;line-height:1.8}
+  .contact-actions{width:100%}
+  .contact-actions .btn{flex:1;padding:11px 9px;font-size:11px}
+  .contact-details{gap:10px;margin-top:16px}
+  .detail{padding:10px 0}
+  .detail strong{font-size:12px;line-height:1.9}
+  .map-options{max-width:none}
+  .map-option-icon{width:48px;height:48px}
+  .messenger-icon{width:48px;height:48px}
+  .back-to-top{left:12px;bottom:calc(84px + env(safe-area-inset-bottom));width:39px;height:39px}
+  footer{padding:18px 0 20px}
+  .footer-inner{gap:8px;font-size:10px}
+}
+@media(max-width:390px){
+  .mobile-tabbar{padding-inline:4px}
+  .mobile-tab{font-size:9px}
+  .mobile-tab .tab-icon{font-size:19px}
+  .hero-portrait-wrap{height:255px}
+  .hero-portrait{height:250px}
+  .wrap{width:calc(100% - 26px)}
+}
+
 </style>
 <meta property="og:site_name" content="روانشناسی سیمری">
 <meta property="og:locale" content="fa_IR">
@@ -618,6 +722,15 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
     </div>
   </div></section>
 </main>
+
+<nav class="mobile-tabbar" aria-label="ناوبری اصلی موبایل">
+  <a href="#top" class="mobile-tab" aria-label="خانه"><span class="tab-icon" aria-hidden="true">⌂</span><span>خانه</span></a>
+  <a href="/videos/" class="mobile-tab"><span class="tab-icon" aria-hidden="true">▷</span><span>ویدئوها</span></a>
+  <a href="#articles" class="mobile-tab"><span class="tab-icon" aria-hidden="true">▤</span><span>مقاله‌ها</span></a>
+  <a href="#assessments" class="mobile-tab"><span class="tab-icon" aria-hidden="true">▦</span><span>آزمون‌ها</span></a>
+  <a href="#contact" class="mobile-tab"><span class="tab-icon" aria-hidden="true">☏</span><span>تماس</span></a>
+</nav>
+
 <a class="back-to-top" href="#top" aria-label="بازگشت به بالای صفحه">↑</a><a class="mobile-booking" href="https://nobat.ir/abbasseymari" target="_blank" rel="noopener">دریافت نوبت اینترنتی <span>↗</span></a><footer><div class="wrap footer-inner"><span class="footer-name">عباس سیمری | روان‌شناس و روان‌درمانگر CBT</span><span>© <span id="year">۲۰۲۶</span> تمامی حقوق محفوظ است.</span><a href="#top">بازگشت به بالا ↑</a></div></footer>
 <script>
   document.getElementById('year').textContent = new Intl.NumberFormat('fa-IR').format(new Date().getFullYear());
