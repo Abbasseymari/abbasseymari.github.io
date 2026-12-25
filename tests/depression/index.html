@@ -151,6 +151,20 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
 <link rel="preload" href="/assets/fonts/Vazir.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="/assets/fonts/MRT_poster.ttf" as="font" type="font/ttf" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"آزمون افسردگی | عباس سیمری","description":"پرسشنامه ۲۱ سؤالی خودسنجی نشانه‌های افسردگی؛ با نمایش نمره و راهنمای مراجعه به درمانگر.","url":"https://seymari.ir/tests/depression/","inLanguage":"fa-IR","author":{"@id":"https://seymari.ir/#person"},"publisher":{"@id":"https://seymari.ir/#person"},"about":{"@type":"MedicalCondition","name":"افسردگی"}}</script>
+
+<style>
+.assessment-end-cta{max-width:1080px;margin:42px auto 28px;padding:25px 28px;border:1px solid rgba(185,214,194,.35);border-radius:18px;background:linear-gradient(135deg,#1d352e,#142722);color:#f1eee5;font-family:Vazir,Tahoma,sans-serif;box-shadow:0 14px 36px rgba(0,0,0,.12)}
+.assessment-end-cta *{box-sizing:border-box}
+.assessment-end-cta h2{margin:0 0 7px;font-size:21px;line-height:1.8;color:#e6edda}
+.assessment-end-cta p{margin:0;color:#b9c8bd;font-size:14px;line-height:2}
+.assessment-end-cta .cta-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:17px}
+.assessment-end-cta a{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:9px 17px;border-radius:10px;text-decoration:none;font-size:13px;font-weight:700}
+.assessment-end-cta .cta-book{background:#d8e6a8;color:#17241e}
+.assessment-end-cta .cta-call{border:1px solid rgba(216,230,168,.35);color:#f1eee5}
+.assessment-end-cta .cta-address{margin-top:16px;padding-top:13px;border-top:1px solid rgba(225,239,225,.13);font-size:13px;color:#d2ddd3}
+.assessment-end-cta .cta-address strong{color:#d8e6a8;font-weight:500}
+@media(max-width:650px){.assessment-end-cta{margin:28px 14px 20px;padding:21px 18px}.assessment-end-cta h2{font-size:19px}.assessment-end-cta .cta-actions{flex-direction:column}.assessment-end-cta a{width:100%}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">پرش به محتوای اصلی</a>
@@ -362,4 +376,14 @@ render();
 // Disable copying, selection and context menu only for question/answer content.
 (()=>{const blocked=e=>e.target.closest?.('.question-title,.options');['copy','cut','contextmenu','selectstart','dragstart'].forEach(type=>document.addEventListener(type,e=>{if(blocked(e))e.preventDefault();}));})();
 </script>
+
+<section class="assessment-end-cta" aria-label="رزرو جلسه و اطلاعات تماس">
+  <h2>برای بررسی دقیق‌تر نتیجه، امکان دریافت نوبت مشاوره وجود دارد.</h2>
+  <p>جلسات به‌صورت حضوری در آبادان و آنلاین ارائه می‌شوند. برای مشاهده زمان‌های قابل رزرو و هماهنگی نوع جلسه از صفحه نوبت‌دهی استفاده کنید.</p>
+  <div class="cta-actions">
+    <a class="cta-book" href="https://nobat.ir/abbasseymari" target="_blank" rel="noopener noreferrer">مشاهده نوبت‌های قابل رزرو ↗</a>
+    <a class="cta-call" href="tel:+989981528573" dir="ltr">تماس: ۰۹۹۸ ۱۵۲ ۸۵۷۳</a>
+  </div>
+  <div class="cta-address"><strong>نشانی مطب:</strong> آبادان، محله امیری، خیابان کلیسا (زند)، ساختمان مرکز MRI پیام سلامتی، طبقه دوم، واحد ۱۳</div>
+</section>
 </body></html>
