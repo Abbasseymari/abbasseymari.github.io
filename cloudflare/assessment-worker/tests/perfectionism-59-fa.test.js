@@ -24,7 +24,7 @@ test("پرامپت تحلیل شامل هشت خرده‌مقیاس، سه نم�
  assert.equal(prompt.subscaleScores.length,8);
  assert.equal(prompt.compositeScores.length,3);
  assert.equal(prompt.itemResponses.length,59);
- assert.match(system,/۳۶۶ دانشجوی کارشناسی/);
+ assert.match(system,/در متن گزارش هیچ عدد/);\n assert.match(system,/وضعیت شما چیست؟/);\n assert.doesNotMatch(system,/از عبارت‌های قدیمی یا تخصصی/);
  assert.equal(prompt.compositeScores[0].score,12);
  assert.equal(prompt.compositeScores[1].score,12);
  assert.equal(prompt.compositeScores[2].score,24);
