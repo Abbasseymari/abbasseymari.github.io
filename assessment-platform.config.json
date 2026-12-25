@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "environment": "production",
+  "features": {
+    "aiAnalysis": true,
+    "aiAnalysisFree": true,
+    "payments": false,
+    "paidReports": false,
+    "resultPersistence": false,
+    "ownerDashboard": false
+  },
+  "pricing": {
+    "currency": "IRR",
+    "analysisPrice": 0
+  },
+  "assessmentIds": [
+    "mbti-87-fa",
+    "bdi-ii-fa",
+    "scl-90-r-fa"
+  ],
+  "privacy": {
+    "collectIdentity": false,
+    "storeRawAnswersByDefault": false,
+    "publicRepositoryStorage": false
+  }
+}
