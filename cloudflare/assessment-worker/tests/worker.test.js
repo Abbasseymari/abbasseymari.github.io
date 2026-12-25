@@ -71,7 +71,7 @@ test("درخواست preflight مجاز بدون فراخوانی مدل پاس�
   const { env, calls } = makeEnv();
   const response = await worker.fetch(request({ method: "OPTIONS" }), env);
   assert.equal(response.status, 204);
-  assert.equal(response.headers.get("Access-Control-Allow-Methods"), "POST, OPTIONS");
+  assert.equal(response.headers.get("Access-Control-Allow-Methods"), "GET, POST, OPTIONS");
   assert.equal(calls.ai, 0);
   assert.equal(calls.rate, 0);
 });
