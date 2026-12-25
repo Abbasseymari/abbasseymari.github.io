@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/assets/css/design-system.css">
 <meta name="theme-color" content="#101d1b">
 <meta name="description" content="پرسشنامه اضطراب بک (BAI)، شامل ۲۱ ماده برای بررسی شدت نشانه‌های اضطراب در هفته گذشته، از جمله امروز.">
 <link rel="canonical" href="https://seymari.ir/tests/bai/">
@@ -140,4 +141,5 @@ $("restartBtn").addEventListener("click",()=>{answers.fill(null);current=0;$("ai
 render();
 (()=>{const blocked=e=>e.target.closest?.(".question-title,.options");["copy","cut","contextmenu","selectstart","dragstart"].forEach(type=>document.addEventListener(type,e=>{if(blocked(e))e.preventDefault();}));})();
 </script>
+<script src="/assets/js/site-ui.js" defer></script>
 </body></html>
