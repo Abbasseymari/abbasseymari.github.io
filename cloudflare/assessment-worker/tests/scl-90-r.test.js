@@ -43,7 +43,7 @@ test("آزمون SCL-90-R در Registry ثبت شده و پرامپت آن مح�
   const result=scl90Fa.validate({consent:true,answers});
   const {system,prompt}=scl90Fa.buildPrompt(result.data);
   assert.equal(prompt.itemResponses.length,90);
-  assert.match(system,/تشخیص قطعی/);
+  assert.match(system,/تشخیص بیماری یا اختلال نمی‌دهد/);
   assert.match(system,/فوریت خطر یا ایمنی فعلی را از آزمون حدس نزن/);
   assert.match(system,/هیچ عدد، درصد، کد انگلیسی/);
 });
