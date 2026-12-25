@@ -1,4 +1,4 @@
-/* فهرست ویدئوها؛ ترتیب نهایی بر اساس تاریخ انتشار تنظیم می‌شود. */
+/* فهرست ویدئوها؛ ترتیب نمایش مطابق داده‌های ثبت‌شده است. */
 window.VIDEO_LIBRARY = window.VIDEO_LIBRARY || {youtube:[],aparat:[]};
 (function(){
  const root=document.querySelector('[data-video-platform]');
@@ -28,17 +28,25 @@ window.VIDEO_LIBRARY = window.VIDEO_LIBRARY || {youtube:[],aparat:[]};
   play.addEventListener('click',()=>{
    const iframe=document.createElement('iframe');
    const start=Number.isFinite(video.startSeconds)&&video.startSeconds>0?'&start='+video.startSeconds:'';
-   /* استفاده از دامنه اصلی یوتیوب به‌جای دامنه بدون کوکی؛ در برخی شرایط محدودیت ضدربات متفاوت است. */
-   iframe.src='https://www.youtube.com/embed/'+encodeURIComponent(video.videoId)+'?autoplay=1&rel=0&playsinline=1'+start;
+   const origin='&origin='+encodeURIComponent(window.location.origin);
+   iframe.src='https://www.youtube.com/embed/'+encodeURIComponent(video.videoId)+'?autoplay=1&rel=0&playsinline=1'+start+origin;
    iframe.title=video.title;iframe.loading='eager';
    iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-   iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';
+   iframe.allowFullscreen=true;
+   /* ارسال نشانی ارجاع‌دهنده به پلیر برای شناسایی صحیح صفحه میزبان */
+   iframe.referrerPolicy='no-referrer-when-downgrade';
    frame.replaceChildren(iframe);
+   play.remove();
   },{once:true});
   frame.append(cover,play);
   const info=document.createElement('div');info.className='video-info';
   const title=document.createElement('h2');title.textContent=video.title;
-  info.appendChild(title);
+  const open=document.createElement('a');
+  open.className='video-open-link';
+  open.href='https://www.youtube.com/watch?v='+encodeURIComponent(video.videoId)+(video.startSeconds?'&t='+video.startSeconds+'s':'');
+  open.target='_blank';open.rel='noopener noreferrer';
+  open.textContent='اگر پخش داخل سایت انجام نشد، ویدئو را در یوتیوب باز کنید';
+  info.append(title,open);
   card.append(frame,info);grid.appendChild(card);
   if(video.fetchTitle){
    const endpoint='https://www.youtube.com/oembed?url='+encodeURIComponent('https://www.youtube.com/watch?v='+video.videoId)+'&format=json';
