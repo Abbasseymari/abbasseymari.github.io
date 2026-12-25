@@ -28,7 +28,8 @@ window.VIDEO_LIBRARY = window.VIDEO_LIBRARY || {youtube:[],aparat:[]};
   play.addEventListener('click',()=>{
    const iframe=document.createElement('iframe');
    const start=Number.isFinite(video.startSeconds)&&video.startSeconds>0?'&start='+video.startSeconds:'';
-   iframe.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(video.videoId)+'?autoplay=1&rel=0&playsinline=1'+start;
+   /* استفاده از دامنه اصلی یوتیوب به‌جای دامنه بدون کوکی؛ در برخی شرایط محدودیت ضدربات متفاوت است. */
+   iframe.src='https://www.youtube.com/embed/'+encodeURIComponent(video.videoId)+'?autoplay=1&rel=0&playsinline=1'+start;
    iframe.title=video.title;iframe.loading='eager';
    iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
    iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';
