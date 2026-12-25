@@ -2,17 +2,19 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://seymari.ir/</loc></url>
   <url><loc>https://seymari.ir/articles/</loc></url>
-  <url><loc>https://seymari.ir/videos/</loc></url>
-  <url><loc>https://seymari.ir/articles/gad/</loc></url>
   <url><loc>https://seymari.ir/articles/depression/</loc></url>
+  <url><loc>https://seymari.ir/articles/gad/</loc></url>
   <url><loc>https://seymari.ir/articles/panic/</loc></url>
-  <url><loc>https://seymari.ir/articles/cbt/</loc></url>
   <url><loc>https://seymari.ir/articles/social-anxiety/</loc></url>
   <url><loc>https://seymari.ir/articles/ocd/</loc></url>
   <url><loc>https://seymari.ir/articles/ptsd/</loc></url>
-  <url><loc>https://seymari.ir/tests/depression/</loc></url>
+  <url><loc>https://seymari.ir/articles/cbt/</loc></url>
+  <url><loc>https://seymari.ir/videos/</loc></url>
+  <url><loc>https://seymari.ir/videos/youtube/</loc></url>
+  <url><loc>https://seymari.ir/videos/aparat/</loc></url>
   <url><loc>https://seymari.ir/tests/mbti/</loc></url>
+  <url><loc>https://seymari.ir/tests/perfectionism/</loc></url>
+  <url><loc>https://seymari.ir/tests/depression/</loc></url>
   <url><loc>https://seymari.ir/tests/scl90/</loc></url>
   <url><loc>https://seymari.ir/tests/bai/</loc></url>
-  <url><loc>https://seymari.ir/tests/perfectionism/</loc></url>
 </urlset>
