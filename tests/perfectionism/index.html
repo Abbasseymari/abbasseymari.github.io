@@ -71,7 +71,7 @@
 }
 /* Explicit mobile visibility for dynamically-created answer choices. */
 @media (max-width:600px){
-  #questionView{display:block!important;visibility:visible!important}
+  /* Keep questionView visibility controlled by the quiz state; only answer controls need mobile layout overrides. */
   #options.options{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;visibility:visible!important;opacity:1!important;height:auto!important;max-height:none!important;overflow:visible!important}
   #options.options>.option{display:flex!important;visibility:visible!important;opacity:1!important;width:100%!important;min-height:52px!important;box-sizing:border-box!important}
   #options .option-text{display:block!important;visibility:visible!important;opacity:1!important;flex:1 1 auto!important}
