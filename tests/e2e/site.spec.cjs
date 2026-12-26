@@ -129,6 +129,10 @@ test("perfectionism assessment submits 59 complete answers from a mobile viewpor
   }
   await expect(page.locator("#stepLabel")).toContainText("پایان پرسشنامه");
   await expect(page.locator("#result")).toHaveClass(/show/);
+  await expect(page.locator("#aiConsent")).not.toBeChecked();
+  await expect(page.locator("#aiButton")).toBeDisabled();
+  await page.locator("#aiConsent").check();
+  await expect(page.locator("#aiButton")).toBeEnabled();
   await page.locator("#aiButton").click();
   await expect(page.locator("#aiStatus")).toContainText("آماده");
   expect(aiPayload).not.toBeNull();
@@ -136,4 +140,13 @@ test("perfectionism assessment submits 59 complete answers from a mobile viewpor
   expect(aiPayload.consent).toBe(true);
   expect(aiPayload.answers).toHaveLength(59);
   expect(aiPayload.answers.every(value => Number.isInteger(value) && value >= 1 && value <= 5)).toBe(true);
+});
+
+
+test("all AI-enabled assessments require explicit opt-in before report submission", async ({ page }) => {
+  for (const route of ["/tests/bai/", "/tests/depression/", "/tests/mbti/", "/tests/perfectionism/", "/tests/scl90/"]) {
+    await page.goto(route);
+    await expect(page.locator("#aiConsent"), route).toHaveCount(1);
+    await expect(page.locator("#aiButton"), route).toBeDisabled();
+  }
 });
