@@ -49,8 +49,7 @@
     }
   };
 
-  sendPresence("view");
-  update();
+  sendPresence("view").finally(update);
   window.setInterval(update, 30000);
   window.setInterval(() => sendPresence("heartbeat"), 60000);
   window.addEventListener("pageshow", () => {
