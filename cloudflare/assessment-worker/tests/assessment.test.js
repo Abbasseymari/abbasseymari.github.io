@@ -87,7 +87,7 @@ test("پرامپت Character گزارش غیرتشخیصی و ساختار فا�
  const {system,prompt}=characterFa.buildPrompt(characterFa.validate(body).data);
  assert.equal(prompt.answers.length,12);
  assert.equal(prompt.responses.length,12);
- assert.equal(prompt.profile.type,"پیشگوی خردمند");
- assert.match(system,/ابزار علمی استانداردشده/);
+ assert.equal(prompt.profile.type,"خردمندِ تحلیل‌گر");
+ assert.match(system,/این آزمون علمی یا استانداردشده نیست/);
  assert.match(system,/از کجا شروع کنید/);
 });
