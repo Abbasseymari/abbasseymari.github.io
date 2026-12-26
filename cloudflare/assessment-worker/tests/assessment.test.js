@@ -85,7 +85,8 @@ test("درخواست Character بدون رضایت یا با پاسخ ناقص �
 test("پرامپت Character گزارش غیرتشخیصی و ساختار فارسی را الزام می‌کند",()=>{
  const body={consent:true,answers:Array(12).fill(0),responses:Array.from({length:12},(_,i)=>({question:"سؤال "+i,answer:"گزینه"})),scores:{lead:0,crea:0,disc:0,comm:0,adapt:0,anal:0,intro:0,extro:0},type:"TheOracle"};
  const {system,prompt}=characterFa.buildPrompt(characterFa.validate(body).data);
- assert.equal(prompt.answers.length,12);\n assert.equal(prompt.responses.length,12);
+ assert.equal(prompt.answers.length,12);
+ assert.equal(prompt.responses.length,12);
  assert.equal(prompt.profile.type,"پیشگوی خردمند");
  assert.match(system,/ابزار علمی استانداردشده/);
  assert.match(system,/از کجا شروع کنید/);
