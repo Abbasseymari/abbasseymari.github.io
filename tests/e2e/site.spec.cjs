@@ -6,7 +6,7 @@ const pages = [
   "/articles/ocd/", "/articles/panic/", "/articles/ptsd/", "/articles/social-anxiety/",
   "/videos/", "/videos/aparat/", "/videos/youtube/",
   "/tests/bai/", "/tests/depression/", "/tests/mbti/",
-  "/tests/perfectionism/", "/tests/perfectionism/private-stats.html", "/tests/scl90/"
+  "/tests/perfectionism/", "/tests/attachment/", "/tests/perfectionism/private-stats.html", "/tests/scl90/"
 ];
 const viewports = [
   { width: 320, height: 740, label: "small phone" },
@@ -50,7 +50,7 @@ const quizzes = [
   { route: "/tests/bai/", start: null },
   { route: "/tests/depression/", start: "password" },
   { route: "/tests/mbti/", start: null },
-  { route: "/tests/perfectionism/", start: "button" },
+  { route: "/tests/perfectionism/", start: "button" },\n  { route: "/tests/attachment/", start: "button" },
   { route: "/tests/scl90/", start: null }
 ];
 
@@ -144,9 +144,43 @@ test("perfectionism assessment submits 59 complete answers from a mobile viewpor
 
 
 test("all AI-enabled assessments require explicit opt-in before report submission", async ({ page }) => {
-  for (const route of ["/tests/bai/", "/tests/depression/", "/tests/mbti/", "/tests/perfectionism/", "/tests/scl90/"]) {
+  for (const route of ["/tests/bai/", "/tests/depression/", "/tests/mbti/", "/tests/perfectionism/", "/tests/attachment/", "/tests/scl90/"]) {
     await page.goto(route);
     await expect(page.locator("#aiConsent"), route).toHaveCount(1);
     await expect(page.locator("#aiButton"), route).toBeDisabled();
   }
+});
+
+
+test("RAAS assessment scores reverse-keyed items, displays a three-scale graphical profile and sends consented answers", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  let aiPayload = null;
+  await page.route("https://seymari-assessment-ai.seymari1994.workers.dev/**", async route => {
+    aiPayload = route.request().postDataJSON();
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ report: "تصویر کلی\\nاین گزارش آزمایشی برای بررسی مسیر تحلیل پرسشنامه دلبستگی است.\\nنزدیکی و صمیمیت\\nاین بخش گزارش آزمایشی است و تشخیص بالینی محسوب نمی‌شود." })
+    });
+  });
+  await page.goto("/tests/attachment/");
+  await expect(page.locator("#startView")).toBeVisible();
+  await page.locator("#startBtn").click();
+  await expect(page.locator("#stepLabel")).toContainText("سؤال ۱ از ۱۸");
+  await expect(page.locator("#options .option")).toHaveCount(5);
+  for (let question = 0; question < 18; question++) {
+    await page.locator("#options .option").first().click();
+  }
+  await expect(page.locator("#stepLabel")).toContainText("پایان پرسشنامه");
+  await expect(page.locator("#result")).toHaveClass(/show/);
+  const scores = await page.locator("#scaleGrid .scale-score").allTextContents();
+  expect(scores).toEqual(["۱۲ از ۲۴", "۸ از ۲۴", "۰ از ۲۴"]);
+  await expect(page.locator("#aiButton")).toBeDisabled();
+  await page.locator("#aiConsent").check();
+  await page.locator("#aiButton").click();
+  await expect(page.locator("#aiStatus")).toContainText("آماده");
+  expect(aiPayload.testId).toBe("raas-18-fa");
+  expect(aiPayload.consent).toBe(true);
+  expect(aiPayload.answers).toHaveLength(18);
+  expect(aiPayload.scores.map(item => item.score)).toEqual([12, 8, 0]);
 });
