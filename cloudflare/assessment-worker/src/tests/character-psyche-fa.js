@@ -6,11 +6,11 @@ const KEYS = ["lead","crea","disc","comm","adapt","anal","intro","extro"];
 function validate(body){
  if(body?.consent!==true)return{ok:false,error:"برای دریافت تحلیل، رضایت شما لازم است."};
  if(!Array.isArray(body.answers)||body.answers.length!==12||!body.answers.every(v=>Number.isInteger(v)&&v>=0&&v<=4))return{ok:false,error:"پاسخ هر ۱۲ سؤال باید کامل و معتبر باشد."};
- if(!body.scores||!KEYS.every(k=>Number.isFinite(body.scores[k])&&body.scores[k]>=0&&body.scores[k]<=40))return{ok:false,error:"داده‌های نمره‌گذاری معتبر نیستند."};
+ if(!Array.isArray(body.responses)||body.responses.length!==12||!body.responses.every(x=>typeof x?.question==="string"&&typeof x?.answer==="string"))return{ok:false,error:"متن پاسخ‌های آزمون کامل نیست."};\n if(!body.scores||!KEYS.every(k=>Number.isFinite(body.scores[k])&&body.scores[k]>=0&&body.scores[k]<=40))return{ok:false,error:"داده‌های نمره‌گذاری معتبر نیستند."};
  if(!Object.hasOwn(TYPES,body.type))return{ok:false,error:"تیپ نتیجه معتبر نیست."};
- return{ok:true,data:{answers:body.answers.slice(),scores:Object.fromEntries(KEYS.map(k=>[k,body.scores[k]])),type:body.type}};
+ return{ok:true,data:{answers:body.answers.slice(),responses:body.responses.map(x=>({question:x.question.slice(0,600),answer:x.answer.slice(0,600)})),scores:Object.fromEntries(KEYS.map(k=>[k,body.scores[k]])),type:body.type}};
 }
-function buildPrompt({answers,scores,type}){
+function buildPrompt({answers,responses,scores,type}){
  const profile={type:TYPES[type],scores:Object.fromEntries(Object.entries(scores).map(([k,v])=>[TRAITS[k],v]))};
  const system=[
  "تو نویسنده گزارش بازخورد شخصی برای یک آزمون شخصیت سرگرم‌کننده و خودشناسی به نام «کشف الگوی شخصیتی» هستی. مستقیم با خود پاسخ‌دهنده صحبت کن. فارسی روان، طبیعی، انسانی و روشن بنویس؛ نه ترجمه‌زده و نه زبان دانشگاهی.",
@@ -23,7 +23,7 @@ function buildPrompt({answers,scores,type}){
  "در پایان ۴ پیشنهاد کوچک، مشخص و قابل اجرا برای رشد فردی بده که با الگوی پاسخ‌ها مرتبط باشند. توصیه درمانی، دارویی یا تشخیص اختلال نده.",
  "گزارش حدود ۳۰۰ تا ۴۰۰ کلمه باشد و دقیقاً این ساختار را داشته باشد: «الگوی غالب شما»، «توانمندی‌هایی که می‌توانید روی آن‌ها حساب کنید»، «چیزهایی که بهتر است مراقبشان باشید»، «از کجا شروع کنید؟». تیترها را حفظ کن و از فهرست‌سازی طولانی پرهیز کن."
  ].join("\n");
- const prompt={instrument:"PSYCHE Personality Discovery — Character mode",responseFormat:"در هر سؤال یکی از پنج گزینه انتخاب شده؛ مقادیر answers اندیس گزینه از صفر تا چهار هستند.",answers,profile,scoringMethod:"برای هر تیپ: امتیاز ویژگی اصلی × ۲ + امتیاز ویژگی ثانویه؛ بالاترین امتیاز، تیپ غالب است. ترتیب تیپ‌ها در حل تساوی به ترتیب Oracle, Catalyst, Mystic, Champion, Wildcard, Legend است.",task:"گزارش شخصی‌سازی‌شده و غیرتشخیصی را فقط بر اساس داده‌های ارائه‌شده بنویس."};
+ const prompt={instrument:"PSYCHE Personality Discovery — Character mode",responseFormat:"در هر سؤال یکی از پنج گزینه انتخاب شده؛ مقادیر answers اندیس گزینه از صفر تا چهار هستند.",answers,responses,profile,scoringMethod:"برای هر تیپ: امتیاز ویژگی اصلی × ۲ + امتیاز ویژگی ثانویه؛ بالاترین امتیاز، تیپ غالب است. ترتیب تیپ‌ها در حل تساوی به ترتیب Oracle, Catalyst, Mystic, Champion, Wildcard, Legend است.",task:"گزارش شخصی‌سازی‌شده و غیرتشخیصی را فقط بر اساس داده‌های ارائه‌شده بنویس."};
  return{system,prompt};
 }
 export const characterFa=Object.freeze({id:"character-psyche-fa",validate,buildPrompt});
