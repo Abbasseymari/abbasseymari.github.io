@@ -68,3 +68,28 @@ html body .home-slogan *{
 html body :where(.option,.option-text,.options,.notice,.intro p,.hero-desc,.hero p,.subtitle,.content p,.content li,.ai-long-report p,.tagline,.question-sub,.quiz-head,.result p,.fineprint){
   font-family:"Persian Digits","Site Latin","Vazir Local",Tahoma,sans-serif !important;
 }
+
+
+/* Assessment questions: readable Vazir, visibly larger than answer options. */
+html body .question-title,
+html body h2.question-title,
+html body :where(.question-title){
+  font-family:"Persian Digits","Site Latin","Vazir Local",Tahoma,sans-serif !important;
+  font-size:clamp(22px,3.8vw,29px) !important;
+  font-weight:700 !important;
+  line-height:1.9 !important;
+}
+html body .option-text,
+html body .option,
+html body .options{
+  font-family:"Persian Digits","Site Latin","Vazir Local",Tahoma,sans-serif !important;
+}
+html body .option-text{
+  font-size:14px !important;
+  font-weight:400 !important;
+  line-height:1.9 !important;
+}
+@media(max-width:600px){
+  html body .question-title{font-size:22px !important}
+  html body .option-text{font-size:13px !important}
+}
