@@ -39,6 +39,7 @@ body,button,input{font-family:Vazir,Tahoma,sans-serif}h1,h2,h3{font-family:'IP P
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://seymari.ir/tests/bai/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"پرسشنامه اضطراب بک (BAI)","description":"پرسشنامه خودسنجی ۲۱ ماده‌ای نشانه‌های اضطراب.","url":"https://seymari.ir/tests/bai/","inLanguage":"fa-IR","author":{"@id":"https://seymari.ir/#person"}}</script>
+  <link rel="stylesheet" href="/assets/css/site-stats.css">
 </head>
 <body>
 <a class="skip-link" href="#questionTitle">رفتن به سؤال</a>
@@ -51,6 +52,16 @@ body,button,input{font-family:Vazir,Tahoma,sans-serif}h1,h2,h3{font-family:'IP P
 <div class="result" id="result" aria-live="polite"><span class="eyebrow">گزارش پاسخ‌ها</span><h2>نتیجه پرسشنامه اضطراب بک</h2><div class="result-hero"><div class="result-topline"><span class="result-kicker">نمای کلی شدت نشانه‌ها</span><span class="band" id="bandLabel">حداقل</span></div><div class="severity-scale" id="severityScale" role="img" aria-label="نشانگر شدت نشانه‌ها"><span></span><span></span><span></span><span></span></div><div class="severity-labels"><span>حداقل</span><span>خفیف</span><span>متوسط</span><span>شدید</span></div><p class="score-caption" id="bandText"></p><p class="score-caption" id="scoreCaption"></p></div><div class="advice" id="advice"></div><h2>نشانه‌های برجسته در پاسخ‌ها</h2><p>موارد زیر فقط نشان می‌دهند کدام نشانه‌ها در پاسخ‌های شما شدت بیشتری داشته‌اند؛ این فهرست، خرده‌مقیاس یا تشخیص جداگانه نیست.</p><div class="summary-list" id="summaryList"></div><div class="summary" id="nextStep"></div><p class="fineprint">نمره کل از جمع امتیاز ۲۱ ماده به دست می‌آید و دامنه آن صفر تا ۶۳ است. بازه‌های حداقل، خفیف، متوسط و شدید، راهنمای توصیفی شدت نشانه‌های گزارش‌شده هستند؛ این برچسب‌ها به‌تنهایی تشخیص اختلال اضطرابی یا تعیین علت نشانه‌ها نیستند. تفسیر بالینی به بررسی وضعیت فرد و مصاحبه تخصصی نیاز دارد.</p><section class="ai-report" aria-labelledby="aiTitle"><h2 id="aiTitle">تحلیل دقیق‌تر با هوش مصنوعی</h2><p class="question-sub">با انتخاب دکمه زیر، پاسخ‌های این آزمون برای تهیه گزارش تحلیلی به سرویس هوش مصنوعی Cloudflare ارسال می‌شوند. پاسخ‌ها در سایت ذخیره نمی‌شوند.</p><label class="ai-consent" style="display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:13px;line-height:1.9;color:var(--muted)"><input id="aiConsent" type="checkbox" style="margin-top:7px;accent-color:var(--lime);flex:0 0 18px;width:18px;height:18px"><span>می‌دانم پاسخ‌ها و نمره‌های این آزمون برای تهیه تفسیر به سرویس هوش مصنوعی Cloudflare ارسال می‌شوند. با ارسال آن‌ها موافقم.</span></label><button class="btn primary" id="aiButton" type="button" disabled>تحلیل دقیق‌تر با هوش مصنوعی</button><p id="aiStatus" class="question-sub" aria-live="polite">تحلیل تکمیلی اختیاری است.</p><div id="aiError" class="notice" hidden aria-live="polite"></div><div id="aiOutput" class="summary-list"></div></section><div class="result-actions"><button class="btn primary" id="reviewBtn" type="button">بازبینی پاسخ‌ها</button><button class="btn secondary" id="restartBtn" type="button">شروع دوباره</button></div></div>
 </section>
 </main>
+<section class="site-stats" data-site-stats aria-label="آمار بازدید وب‌سایت">
+  <div class="site-stats__inner">
+    <div class="site-stats__items">
+      <div class="site-stats__item"><span class="site-stats__label">بازدید امروز</span><strong class="site-stats__value" data-stat="today">—</strong></div>
+      <div class="site-stats__item"><span class="site-stats__label">بازدید کل</span><strong class="site-stats__value" data-stat="total">—</strong></div>
+      <div class="site-stats__item"><span class="site-stats__online" aria-hidden="true"></span><span class="site-stats__label">بازدیدکننده فعال</span><strong class="site-stats__value" data-stat="online">—</strong></div>
+    </div>
+    <span class="site-stats__date" data-stat="date">در حال دریافت آمار…</span>
+  </div>
+</section>
 <footer>عباس سیمری | روان‌شناس و روان‌درمانگر CBT · آبادان</footer>
 <script>
 const questions=[
@@ -143,4 +154,5 @@ render();
 $("aiConsent").addEventListener("change",()=>{$("aiButton").disabled=!$("aiConsent").checked});
 </script>
 <script src="/assets/js/site-ui.js" defer></script>
+<script src="/assets/js/site-stats.js" defer></script>
 </body></html>
