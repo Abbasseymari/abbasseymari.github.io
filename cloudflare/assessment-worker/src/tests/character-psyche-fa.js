@@ -6,7 +6,8 @@ const KEYS = ["lead","crea","disc","comm","adapt","anal","intro","extro"];
 function validate(body){
  if(body?.consent!==true)return{ok:false,error:"برای دریافت تحلیل، رضایت شما لازم است."};
  if(!Array.isArray(body.answers)||body.answers.length!==12||!body.answers.every(v=>Number.isInteger(v)&&v>=0&&v<=4))return{ok:false,error:"پاسخ هر ۱۲ سؤال باید کامل و معتبر باشد."};
- if(!Array.isArray(body.responses)||body.responses.length!==12||!body.responses.every(x=>typeof x?.question==="string"&&typeof x?.answer==="string"))return{ok:false,error:"متن پاسخ‌های آزمون کامل نیست."};\n if(!body.scores||!KEYS.every(k=>Number.isFinite(body.scores[k])&&body.scores[k]>=0&&body.scores[k]<=40))return{ok:false,error:"داده‌های نمره‌گذاری معتبر نیستند."};
+ if(!Array.isArray(body.responses)||body.responses.length!==12||!body.responses.every(x=>typeof x?.question==="string"&&typeof x?.answer==="string"))return{ok:false,error:"متن پاسخ‌های آزمون کامل نیست."};
+ if(!body.scores||!KEYS.every(k=>Number.isFinite(body.scores[k])&&body.scores[k]>=0&&body.scores[k]<=40))return{ok:false,error:"داده‌های نمره‌گذاری معتبر نیستند."};
  if(!Object.hasOwn(TYPES,body.type))return{ok:false,error:"تیپ نتیجه معتبر نیست."};
  return{ok:true,data:{answers:body.answers.slice(),responses:body.responses.map(x=>({question:x.question.slice(0,600),answer:x.answer.slice(0,600)})),scores:Object.fromEntries(KEYS.map(k=>[k,body.scores[k]])),type:body.type}};
 }
