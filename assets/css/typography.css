@@ -1,0 +1,49 @@
+/* Site-wide typography rules — local fonts only. */
+@font-face{
+  font-family:"Digi Craft";
+  src:url("/Digi%20Craft%20Ultra%20Black.ttf") format("truetype");
+  font-style:normal;
+  font-weight:900;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Vazir Local";
+  src:url("/assets/fonts/Vazir.ttf") format("truetype");
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Vazir Local";
+  src:url("/assets/fonts/Vazir-Medium.ttf") format("truetype");
+  font-style:normal;
+  font-weight:500 900;
+  font-display:swap;
+}
+
+/* Body copy, controls, navigation, descriptions and answer options. */
+html body,
+html body :where(p,li,a,button,input,textarea,select,label,small,strong,em,span,div,summary,blockquote,figcaption,td,th){
+  font-family:"Vazir Local",Tahoma,sans-serif !important;
+}
+
+/* Actual headings and title-like section labels. */
+html body :where(h1,h2,h3,h4,h5,h6,.section-title,.section-head h2,.profile-heading,.research-title,.question-title,.type-title,.type-name,.type-code,.result h2,.result-panel h2,.result-block h3,.toc h2,.map h3,.assessment-category-head h3,.free-test-card h3,.service h3,.timeline-card h3,.method-copy h2,.contact-box h2,.intro h1,.hero h1){
+  font-family:"Digi Craft",Tahoma,sans-serif !important;
+  font-weight:900 !important;
+}
+html body :where(h1,h2,h3,h4,h5,h6,.section-title,.section-head h2,.profile-heading,.research-title,.question-title,.type-title,.type-name,.type-code,.result h2,.result-panel h2,.result-block h3,.toc h2,.map h3,.assessment-category-head h3,.free-test-card h3,.service h3,.timeline-card h3,.method-copy h2,.contact-box h2,.intro h1,.hero h1) *{
+  font-family:inherit !important;
+}
+
+/* The homepage opening sentence is the sole IP Poster exception. */
+html body .home-slogan,
+html body .home-slogan *{
+  font-family:"IP Poster","Vazir Local",Tahoma,sans-serif !important;
+  font-weight:400 !important;
+}
+
+/* Keep test response options and all descriptive copy in Vazir. */
+html body :where(.option,.option-text,.options,.notice,.intro p,.hero-desc,.hero p,.subtitle,.content p,.content li,.ai-long-report p,.tagline,.question-sub,.quiz-head,.result p,.fineprint){
+  font-family:"Vazir Local",Tahoma,sans-serif !important;
+}
