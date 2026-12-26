@@ -28,8 +28,8 @@ test("18 complete answers and correctly calculated subscales are accepted",()=>{
 test("reverse-keyed items are scored in the opposite direction",()=>{
  const values=Array(18).fill(1);
  const scores=scoresFor(values);
- assert.equal(scores[0].score,8); // Items 6, 8 and 17 reverse.
- assert.equal(scores[1].score,12); // Items 16 and 18 reverse.
+ assert.equal(scores[0].score,12); // Items 6, 8 and 17 reverse.
+ assert.equal(scores[1].score,8); // Items 16 and 18 reverse.
  assert.equal(scores[2].score,0); // Anxiety items are not reversed.
 });
 
