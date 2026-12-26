@@ -378,7 +378,7 @@ async function requestAIReport(total,band){
   }catch(error){
     $("aiLoader").hidden=true;$("aiError").hidden=false;
     $("aiError").textContent="آماده‌سازی تفسیر با مشکل روبه‌رو شد. گزارش نمره آزمون همچنان در دسترس است. "+(error.message||"لطفاً کمی بعد دوباره تلاش کنید.");
-    $("aiStatus").textContent="تولید گزارش انجام نشد";button.disabled=false;button.textContent="تلاش مجدد برای تفسیر";
+    $("aiStatus").textContent="تولید گزارش انجام نشد";button.disabled=!$("aiConsent").checked;button.textContent="تلاش مجدد برای تفسیر";
   }
 }
 function finish(){
@@ -402,7 +402,7 @@ $('prevBtn').addEventListener('click',()=>{if(current>0){current--;render();}});
 
 $('reviewBtn').addEventListener('click',()=>{current=0;render();});
 $("aiButton").addEventListener("click",()=>{const total=answers.reduce((sum,a,i)=>sum+scoreAt(i,a),0);const bands=[{max:13,label:"حداقل",level:"minimal"},{max:19,label:"خفیف",level:"mild"},{max:28,label:"متوسط",level:"moderate"},{max:63,label:"شدید",level:"severe"}];const band=bands.find(b=>total<=b.max);requestAIReport(total,band);});
-$("restartBtn").addEventListener('click',()=>{answers.fill(null);$("aiConsent").checked=false;$("aiButton").disabled=true;current=0;$('aiLoader').hidden=true;$('aiError').hidden=true;$('aiOutput').replaceChildren();$('aiStatus').textContent='گزارش تکمیلی آزمون شما';$("aiButton").hidden=false;$("aiButton").disabled=false;$("aiButton").textContent="تفسیر با هوش مصنوعی";$('aiReport').style.display='block';render();});
+$("restartBtn").addEventListener('click',()=>{answers.fill(null);$("aiConsent").checked=false;$("aiButton").disabled=true;current=0;$('aiLoader').hidden=true;$('aiError').hidden=true;$('aiOutput').replaceChildren();$('aiStatus').textContent='گزارش تکمیلی آزمون شما';$("aiButton").hidden=false;$("aiButton").disabled=!$("aiConsent").checked;$("aiButton").textContent="تفسیر با هوش مصنوعی";$('aiReport').style.display='block';render();});
 render();
 
 // Disable copying, selection and context menu only for question/answer content.
