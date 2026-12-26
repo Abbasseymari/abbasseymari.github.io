@@ -182,6 +182,7 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
 @media(max-width:520px){.access-gate{min-height:calc(100vh - 65px);padding-top:22px}.access-card{border-radius:17px}}
 </style>
 
+  <link rel="stylesheet" href="/assets/css/site-stats.css">
 </head>
 <body>
 
@@ -438,4 +439,6 @@ $("aiConsent").addEventListener("change",()=>{$("aiButton").disabled=!$("aiConse
 </script>
 
 <script src="/assets/js/site-ui.js" defer></script>
+<section class="site-stats" data-site-stats aria-label="آمار بازدید وب‌سایت"><div class="site-stats__inner"><div class="site-stats__items"><div class="site-stats__item"><span class="site-stats__label">بازدید امروز</span><strong class="site-stats__value" data-stat="today">—</strong></div><div class="site-stats__item"><span class="site-stats__label">بازدید کل</span><strong class="site-stats__value" data-stat="total">—</strong></div><div class="site-stats__item"><span class="site-stats__online" aria-hidden="true"></span><span class="site-stats__label">بازدیدکننده فعال</span><strong class="site-stats__value" data-stat="online">—</strong></div></div><span class="site-stats__date" data-stat="date">در حال دریافت آمار…</span></div></section>
+<script src="/assets/js/site-stats.js" defer></script>
 </body></html>
