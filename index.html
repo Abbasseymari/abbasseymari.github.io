@@ -691,7 +691,23 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
   @media (max-width:650px){html{scroll-behavior:auto}.mobile-tab{transition:none}}
 }
 
-</style>
+
+    /* Compact article list */
+    .article-list{max-width:900px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .article-row{display:flex;align-items:center;gap:18px;padding:15px 18px;border-bottom:1px solid var(--line);transition:background .2s ease,padding .2s ease}
+    .article-row:last-child{border-bottom:0}
+    .article-row:hover{background:rgba(216,230,168,.055);padding-inline:23px}
+    .article-row-index{flex:0 0 34px;color:var(--lime);font-size:11px;font-variant-numeric:tabular-nums;opacity:.8}
+    .article-row-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px}
+    .article-row-copy strong{font-size:16px;font-weight:600;color:var(--cream)}
+    .article-row-copy small{font-size:12px;color:#9eafa3;line-height:1.8}
+    .article-row-arrow{color:var(--lime);font-size:20px;transition:transform .2s}
+    .article-row:hover .article-row-arrow{transform:translateX(-4px)}
+    .article-archive-link{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:9px 14px;border:1px solid rgba(216,230,168,.25);border-radius:10px;color:var(--lime);font-size:13px;transition:background .2s}
+    .article-archive-link:hover{background:rgba(216,230,168,.07)}
+    @media(max-width:650px){.article-row{gap:11px;padding:13px 10px}.article-row:hover{padding-inline:13px}.article-row-index{flex-basis:25px}.article-row-copy strong{font-size:14px}.article-row-copy small{font-size:11px}.article-row-arrow{font-size:18px}}
+
+  </style>
 <meta property="og:site_name" content="روانشناسی سیمری">
 <meta property="og:locale" content="fa_IR">
 <meta property="og:url" content="https://seymari.ir/">
@@ -843,12 +859,16 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
   </section>
   <section id="articles"><div class="wrap">
     <div class="section-head reveal"><span class="kicker">ARTICLES / مقاله‌ها</span><h2>مطالعه و شناخت بیشتر</h2><p>مطالب آموزشی روان‌شناسی با زبان ساده و بر پایه رویکرد علمی.</p></div>
-    <a class="service reveal" href="/articles/panic/" style="display:block;max-width:760px;min-height:0;padding:28px;border-color:rgba(216,230,168,.25)">
-      <span class="service-num">اولین مقاله · اضطراب و پنیک</span><h3 style="font-size:21px;margin:12px 0">حمله وحشت‌زدگی (پنیک) به زبان ساده</h3><p style="font-size:13px">چرا ناگهان دچار ترس شدید می‌شویم؟ با نشانه‌ها، چرخه ترس از ترس، نقش اجتناب و اصول درمان شناختی‌رفتاری آشنا شوید.</p><span style="display:inline-block;color:var(--lime);font-size:12px;margin-top:12px">مطالعه مقاله ←</span>
-    </a>
-    <a class="service reveal delay-1" href="/articles/cbt/" style="display:block;max-width:760px;min-height:0;padding:28px;margin-top:14px;border-color:rgba(216,230,168,.25)">
-      <span class="service-num">آشنایی با روش‌های درمان</span><h3 style="font-size:21px;margin:12px 0">درمان شناختی‌رفتاری چیست؟</h3><p style="font-size:13px">با زبانی ساده با ارتباط فکر، احساس و رفتار و آنچه در جلسات درمان می‌گذرد آشنا شوید.</p><span style="display:inline-block;color:var(--lime);font-size:12px;margin-top:12px">مطالعه مقاله ←</span>
-    </a>
+    <div class="article-list reveal" aria-label="فهرست مقاله‌ها">
+      <a class="article-row" href="/articles/depression/"><span class="article-row-index">۰۱</span><span class="article-row-copy"><strong>افسردگی به زبان ساده</strong><small>نشانه‌ها، عوامل مؤثر و راه‌های درمان افسردگی</small></span><span class="article-row-arrow" aria-hidden="true">←</span></a>
+      <a class="article-row" href="/articles/gad/"><span class="article-row-index">۰۲</span><span class="article-row-copy"><strong>اضطراب فراگیر به زبان ساده</strong><small>چرخه نگرانی و روش‌های کنار آمدن با آن</small></span><span class="article-row-arrow" aria-hidden="true">←</span></a>
+      <a class="article-row" href="/articles/panic/"><span class="article-row-index">۰۳</span><span class="article-row-copy"><strong>حمله وحشت‌زدگی (پنیک) به زبان ساده</strong><small>نشانه‌ها، چرخه ترس از ترس و اصول درمان</small></span><span class="article-row-arrow" aria-hidden="true">←</span></a>
+      <a class="article-row" href="/articles/social-anxiety/"><span class="article-row-index">۰۴</span><span class="article-row-copy"><strong>اضطراب اجتماعی به زبان ساده</strong><small>ترس از قضاوت دیگران و اجتناب از موقعیت‌های اجتماعی</small></span><span class="article-row-arrow" aria-hidden="true">←</span></a>
+      <a class="article-row" href="/articles/ocd/"><span class="article-row-index">۰۵</span><span class="article-row-copy"><strong>وسواس فکری‌ـ‌عملی به زبان ساده</strong><small>افکار مزاحم، اجبارها و چرخه تداوم وسواس</small></span><span class="article-row-arrow" aria-hidden="true">←</span></a>
+      <a class="article-row" href="/articles/ptsd/"><span class="article-row-index">۰۶</span><span class="article-row-copy"><strong>استرس پس از سانحه به زبان ساده</strong><small>خاطرات ناخواسته، اجتناب و احساس خطر مداوم</small></span><span class="article-row-arrow" aria-hidden="true">←</span></a>
+      <a class="article-row" href="/articles/cbt/"><span class="article-row-index">۰۷</span><span class="article-row-copy"><strong>درمان شناختی‌رفتاری چیست؟</strong><small>ارتباط فکر، احساس و رفتار و روند جلسات درمان</small></span><span class="article-row-arrow" aria-hidden="true">←</span></a>
+    </div>
+    <a class="article-archive-link" href="/articles/">مشاهده آرشیو مقاله‌ها <span aria-hidden="true">←</span></a>
   </div></section>
   <section class="instagram-section" id="instagram"><div class="wrap">
     <a class="instagram-feature reveal" href="https://www.instagram.com/seymari.psy/" target="_blank" rel="noopener" aria-label="ورود به صفحه اینستاگرام عباس سیمری">
