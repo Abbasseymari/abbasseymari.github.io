@@ -50,7 +50,8 @@ const quizzes = [
   { route: "/tests/bai/", start: null },
   { route: "/tests/depression/", start: "password" },
   { route: "/tests/mbti/", start: null },
-  { route: "/tests/perfectionism/", start: "button" },\n  { route: "/tests/attachment/", start: "button" },
+  { route: "/tests/perfectionism/", start: "button" },
+  { route: "/tests/attachment/", start: "button" },
   { route: "/tests/scl90/", start: null }
 ];
 
