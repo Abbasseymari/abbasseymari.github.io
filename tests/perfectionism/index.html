@@ -112,6 +112,7 @@ $("restartBtn").addEventListener("click",()=>{answers.fill(null);$("aiConsent").
   ["copy","cut","contextmenu","dragstart"].forEach(type=>node.addEventListener(type,event=>event.preventDefault()));
 });
 showStart();
+$("aiConsent").addEventListener("change",()=>{$("aiButton").disabled=!$("aiConsent").checked});
 </script><script src="/assets/js/site-ui.js" defer>$("aiConsent").addEventListener("change",()=>{$("aiButton").disabled=!$("aiConsent").checked});
 </script>
 </body></html>
