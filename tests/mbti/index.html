@@ -140,7 +140,7 @@ body,button,input{font-family:Vazir,Tahoma,sans-serif}h1,h2,h3,h4{font-family:'I
 <div class="result-block"><h3>برداشت اولیه</h3><div id="localInsight" class="insight"></div></div>
 <section class="ai-report" id="aiReport">
 <div class="ai-heading"><span class="ai-icon" aria-hidden="true">✦</span><div><h3>گزارش تحلیلی هوش مصنوعی</h3><p class="ai-status" id="aiStatus">گزارش جامع بر پایه الگوی پاسخ‌های شما</p></div></div>
-<button class="ai-button" id="aiButton" type="button">تفسیر با هوش مصنوعی</button><div class="ai-loader" id="aiLoader"><div><div class="spinner"></div><strong>در حال تحلیل پاسخ‌ها و آماده‌سازی گزارش…</strong></div></div>
+<label class="ai-consent" style="display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:13px;line-height:1.9;color:var(--muted)"><input id="aiConsent" type="checkbox" style="margin-top:7px;accent-color:var(--lime);flex:0 0 18px;width:18px;height:18px"><span>می‌دانم پاسخ‌ها و نمره‌های این آزمون برای تهیه تفسیر به سرویس هوش مصنوعی Cloudflare ارسال می‌شوند. با ارسال آن‌ها موافقم.</span></label><button class="ai-button" id="aiButton" type="button" disabled>تفسیر با هوش مصنوعی</button><div class="ai-loader" id="aiLoader"><div><div class="spinner"></div><strong>در حال تحلیل پاسخ‌ها و آماده‌سازی گزارش…</strong></div></div>
 <div class="ai-error" id="aiError"></div><div class="ai-output" id="aiOutput"></div>
 <p class="caution">نتایج این آزمون جایگزین ارزیابی انسانی نمی‌شود.</p>
 </section>
@@ -233,7 +233,7 @@ function renderAI(text){
 async function requestAI(){
   const button=$("aiButton");button.disabled=true;button.textContent="در حال تهیه تفسیر…";$("aiLoader").classList.add("show");$("aiError").classList.remove("show");$("aiOutput").replaceChildren();$("aiStatus").textContent="در حال تحلیل الگوی پاسخ‌ها";
   try{
-    const response=await fetch(AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({consent:true,testId:"mbti-87-fa",type:lastResult.type,answers:answers.slice()}),cache:"no-store"});
+    const response=await fetch(AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({consent:$("aiConsent").checked,testId:"mbti-87-fa",type:lastResult.type,answers:answers.slice()}),cache:"no-store"});
     const data=await response.json();if(!response.ok)throw new Error(data.error||"سرویس موقتاً در دسترس نیست.");if(!data.report)throw new Error("گزارش قابل استفاده‌ای دریافت نشد.");$("aiLoader").classList.remove("show");renderAI(data.report);$("aiStatus").textContent="گزارش تحلیلی آماده است";button.hidden=true;
   }catch(error){$("aiLoader").classList.remove("show");button.disabled=false;button.textContent="تلاش مجدد برای تفسیر";$("aiError").textContent="تولید گزارش با مشکل مواجه شد؛ نتیجه و نمودار اولیه همچنان در دسترس است. "+(error.message||"");$("aiError").classList.add("show");$("aiStatus").textContent="تولید گزارش انجام نشد";}
 }
@@ -242,7 +242,7 @@ $("prevBtn").addEventListener("click",()=>{if(current>0){current--;renderQuestio
 
 $("reviewBtn").addEventListener("click",()=>{current=0;renderQuestion();window.scrollTo({top:0,behavior:"smooth"});});
 $("aiButton").addEventListener("click",requestAI);
-$("restartBtn").addEventListener("click",()=>{answers.fill(null);current=0;lastResult=null;$("aiOutput").replaceChildren();$("aiError").classList.remove("show");$("aiLoader").classList.remove("show");$("aiStatus").textContent="برای دریافت تفسیر تکمیلی، دکمه زیر را انتخاب کنید";$("aiButton").hidden=false;$("aiButton").disabled=false;$("aiButton").textContent="تفسیر با هوش مصنوعی";renderQuestion();window.scrollTo({top:0,behavior:"smooth"});});
+$("restartBtn").addEventListener("click",()=>{answers.fill(null);$("aiConsent").checked=false;$("aiButton").disabled=true;current=0;lastResult=null;$("aiOutput").replaceChildren();$("aiError").classList.remove("show");$("aiLoader").classList.remove("show");$("aiStatus").textContent="برای دریافت تفسیر تکمیلی، دکمه زیر را انتخاب کنید";$("aiButton").hidden=false;$("aiButton").disabled=false;$("aiButton").textContent="تفسیر با هوش مصنوعی";renderQuestion();window.scrollTo({top:0,behavior:"smooth"});});
 renderQuestion();
 
 // Disable copying, selection and context menu only for question/answer content.
@@ -250,5 +250,6 @@ renderQuestion();
 </script>
 
 
-<script src="/assets/js/site-ui.js" defer></script>
+<script src="/assets/js/site-ui.js" defer>$("aiConsent").addEventListener("change",()=>{$("aiButton").disabled=!$("aiConsent").checked});
+</script>
 </body></html>
