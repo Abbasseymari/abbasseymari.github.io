@@ -103,6 +103,7 @@ body,button,input{font-family:Vazir,Tahoma,sans-serif}h1,h2,h3,h4{font-family:'I
 .result-consultation .consult-address strong{color:#d8e6a8;font-weight:500}
 @media(max-width:650px){.result-consultation{margin:25px 0 18px;padding:20px 17px}.result-consultation h3{font-size:18px}.result-consultation p{font-size:13px}.result-consultation .consult-actions{flex-direction:column}.result-consultation a{width:100%}}
 </style>
+  <link rel="stylesheet" href="/assets/css/site-stats.css">
 </head>
 <body>
 <header><div class="wrap top"><a class="brand" href="/">عباس سیمری<small>روان‌شناس و روان‌درمانگر CBT</small></a><a class="back" href="/">بازگشت به وب‌سایت ←</a></div></header>
@@ -252,4 +253,6 @@ $("aiConsent").addEventListener("change",()=>{$("aiButton").disabled=!$("aiConse
 
 
 <script src="/assets/js/site-ui.js" defer></script>
+<section class="site-stats" data-site-stats aria-label="آمار بازدید وب‌سایت"><div class="site-stats__inner"><div class="site-stats__items"><div class="site-stats__item"><span class="site-stats__label">بازدید امروز</span><strong class="site-stats__value" data-stat="today">—</strong></div><div class="site-stats__item"><span class="site-stats__label">بازدید کل</span><strong class="site-stats__value" data-stat="total">—</strong></div><div class="site-stats__item"><span class="site-stats__online" aria-hidden="true"></span><span class="site-stats__label">بازدیدکننده فعال</span><strong class="site-stats__value" data-stat="online">—</strong></div></div><span class="site-stats__date" data-stat="date">در حال دریافت آمار…</span></div></section>
+<script src="/assets/js/site-stats.js" defer></script>
 </body></html>
