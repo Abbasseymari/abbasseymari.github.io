@@ -192,7 +192,7 @@ function makeSVG(profile){
   labels.forEach(([t,x,y])=>{const el=add("text",{x,y,fill:"#dce7dc","font-size":11,"text-anchor":"middle","font-family":"Vazir"});el.textContent=t;});
 }
 function renderResults(result){
-  $("aiOutput").replaceChildren();$("aiError").classList.remove("show");$("aiLoader").classList.remove("show");$("aiStatus").textContent="برای دریافت تفسیر تکمیلی، دکمه زیر را انتخاب کنید";$("aiButton").hidden=false;$("aiButton").disabled=false;$("aiButton").textContent="تفسیر با هوش مصنوعی";
+  $("aiOutput").replaceChildren();$("aiError").classList.remove("show");$("aiLoader").classList.remove("show");$("aiStatus").textContent="برای دریافت تفسیر تکمیلی، دکمه زیر را انتخاب کنید";$("aiButton").hidden=false;$("aiButton").disabled=!$("aiConsent").checked;$("aiButton").textContent="تفسیر با هوش مصنوعی";
   $("questionView").style.display="none";$("result").classList.add("show");
   $("typeCode").textContent=result.type;$("typeName").textContent=TYPE_NAMES[result.type]||"الگوی ترجیحات";
   $("typeLead").textContent="این کد خلاصه چهار ترجیح غالب در پاسخ‌های شماست؛ نه تعریف کامل شخصیت و نه برچسبی تغییرناپذیر.";
@@ -235,14 +235,14 @@ async function requestAI(){
   try{
     const response=await fetch(AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({consent:$("aiConsent").checked,testId:"mbti-87-fa",type:lastResult.type,answers:answers.slice()}),cache:"no-store"});
     const data=await response.json();if(!response.ok)throw new Error(data.error||"سرویس موقتاً در دسترس نیست.");if(!data.report)throw new Error("گزارش قابل استفاده‌ای دریافت نشد.");$("aiLoader").classList.remove("show");renderAI(data.report);$("aiStatus").textContent="گزارش تحلیلی آماده است";button.hidden=true;
-  }catch(error){$("aiLoader").classList.remove("show");button.disabled=false;button.textContent="تلاش مجدد برای تفسیر";$("aiError").textContent="تولید گزارش با مشکل مواجه شد؛ نتیجه و نمودار اولیه همچنان در دسترس است. "+(error.message||"");$("aiError").classList.add("show");$("aiStatus").textContent="تولید گزارش انجام نشد";}
+  }catch(error){$("aiLoader").classList.remove("show");button.disabled=!$("aiConsent").checked;button.textContent="تلاش مجدد برای تفسیر";$("aiError").textContent="تولید گزارش با مشکل مواجه شد؛ نتیجه و نمودار اولیه همچنان در دسترس است. "+(error.message||"");$("aiError").classList.add("show");$("aiStatus").textContent="تولید گزارش انجام نشد";}
 }
 function finish(){lastResult=scoreMBTI(answers);renderResults(lastResult);}
 $("prevBtn").addEventListener("click",()=>{if(current>0){current--;renderQuestion();}});
 
 $("reviewBtn").addEventListener("click",()=>{current=0;renderQuestion();window.scrollTo({top:0,behavior:"smooth"});});
 $("aiButton").addEventListener("click",requestAI);
-$("restartBtn").addEventListener("click",()=>{answers.fill(null);$("aiConsent").checked=false;$("aiButton").disabled=true;current=0;lastResult=null;$("aiOutput").replaceChildren();$("aiError").classList.remove("show");$("aiLoader").classList.remove("show");$("aiStatus").textContent="برای دریافت تفسیر تکمیلی، دکمه زیر را انتخاب کنید";$("aiButton").hidden=false;$("aiButton").disabled=false;$("aiButton").textContent="تفسیر با هوش مصنوعی";renderQuestion();window.scrollTo({top:0,behavior:"smooth"});});
+$("restartBtn").addEventListener("click",()=>{answers.fill(null);$("aiConsent").checked=false;$("aiButton").disabled=true;current=0;lastResult=null;$("aiOutput").replaceChildren();$("aiError").classList.remove("show");$("aiLoader").classList.remove("show");$("aiStatus").textContent="برای دریافت تفسیر تکمیلی، دکمه زیر را انتخاب کنید";$("aiButton").hidden=false;$("aiButton").disabled=!$("aiConsent").checked;$("aiButton").textContent="تفسیر با هوش مصنوعی";renderQuestion();window.scrollTo({top:0,behavior:"smooth"});});
 renderQuestion();
 
 // Disable copying, selection and context menu only for question/answer content.
