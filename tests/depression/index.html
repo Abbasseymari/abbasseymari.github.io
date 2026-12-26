@@ -224,7 +224,7 @@ h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit!important}
 <div class="advice" id="advice"></div>
 <div class="safety" id="safetyBox"><h3>توجه مهم درباره پاسخ سؤال ۹</h3><p id="safetyText"></p><p id="safetyAction"></p><p class="report-note">این پرسشنامه به‌تنهایی نمی‌تواند میزان خطر فوری را تعیین کند. حتی اگر پاسخ شما در این سؤال صفر بوده، در صورت وجود نگرانی فعلی درباره ایمنی خود، ارزیابی مستقیم انسانی ضروری است.</p></div><div class="detailed-report" id="detailedReport" aria-live="polite"></div><section class="ai-report" id="aiReport" aria-live="polite">
   <div class="ai-report-heading"><span class="ai-spark" aria-hidden="true">✦</span><div><h3>تفسیر هوشمند نتایج</h3><p class="ai-status" id="aiStatus">گزارش تکمیلی آزمون شما</p></div></div>
-  <button class="ai-button" id="aiButton" type="button">تفسیر با هوش مصنوعی</button><div class="ai-loader" id="aiLoader" role="status" aria-live="polite" hidden><div class="ai-loader-gear" aria-hidden="true">⚙</div><strong>تفسیر آزمون شما در حال آماده‌شدن است</strong><span>لطفاً شکیبا باشید…</span></div>
+  <label class="ai-consent" style="display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:13px;line-height:1.9;color:var(--muted)"><input id="aiConsent" type="checkbox" style="margin-top:7px;accent-color:var(--lime);flex:0 0 18px;width:18px;height:18px"><span>می‌دانم پاسخ‌ها و نمره‌های این آزمون برای تهیه تفسیر به سرویس هوش مصنوعی Cloudflare ارسال می‌شوند. با ارسال آن‌ها موافقم.</span></label><button class="ai-button" id="aiButton" type="button" disabled>تفسیر با هوش مصنوعی</button><div class="ai-loader" id="aiLoader" role="status" aria-live="polite" hidden><div class="ai-loader-gear" aria-hidden="true">⚙</div><strong>تفسیر آزمون شما در حال آماده‌شدن است</strong><span>لطفاً شکیبا باشید…</span></div>
   <div class="ai-error" id="aiError" hidden></div><div class="ai-output" id="aiOutput"></div>
   <p class="ai-footnote">این تفسیر بر پایه پاسخ‌های شما تهیه شده و جایگزین ارزیابی تخصصی یا تشخیص بالینی نیست.</p>
 </section>
@@ -370,7 +370,7 @@ function setAIStatus(message,output=""){$("aiStatus").textContent=message;if(out
 async function requestAIReport(total,band){
   const button=$("aiButton");button.disabled=true;button.textContent="در حال تهیه تفسیر…";$("aiLoader").hidden=false;$("aiError").hidden=true;$("aiOutput").replaceChildren();
   $("aiStatus").textContent="در حال آماده‌سازی گزارش تکمیلی";
-  const payload={consent:true,testId:"bdi-ii-fa",score:total,severity:band.level,answers:answers.slice()};
+  const payload={consent:$("aiConsent").checked,testId:"bdi-ii-fa",score:total,severity:band.level,answers:answers.slice()};
   try{
     const response=await fetch(AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),cache:"no-store"});
     const data=await response.json();if(!response.ok)throw new Error(data.error||"سرویس موقتاً در دسترس نیست.");if(!data.report)throw new Error("گزارش قابل استفاده‌ای دریافت نشد.");
@@ -402,7 +402,7 @@ $('prevBtn').addEventListener('click',()=>{if(current>0){current--;render();}});
 
 $('reviewBtn').addEventListener('click',()=>{current=0;render();});
 $("aiButton").addEventListener("click",()=>{const total=answers.reduce((sum,a,i)=>sum+scoreAt(i,a),0);const bands=[{max:13,label:"حداقل",level:"minimal"},{max:19,label:"خفیف",level:"mild"},{max:28,label:"متوسط",level:"moderate"},{max:63,label:"شدید",level:"severe"}];const band=bands.find(b=>total<=b.max);requestAIReport(total,band);});
-$("restartBtn").addEventListener('click',()=>{answers.fill(null);current=0;$('aiLoader').hidden=true;$('aiError').hidden=true;$('aiOutput').replaceChildren();$('aiStatus').textContent='گزارش تکمیلی آزمون شما';$("aiButton").hidden=false;$("aiButton").disabled=false;$("aiButton").textContent="تفسیر با هوش مصنوعی";$('aiReport').style.display='block';render();});
+$("restartBtn").addEventListener('click',()=>{answers.fill(null);$("aiConsent").checked=false;$("aiButton").disabled=true;current=0;$('aiLoader').hidden=true;$('aiError').hidden=true;$('aiOutput').replaceChildren();$('aiStatus').textContent='گزارش تکمیلی آزمون شما';$("aiButton").hidden=false;$("aiButton").disabled=false;$("aiButton").textContent="تفسیر با هوش مصنوعی";$('aiReport').style.display='block';render();});
 render();
 
 // Disable copying, selection and context menu only for question/answer content.
@@ -436,5 +436,6 @@ render();
 })();
 </script>
 
-<script src="/assets/js/site-ui.js" defer></script>
+<script src="/assets/js/site-ui.js" defer>$("aiConsent").addEventListener("change",()=>{$("aiButton").disabled=!$("aiConsent").checked});
+</script>
 </body></html>
