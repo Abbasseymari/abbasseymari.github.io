@@ -76,9 +76,10 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:#91a196;font-size:1
 .ai-output{margin-top:16px;padding:17px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.025)}
 .ai-output h3{font:500 16px Vazir,sans-serif;color:var(--lime);margin:17px 0 6px}
 .ai-output h3:first-child{margin-top:0}
-.ai-output p{font-size:13px;line-height:2.1;color:#e0e7df;margin:0 0 10px}
-.ai-output ul{padding-right:22px;margin:7px 0 14px;color:#e0e7df;font-size:13px;line-height:2}
+.ai-output p{font-size:13px;line-height:2;color:#e0e7df;margin:0 0 9px}
+.ai-output ul{padding-right:21px;margin:7px 0 13px;color:#e0e7df;font-size:13px;line-height:1.95}
 .ai-output li{padding:2px 0}
+.ai-output strong{color:var(--lime);font-weight:500}
 @media(max-width:600px){.ai-report{padding:14px;margin:18px 0}.ai-report h2{font-size:19px}.ai-actions .btn{width:100%;min-height:46px}.ai-output{padding:13px}.ai-output p,.ai-output li{font-size:12px}}
 
 .value-chart{margin:24px 0;padding:17px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025)}
@@ -93,10 +94,11 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:#91a196;font-size:1
 .value-chart-track{height:34px;border-radius:9px;background:rgba(255,255,255,.055);overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
 .value-chart-bar{position:absolute;inset:0 0 0 auto;height:100%;min-width:3px;border-radius:9px;display:block;z-index:1;transition:width .35s ease}
 .value-chart-label{position:relative;z-index:2;display:block;width:100%;padding:0 8px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#f7f5ed;font-size:12px;font-weight:500;text-shadow:0 1px 3px rgba(0,0,0,.8);pointer-events:none}
-.full-list{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
-.full-list h3{font:400 19px 'IP Poster',Vazir,sans-serif;color:var(--lime);margin:0 0 5px}
-.full-list .list-caption{font-size:11px;color:var(--muted);margin:0 0 12px}
-.full-list ol{list-style:none;padding:0;margin:0;columns:2;column-gap:12px}
+.full-list{margin-top:22px;border-top:1px solid var(--line);padding-top:15px}
+.full-list summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--lime);font-size:14px;list-style:none}
+.full-list summary::-webkit-details-marker{display:none}
+.full-list summary span{font-size:11px;color:var(--muted);font-weight:400}
+.full-list ol{list-style:none;padding:12px 0 0;margin:0;columns:2;column-gap:12px}
 .full-list li{break-inside:avoid;display:flex;align-items:flex-start;gap:8px;padding:8px 10px;margin:0 0 7px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.025);font-size:12px;line-height:1.75;color:#e5ebe4}
 .full-list li b{font-weight:500;color:var(--lime);white-space:nowrap}
 .full-list li span{color:var(--muted);font-size:11px}
@@ -129,13 +131,13 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:#91a196;font-size:1
 <div class="controls"><button class="btn secondary" id="restart" type="button">شروع دوباره</button></div>
 </section>
 <section class="result" id="result" aria-live="polite">
-<h2>ترتیب اولویت‌های تو</h2>
-<p class="result-intro">این فهرست از انتخاب‌های دوتایی خودت ساخته شده است. ارزش‌های بالاتر در مقایسه‌های انجام‌شده بر ارزش‌های پایین‌تر اولویت گرفته‌اند؛ این ترتیب، گزارش ترجیحات تو در همین نوبت است و نمره یا تشخیص روان‌شناختی محسوب نمی‌شود.</p>
+<h2>نتیجه انتخاب‌های تو</h2>
+<p class="result-intro">این ترتیب نشان می‌دهد در مقایسه‌های این تمرین، کدام ارزش‌ها را بیشتر انتخاب کرده‌ای. این نتیجه حکم قطعی درباره شخصیتت نیست؛ فرصتی است برای فکرکردن به چیزهایی که در زندگی برایت مهم‌اند.</p>
 <h3 style="font:400 19px 'IP Poster',Vazir,sans-serif;margin:20px 0 10px">پنج اولویت نخست</h3>
 <div class="top-five" id="topFive"></div>
 <section class="value-chart" aria-labelledby="valueChartTitle">
-<h3 id="valueChartTitle">نقشه اولویت‌های شما</h3>
-<p class="chart-caption">هر ردیف یک ارزش است. هرچه نوار بلندتر باشد، آن ارزش در انتخاب‌های شما جایگاه بالاتری دارد. رنگ‌ها فقط سه بخش از ترتیب را نشان می‌دهند؛ این نوارها نمره روان‌شناختی یا فاصله واقعی بین ارزش‌ها نیستند.</p>
+<h3 id="valueChartTitle">نگاهی به اولویت‌های تو</h3>
+<p class="chart-caption">نوار بلندتر یعنی آن ارزش را در مقایسه‌های بیشتری جلوتر انتخاب کرده‌ای. رنگ‌ها فقط جایگاه کلی را نشان می‌دهند؛ اختلاف طول نوارها نمره یا اندازه‌گیری دقیق نیست.</p>
 <div class="chart-legend" aria-label="راهنمای رنگ‌ها">
 <span><i class="legend-dot" style="background:#6bd3a5"></i> اولویت‌های بالاتر</span>
 <span><i class="legend-dot" style="background:#e7c56e"></i> اولویت‌های میانی</span>
@@ -143,14 +145,14 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:#91a196;font-size:1
 </div>
 <div class="value-chart-list" id="valueChartList" role="list" aria-label="نمودار رتبه‌بندی ۲۵ ارزش"></div>
 </section>
-<div class="full-list"><h3>راهنمای کوتاه ارزش‌ها</h3><p class="list-caption">معنای ساده هر مورد؛ برای مرور سریع نتیجه.</p><ol id="fullList"></ol></div>
+<details class="full-list"><summary><strong>معنی کوتاه هر ارزش</strong><span>برای دیدن توضیح ۲۵ مورد، این بخش را باز کن.</span></summary><ol id="fullList"></ol></details>
 <div class="summary-note">این نتیجه نشان می‌دهد هنگام انتخاب اجباری میان دو ارزش، کدام‌یک را مقدم دانسته‌ای. پایین‌تر قرارگرفتن یک ارزش به معنای بی‌اهمیت‌بودن آن نیست. ارزش‌ها ممکن است در موقعیت‌های مختلف زندگی تغییر اولویت دهند؛ بنابراین نتیجه را نقطه شروعی برای فکرکردن درباره انتخاب‌هایت بدان.</div>
 <section class="ai-report" id="aiReport" aria-labelledby="aiTitle">
-<h2 id="aiTitle">تحلیل عمیق اولویت‌های شما با هوش مصنوعی</h2>
-<p>در این بخش، هوش مصنوعی ترتیب کامل انتخاب‌های شما را در کنار تعریف هر ارزش بررسی می‌کند تا به‌جای تکرار فهرست، توضیح دهد این اولویت‌ها چه تصویری از خواسته‌های شما می‌سازند؛ از احساس ارزشمندی و شیوه هدف‌گزینی تا تعارض‌های احتمالی و قدم‌های عملی زندگی روزمره.</p>
-<p>گزارش فقط پس از رضایت و فشردن دکمه زیر تولید می‌شود. برای تحلیل، ترتیب و شناسه ارزش‌ها ارسال می‌شود؛ پاسخ‌های خام مقایسه‌ها، نام و اطلاعات هویتی شما ارسال نمی‌شوند. این داده‌ها در کد سایت ذخیره نمی‌شوند، اما برای تولید گزارش توسط سرویس هوش مصنوعی Cloudflare پردازش خواهند شد.</p>
-<label class="ai-consent"><input id="aiConsent" type="checkbox"><span>با ارسال ترتیب اولویت‌های ارزش‌ها به سرویس هوش مصنوعی برای تهیه تحلیل شخصی موافقم.</span></label>
-<div class="ai-actions"><button class="btn primary" id="aiButton" type="button" disabled>تهیه تحلیل اختصاصی من</button></div>
+<h2 id="aiTitle">این نتیجه در زندگی روزمره چه کمکی می‌کند؟</h2>
+<p>در صورت تمایل، یک راهنمای ساده دریافت می‌کنی: چه چیزهایی در انتخاب‌هایت پررنگ‌اند، کجا ممکن است بین دو خواسته گیر کنی و از همین هفته چه قدم کوچکی می‌توانی برداری.</p>
+<p>برای تهیه گزارش، فقط ترتیب ارزش‌ها ارسال می‌شود؛ نام و پاسخ‌های خام تو ارسال نمی‌شوند. این داده‌ها برای ساخت گزارش توسط سرویس هوش مصنوعی پردازش می‌شوند.</p>
+<label class="ai-consent"><input id="aiConsent" type="checkbox"><span>موافقم ترتیب ارزش‌های انتخاب‌شده‌ام برای تهیه این راهنما به سرویس هوش مصنوعی ارسال شود.</span></label>
+<div class="ai-actions"><button class="btn primary" id="aiButton" type="button" disabled>تهیه راهنمای عملی من</button></div>
 <p class="ai-status" id="aiStatus" aria-live="polite">این مرحله اختیاری است و بدون رضایت شما هیچ داده‌ای ارسال نمی‌شود.</p>
 <div class="ai-output" id="aiOutput" hidden></div>
 </section>
@@ -279,15 +281,22 @@ $('print').addEventListener('click',()=>window.print());
 const AI_ENDPOINT="https://seymari-assessment-ai.seymari1994.workers.dev/";
 function renderAIReport(report){
  const out=$('aiOutput');out.replaceChildren();out.hidden=false;
- let section=null;
+ let section=null,list=null;
+ const headings=/^(تصویر کلی از اولویت‌های شما|احساس ارزشمندی؛ چه چیزی به شما حس ارزش می‌دهد؟|چطور هدف‌هایی انتخاب کنید که واقعاً برایتان معنا دارند؟|تعارض‌های احتمالی و راه تصمیم‌گیری|برنامه عملی برای هفت روز آینده|یک نکته مهم برای ادامه مسیر)$/;
  String(report||'').split(/\r?\n/).map(line=>line.trim()).filter(Boolean).forEach(line=>{
   const heading=line.replace(/^#{1,4}\s*/,'').replace(/^\*\*(.*?)\*\*:?$/,'$1').replace(/:$/,'').trim();
-  if(/^(تصویر کلی از اولویت‌های شما|احساس ارزشمندی؛ چه چیزی به شما حس ارزش می‌دهد؟|چطور هدف‌هایی انتخاب کنید که واقعاً برایتان معنا دارند؟|تعارض‌های احتمالی و راه تصمیم‌گیری|برنامه عملی برای هفت روز آینده|یک نکته مهم برای ادامه مسیر)$/.test(heading)){
-   section=document.createElement('section');const h=document.createElement('h3');h.textContent=heading;section.append(h);out.append(section);
+  if(headings.test(heading)){
+   section=document.createElement('section');list=null;
+   const h=document.createElement('h3');h.textContent=heading;section.append(h);out.append(section);
   }else{
    if(!section){section=document.createElement('section');out.append(section);}
-   const clean=line.replace(/^[-•]\s*/,'').replace(/^\*\s*/,'');
-   const p=document.createElement('p');p.textContent=clean;section.append(p);
+   const bullet=/^[-•*]\s+/.test(line);
+   if(bullet){
+    if(!list){list=document.createElement('ul');section.append(list);}
+    const li=document.createElement('li');li.textContent=line.replace(/^[-•*]\s+/,'');list.append(li);
+   }else{
+    list=null;const p=document.createElement('p');p.textContent=line.replace(/^\*\*(.*?)\*\*$/,'$1');section.append(p);
+   }
   }
  });
 }
