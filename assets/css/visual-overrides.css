@@ -139,3 +139,32 @@ button,input,textarea,select{font:inherit}
   :where(.services-section,.clinic-gallery,.profile-section,.free-tests-section) .section-head h2{font-size:25px!important;line-height:1.7!important}
   :where(.services-section,.clinic-gallery,.profile-section,.free-tests-section) .section-head p{font-size:14px}
 }
+
+
+/* Footer readability and alignment repair (desktop + mobile). */
+footer{
+  padding:22px 0!important;
+  background:#e9f0ea!important;
+  color:#405748!important;
+  border-top:1px solid #d5e1d7!important;
+  font-size:13px!important;
+}
+.footer-inner{
+  display:grid!important;
+  grid-template-columns:1.2fr 1fr auto!important;
+  align-items:center!important;
+  gap:14px 24px!important;
+  color:#405748!important;
+  font-size:13px!important;
+  line-height:1.9!important;
+}
+.footer-name{color:#294c37!important;font-size:14px!important;font-weight:700!important;line-height:1.8!important}
+.footer-inner>span:not(.footer-name){color:#52665a!important;font-size:12px!important}
+.footer-inner>a{color:#315f45!important;font-size:12px!important;font-weight:600!important;text-decoration:none}
+.footer-inner>a:hover{text-decoration:underline}
+@media(max-width:760px){
+ footer{padding:17px 0!important}
+ .footer-inner{grid-template-columns:1fr!important;justify-items:center!important;text-align:center!important;gap:7px!important}
+ .footer-name{font-size:13px!important}
+ .footer-inner>span:not(.footer-name),.footer-inner>a{font-size:11px!important}
+}
