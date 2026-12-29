@@ -5,6 +5,7 @@ import { baiFa } from "./tests/bai-21-fa.js";
 import { perfectionism59Fa } from "./tests/perfectionism-59-fa.js";
 import { characterFa } from "./tests/character-psyche-fa.js";
 import { raas18Fa } from "./tests/raas-18-fa.js";
+import { values25Fa } from "./tests/values-25-fa.js";
 
 // برای افزودن آزمون جدید، ماژول آن را import و با شناسه یکتایش ثبت کنید.
 export const ASSESSMENTS = Object.freeze({
@@ -14,5 +15,6 @@ export const ASSESSMENTS = Object.freeze({
   [baiFa.id]: baiFa,
   [perfectionism59Fa.id]: perfectionism59Fa,
   [characterFa.id]: characterFa,
-  [raas18Fa.id]: raas18Fa
+  [raas18Fa.id]: raas18Fa,
+  [values25Fa.id]: values25Fa
 });
