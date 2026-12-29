@@ -1,21 +1,21 @@
 {
   "id": "/",
-  "name": "روانشناسی سیمری | عباس سیمری",
-  "short_name": "روانشناسی سیمری",
-  "description": "وب‌سایت رسمی روانشناسی سیمری؛ خدمات روان‌درمانی فردی مبتنی بر CBT توسط عباس سیمری.",
+  "name": "روان‌شناسی سیمری | عباس سیمری",
+  "short_name": "روان‌شناسی سیمری",
+  "description": "وب‌سایت رسمی روان‌شناسی سیمری؛ خدمات روان‌درمانی فردی و منابع روان‌شناسی.",
   "lang": "fa",
   "dir": "rtl",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#101d1b",
-  "theme_color": "#101d1b",
+  "background_color": "#f7f9f7",
+  "theme_color": "#f7f9f7",
   "prefer_related_applications": false,
   "icons": [
     {
-      "src": "/assets/images/site-icon.png",
-      "sizes": "2048x2048",
-      "type": "image/png",
+      "src": "/assets/images/site-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
       "purpose": "any"
     }
   ]
