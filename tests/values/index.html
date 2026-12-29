@@ -109,6 +109,50 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:#91a196;font-size:1
 .value-chart-row.is-top .value-chart-bar{font-weight:700}
 .value-chart-band{font-size:10px;color:var(--muted);text-align:left;white-space:nowrap}
 @media(max-width:600px){.value-chart{padding:13px 10px}.value-chart-row{grid-template-columns:24px minmax(0,1fr) 34px;gap:6px}.value-chart-track{height:32px}.value-chart-label{font-size:11px}.value-chart-band{font-size:9px}.chart-legend{gap:7px 10px}.full-list ol{columns:1}}
+/* خوانایی بهتر در نمایشگرهای کوچک */
+@media(max-width:600px){
+ body{font-size:16px;line-height:2.05}
+ .brand{font-size:16px}.brand small{font-size:13px}.back{font-size:14px}
+ .eyebrow{font-size:13px}
+ .intro p{font-size:15px;line-height:2.1}
+ .notice{font-size:15px;line-height:2.05;padding:15px}
+ .quiz-head{font-size:13px}
+ .instruction{font-size:15px;line-height:1.9}
+ .question-title{font-size:24px;line-height:1.8}
+ .choice{min-height:132px;padding:17px}
+ .choice-name{font-size:23px}
+ .choice-desc{font-size:15px;line-height:1.9}
+ .choose-hint{font-size:13px}
+ .btn{font-size:15px;min-height:46px}
+ .error{font-size:14px}
+ .result h2{font-size:26px}
+ .result-intro{font-size:15px;line-height:2.05}
+ .rank-row{padding:13px 12px;gap:10px}
+ .rank-name{font-size:15px}
+ .rank-desc{font-size:13px;line-height:1.9}
+ .rank-number{font-size:14px}
+ .value-chart{padding:15px 12px}
+ .value-chart h3{font-size:21px}
+ .chart-caption{font-size:14px;line-height:2}
+ .chart-legend span{font-size:13px}
+ .value-chart-row{grid-template-columns:26px minmax(0,1fr) 36px;gap:7px}
+ .value-chart-rank{font-size:13px}
+ .value-chart-track{height:38px}
+ .value-chart-label{font-size:13px;padding:0 6px}
+ .value-chart-band{font-size:11px}
+ .full-list summary{font-size:15px;line-height:1.8}
+ .full-list summary span{font-size:12px}
+ .full-list li{font-size:14px;line-height:1.9;padding:9px}
+ .full-list li span{font-size:13px}
+ .summary-note{font-size:14px;line-height:2}
+ .ai-report h2{font-size:21px}
+ .ai-report>p{font-size:15px;line-height:2}
+ .ai-consent{font-size:14px;line-height:2}
+ .ai-status{font-size:13px}
+ .ai-output{padding:15px}
+ .ai-output h3{font-size:18px;line-height:1.8}
+ .ai-output p,.ai-output li{font-size:14px;line-height:2.05}
+}
 @media print{.full-list:not([open])>ol{display:block!important}.value-chart{background:#fff;border-color:#aaa;break-inside:avoid}.value-chart h3,.chart-caption,.chart-legend span,.value-chart-rank,.value-chart-band{color:#222}.value-chart-track{background:#eee}.value-chart-bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
