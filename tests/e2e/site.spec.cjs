@@ -205,6 +205,8 @@ test("values exercise completes with unique pairwise comparisons and a full orde
     expect(clicks).toBeLessThanOrEqual(100);
   }
   await expect(page.locator("#fullList li")).toHaveCount(25);
+  await expect(page.locator("#valueChartList .value-chart-row")).toHaveCount(25);
+  await expect(page.locator("#valueChartList .value-chart-bar").first()).toBeVisible();
   await expect(page.locator("#topFive .rank-row")).toHaveCount(5);
   expect(clicks).toBeGreaterThanOrEqual(78);
   expect(clicks).toBeLessThanOrEqual(94);
