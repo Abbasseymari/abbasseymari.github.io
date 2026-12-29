@@ -225,18 +225,18 @@ function finish(){
 }
 $('restart').addEventListener('click',()=>{if(confirm('همه انتخاب‌های این نوبت پاک شود و آزمون از ابتدا آغاز شود؟'))begin();});
 $('again').addEventListener('click',begin);
-$('print').addEventListener('click',()=>window.print());\n
+$('print').addEventListener('click',()=>window.print());
 const AI_ENDPOINT="https://seymari-assessment-ai.seymari1994.workers.dev/";
 function renderAIReport(report){
  const out=$('aiOutput');out.replaceChildren();out.hidden=false;
  let section=null;
- String(report||'').split(/\\r?\\n/).map(line=>line.trim()).filter(Boolean).forEach(line=>{
-  const heading=line.replace(/^#{1,4}\\s*/,'').replace(/^\\*\\*(.*?)\\*\\*:?$/,'$1').replace(/:$/,'').trim();
+ String(report||'').split(/\r?\n/).map(line=>line.trim()).filter(Boolean).forEach(line=>{
+  const heading=line.replace(/^#{1,4}\s*/,'').replace(/^\*\*(.*?)\*\*:?$/,'$1').replace(/:$/,'').trim();
   if(/^(تصویر کلی از اولویت‌های شما|احساس ارزشمندی؛ چه چیزی به شما حس ارزش می‌دهد؟|چطور هدف‌هایی انتخاب کنید که واقعاً برایتان معنا دارند؟|تعارض‌های احتمالی و راه تصمیم‌گیری|برنامه عملی برای هفت روز آینده|یک نکته مهم برای ادامه مسیر)$/.test(heading)){
    section=document.createElement('section');const h=document.createElement('h3');h.textContent=heading;section.append(h);out.append(section);
   }else{
    if(!section){section=document.createElement('section');out.append(section);}
-   const clean=line.replace(/^[-•]\\s*/,'').replace(/^\\*\\s*/,'');
+   const clean=line.replace(/^[-•]\s*/,'').replace(/^\*\s*/,'');
    const p=document.createElement('p');p.textContent=clean;section.append(p);
   }
  });
