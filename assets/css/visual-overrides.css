@@ -121,7 +121,7 @@ button,input,textarea,select{font:inherit}
   background:#fff!important;color:#26372d!important;border-color:#dce5de!important;
 }
 :where(.services-section,.clinic-gallery,.profile-section,.free-tests-section) :where(.service,.timeline-card,.credential-panel,.profile-record,.profile-panel,.assessment-card,.free-test-card,.card,.panel) :where(h1,h2,h3,h4,h5,h6,strong){color:#294c37!important}
-:where(.services-section,.clinic-gallery,.profile-section,.free-tests-section) :where(.service,.timeline-card,.credential-panel,.profile-record,.profile-panel,.assessment-card,.free-test-card,.card,.panel) :where(p,li,small,span,div){color:#52665a}
+:where(.services-section,.clinic-gallery,.profile-section,.free-tests-section) :where(.service,.timeline-card,.credential-panel,.profile-record,.profile-panel,.assessment-card,.free-test-card,.card,.panel) :where(p,li,small,span,div){color:#52665a!important}
 
 /* Gallery: give the clinic photographs enough visual weight and keep captions legible. */
 .clinic-gallery .clinic-gallery-grid,.clinic-gallery .gallery-grid,.clinic-gallery .gallery-track{align-items:stretch}
