@@ -93,3 +93,10 @@ html body .option-text{
   html body .question-title{font-size:22px !important}
   html body .option-text{font-size:13px !important}
 }
+
+
+/* The highlighted word in the opening quote must use IP Poster too. Keep its existing gold color. */
+html body .hero h1.home-slogan span{
+  font-family:"IP Poster","Vazir Local",Tahoma,sans-serif!important;
+  font-weight:400!important;
+}
