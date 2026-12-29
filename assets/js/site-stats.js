@@ -11,7 +11,6 @@
       day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Tehran"
     }).format(new Date(Date.UTC(year, month - 1, day, 12)));
   };
-
   const show = (key, value) => {
     const node = root.querySelector(`[data-stat="${key}"]`);
     if (node) node.textContent = number(value);
@@ -25,8 +24,9 @@
       show("today", data.today);
       show("total", data.total);
       show("online", data.unique_visitors);
-      const onlineLabel = root.querySelector('[data-stat-label="online"]');
-      if (onlineLabel) onlineLabel.textContent = "بازدیدکننده یکتای امروز";
+      const uniqueNode = root.querySelector('[data-stat="online"]');
+      const label = uniqueNode?.closest(".site-stats__item")?.querySelector(".site-stats__label");
+      if (label) label.textContent = "بازدیدکننده یکتای امروز";
       const date = root.querySelector('[data-stat="date"]');
       if (date) date.textContent = `آمار تا ${dateText(data.date)}`;
       root.classList.remove("site-stats__error");
@@ -42,7 +42,7 @@
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ path: window.location.pathname })
-  }).then(() => update()).catch(() => update());
+  }).then(update).catch(update);
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", track, { once: true });
