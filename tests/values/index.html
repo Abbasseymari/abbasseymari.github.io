@@ -252,7 +252,7 @@ function finish(){
   const row=document.createElement('div');row.className='value-chart-row'+(rank<=5?' is-top':'');row.setAttribute('role','listitem');
   const number=document.createElement('span');number.className='value-chart-rank';number.textContent=fa(rank);
   const track=document.createElement('div');track.className='value-chart-track';
-  const bar=document.createElement('div');bar.className='value-chart-bar '+band;bar.style.width=(rank/VALUES.length*100)+'%';bar.textContent=value.name;bar.setAttribute('aria-label',value.name+'، جایگاه '+fa(rank)+' از ۲۵');
+  const bar=document.createElement('div');bar.className='value-chart-bar '+band;bar.style.width=((VALUES.length-rank+1)/VALUES.length*100)+'%';bar.textContent=value.name;bar.setAttribute('aria-label',value.name+'، جایگاه '+fa(rank)+' از ۲۵');
   track.append(bar);
   const bandLabel=document.createElement('span');bandLabel.className='value-chart-band';bandLabel.textContent=rank<=8?'بالاتر':rank<=17?'میانی':'پایین‌تر';
   row.append(number,track,bandLabel);chart.append(row);
