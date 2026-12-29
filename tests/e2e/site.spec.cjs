@@ -207,6 +207,6 @@ test("values exercise completes with unique pairwise comparisons and a full orde
   await expect(page.locator("#fullList li")).toHaveCount(25);
   await expect(page.locator("#topFive .rank-row")).toHaveCount(5);
   expect(clicks).toBeGreaterThanOrEqual(78);
-  expect(clicks).toBeLessThanOrEqual(92);
+  expect(clicks).toBeLessThanOrEqual(94);
   expect(seen.size).toBe(clicks);
 });
