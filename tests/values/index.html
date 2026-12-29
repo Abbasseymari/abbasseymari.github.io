@@ -65,6 +65,21 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:#91a196;font-size:1
 @media print{body{background:#fff;color:#111}.top,footer,.intro,.notice,.quiz,.result-actions{display:none!important}main{padding:0}.wrap{width:100%}.result{display:block!important;background:#fff;color:#111;border:0;box-shadow:none;padding:0}.result h2,.full-list h3{color:#111}.result-intro,.rank-desc,.full-list li,.summary-note{color:#333}.rank-row,.summary-note{border-color:#bbb;background:#fff}}
 /* متن ارزش‌ها و گزینه‌ها قابل انتخاب و کپی نیست. */
 .question-title,.choices,.choices *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ai-report{margin:24px 0;padding:20px;border:1px solid rgba(216,230,168,.24);border-radius:17px;background:rgba(216,230,168,.045)}
+.ai-report h2{font:400 22px 'IP Poster',Vazir,sans-serif;color:var(--lime);margin:0 0 8px}
+.ai-report>p{font-size:13px;color:var(--muted);margin:0 0 12px}
+.ai-consent{display:flex;align-items:flex-start;gap:10px;font-size:12px;line-height:1.9;color:#d0dbd1;margin:14px 0}
+.ai-consent input{accent-color:var(--lime);width:18px;height:18px;flex:0 0 18px;margin:5px 0 0}
+.ai-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ai-status{font-size:12px;color:var(--muted);margin:10px 0 0!important}
+.ai-error{color:var(--danger)!important}
+.ai-output{margin-top:16px;padding:17px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.025)}
+.ai-output h3{font:500 16px Vazir,sans-serif;color:var(--lime);margin:17px 0 6px}
+.ai-output h3:first-child{margin-top:0}
+.ai-output p{font-size:13px;line-height:2.1;color:#e0e7df;margin:0 0 10px}
+.ai-output ul{padding-right:22px;margin:7px 0 14px;color:#e0e7df;font-size:13px;line-height:2}
+.ai-output li{padding:2px 0}
+@media(max-width:600px){.ai-report{padding:14px;margin:18px 0}.ai-report h2{font-size:19px}.ai-actions .btn{width:100%;min-height:46px}.ai-output{padding:13px}.ai-output p,.ai-output li{font-size:12px}}
 </style>
 </head>
 <body>
@@ -92,6 +107,15 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:#91a196;font-size:1
 <div class="top-five" id="topFive"></div>
 <div class="full-list"><h3>فهرست کامل از اولویت بیشتر به کمتر</h3><ol id="fullList"></ol></div>
 <div class="summary-note">این نتیجه نشان می‌دهد هنگام انتخاب اجباری میان دو ارزش، کدام‌یک را مقدم دانسته‌ای. پایین‌تر قرارگرفتن یک ارزش به معنای بی‌اهمیت‌بودن آن نیست. ارزش‌ها ممکن است در موقعیت‌های مختلف زندگی تغییر اولویت دهند؛ بنابراین نتیجه را نقطه شروعی برای فکرکردن درباره انتخاب‌هایت بدان.</div>
+<section class="ai-report" id="aiReport" aria-labelledby="aiTitle">
+<h2 id="aiTitle">تحلیل عمیق اولویت‌های شما با هوش مصنوعی</h2>
+<p>در این بخش، هوش مصنوعی ترتیب کامل انتخاب‌های شما را در کنار تعریف هر ارزش بررسی می‌کند تا به‌جای تکرار فهرست، توضیح دهد این اولویت‌ها چه تصویری از خواسته‌های شما می‌سازند؛ از احساس ارزشمندی و شیوه هدف‌گزینی تا تعارض‌های احتمالی و قدم‌های عملی زندگی روزمره.</p>
+<p>گزارش فقط پس از رضایت و فشردن دکمه زیر تولید می‌شود. برای تحلیل، ترتیب و شناسه ارزش‌ها ارسال می‌شود؛ پاسخ‌های خام مقایسه‌ها، نام و اطلاعات هویتی شما ارسال نمی‌شوند. این داده‌ها در کد سایت ذخیره نمی‌شوند، اما برای تولید گزارش توسط سرویس هوش مصنوعی Cloudflare پردازش خواهند شد.</p>
+<label class="ai-consent"><input id="aiConsent" type="checkbox"><span>با ارسال ترتیب اولویت‌های ارزش‌ها به سرویس هوش مصنوعی برای تهیه تحلیل شخصی موافقم.</span></label>
+<div class="ai-actions"><button class="btn primary" id="aiButton" type="button" disabled>تهیه تحلیل اختصاصی من</button></div>
+<p class="ai-status" id="aiStatus" aria-live="polite">این مرحله اختیاری است و بدون رضایت شما هیچ داده‌ای ارسال نمی‌شود.</p>
+<div class="ai-output" id="aiOutput" hidden></div>
+</section>
 <div class="result-actions"><button class="btn primary" id="print" type="button">چاپ نتیجه</button><button class="btn secondary" id="again" type="button">اجرای دوباره با ترتیب تازه</button></div>
 </section>
 </main>
@@ -194,11 +218,48 @@ function finish(){
  });
  const list=$('fullList');list.replaceChildren();
  ranked.forEach(value=>{const li=document.createElement('li');li.textContent=value.name+' — ';const span=document.createElement('span');span.textContent=value.desc;li.append(span);list.append(li);});
+ $('aiConsent').checked=false;$('aiButton').disabled=true;$('aiButton').hidden=false;$('aiButton').textContent='تهیه تحلیل اختصاصی من';
+ $('aiStatus').textContent='این مرحله اختیاری است و بدون رضایت شما هیچ داده‌ای ارسال نمی‌شود.';
+ $('aiOutput').replaceChildren();$('aiOutput').hidden=true;
  $('result').scrollIntoView({behavior:'smooth',block:'start'});
 }
 $('restart').addEventListener('click',()=>{if(confirm('همه انتخاب‌های این نوبت پاک شود و آزمون از ابتدا آغاز شود؟'))begin();});
 $('again').addEventListener('click',begin);
-$('print').addEventListener('click',()=>window.print());
+$('print').addEventListener('click',()=>window.print());\n
+const AI_ENDPOINT="https://seymari-assessment-ai.seymari1994.workers.dev/";
+function renderAIReport(report){
+ const out=$('aiOutput');out.replaceChildren();out.hidden=false;
+ let section=null;
+ String(report||'').split(/\\r?\\n/).map(line=>line.trim()).filter(Boolean).forEach(line=>{
+  const heading=line.replace(/^#{1,4}\\s*/,'').replace(/^\\*\\*(.*?)\\*\\*:?$/,'$1').replace(/:$/,'').trim();
+  if(/^(تصویر کلی از اولویت‌های شما|احساس ارزشمندی؛ چه چیزی به شما حس ارزش می‌دهد؟|چطور هدف‌هایی انتخاب کنید که واقعاً برایتان معنا دارند؟|تعارض‌های احتمالی و راه تصمیم‌گیری|برنامه عملی برای هفت روز آینده|یک نکته مهم برای ادامه مسیر)$/.test(heading)){
+   section=document.createElement('section');const h=document.createElement('h3');h.textContent=heading;section.append(h);out.append(section);
+  }else{
+   if(!section){section=document.createElement('section');out.append(section);}
+   const clean=line.replace(/^[-•]\\s*/,'').replace(/^\\*\\s*/,'');
+   const p=document.createElement('p');p.textContent=clean;section.append(p);
+  }
+ });
+}
+$('aiConsent').addEventListener('change',()=>{$('aiButton').disabled=!$('aiConsent').checked;});
+$('aiButton').addEventListener('click',async()=>{
+ if(!$('aiConsent').checked)return;
+ const button=$('aiButton');button.disabled=true;button.textContent='در حال نوشتن تحلیل…';
+ $('aiStatus').textContent='ترتیب انتخاب‌های شما در حال بررسی است. ممکن است تهیه گزارش کمی زمان ببرد.';
+ $('aiOutput').hidden=true;$('aiOutput').replaceChildren();
+ try{
+  const response=await fetch(AI_ENDPOINT,{method:'POST',mode:'cors',credentials:'omit',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({consent:true,testId:'values-25-fa',rankedIds:ranked.map(value=>value.id)}),cache:'no-store'});
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||'سرویس هوش مصنوعی موقتاً در دسترس نیست.');
+  if(typeof data.report!=='string'||data.report.trim().length<100)throw new Error('گزارش کامل و قابل استفاده‌ای دریافت نشد.');
+  renderAIReport(data.report);$('aiStatus').textContent='تحلیل اختصاصی شما آماده شد.';button.hidden=true;
+  $('aiReport').scrollIntoView({behavior:'smooth',block:'start'});
+ }catch(error){
+  $('aiStatus').textContent='تهیه تحلیل انجام نشد: '+(error.message||'خطای نامشخص')+'؛ نتیجه آزمون شما محفوظ است.';
+  $('aiStatus').classList.add('ai-error');button.disabled=!$('aiConsent').checked;button.textContent='تلاش دوباره برای تهیه تحلیل';
+ }
+});
+
 begin();
 })();
 </script>
