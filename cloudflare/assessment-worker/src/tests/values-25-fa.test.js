@@ -15,7 +15,7 @@ test("values assessment accepts a complete unique ranking and preserves its orde
 test("values assessment rejects missing consent, missing values, duplicates and unknown ids",()=>{
  assert.equal(values25Fa.validate({rankedIds:ids}).ok,false);
  assert.equal(values25Fa.validate({consent:true,rankedIds:ids.slice(1)}).ok,false);
- assert.equal(values25Fa.validate({consent:true,rankedIds:[...ids.slice(1),"love"]}).ok,false);
+ assert.equal(values25Fa.validate({consent:true,rankedIds:[ids[0],...ids.slice(1,24),ids[0]]}).ok,false);
  assert.equal(values25Fa.validate({consent:true,rankedIds:[...ids.slice(1),"not-a-value"]}).ok,false);
 });
 test("prompt receives the ranking internally but instructs the model not to list it",()=>{
