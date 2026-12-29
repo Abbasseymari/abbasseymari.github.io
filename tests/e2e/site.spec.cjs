@@ -6,7 +6,7 @@ const pages = [
   "/articles/ocd/", "/articles/panic/", "/articles/ptsd/", "/articles/social-anxiety/",
   "/videos/", "/videos/aparat/", "/videos/youtube/",
   "/tests/bai/", "/tests/depression/", "/tests/mbti/",
-  "/tests/perfectionism/", "/tests/attachment/", "/tests/perfectionism/private-stats.html", "/tests/scl90/"
+  "/tests/perfectionism/", "/tests/attachment/", "/tests/perfectionism/private-stats.html", "/tests/scl90/", "/tests/values/"
 ];
 const viewports = [
   { width: 320, height: 740, label: "small phone" },
@@ -184,4 +184,29 @@ test("RAAS assessment scores reverse-keyed items, displays a three-scale graphic
   expect(aiPayload.consent).toBe(true);
   expect(aiPayload.answers).toHaveLength(18);
   expect(aiPayload.scores.map(item => item.score)).toEqual([12, 8, 0]);
+});
+
+
+test("values exercise completes with unique pairwise comparisons and a full ordered result", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/tests/values/", { waitUntil: "domcontentloaded" });
+  await expect(page.locator("#quiz")).toBeVisible();
+  const seen = new Set();
+  let clicks = 0;
+  while (await page.locator("#result").evaluate(el => !el.classList.contains("show"))) {
+    const choices = page.locator("#choices .choice");
+    await expect(choices).toHaveCount(2);
+    const names = await choices.locator(".choice-name").allTextContents();
+    const pair = names.slice().sort().join(" | ");
+    expect(seen.has(pair), "a pair of values must never be shown twice").toBe(false);
+    seen.add(pair);
+    await choices.first().click();
+    clicks++;
+    expect(clicks).toBeLessThanOrEqual(100);
+  }
+  await expect(page.locator("#fullList li")).toHaveCount(25);
+  await expect(page.locator("#topFive .rank-row")).toHaveCount(5);
+  expect(clicks).toBeGreaterThanOrEqual(78);
+  expect(clicks).toBeLessThanOrEqual(94);
+  expect(seen.size).toBe(clicks);
 });
