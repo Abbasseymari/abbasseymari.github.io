@@ -1,7 +1,6 @@
 (() => {
   const API = "https://seymari-visitor-counter.seymari1994.workers.dev";
   const root = document.querySelector("[data-site-stats]");
-  if (!root) return;
 
   const number = (value) => new Intl.NumberFormat("fa-IR").format(Number(value) || 0);
   const dateText = (isoDate) => {
@@ -12,11 +11,13 @@
     }).format(new Date(Date.UTC(year, month - 1, day, 12)));
   };
   const show = (key, value) => {
+    if (!root) return;
     const node = root.querySelector(`[data-stat="${key}"]`);
     if (node) node.textContent = number(value);
   };
 
   const update = async () => {
+    if (!root) return;
     try {
       const response = await fetch(`${API}/public-stats`, { cache: "no-store" });
       if (!response.ok) throw new Error("Stats unavailable");
@@ -41,13 +42,18 @@
   const track = () => fetch(`${API}/track`, {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ path: window.location.pathname })
-  }).then(update).catch(update);
+    body: JSON.stringify({ path: window.location.pathname }),
+    keepalive: true
+  }).then(() => {
+    if (root) update();
+  }).catch(() => {
+    if (root) update();
+  });
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", track, { once: true });
   } else {
     track();
   }
-  window.setInterval(update, 30000);
+  if (root) window.setInterval(update, 30000);
 })();
