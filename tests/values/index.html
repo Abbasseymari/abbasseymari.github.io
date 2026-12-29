@@ -80,6 +80,26 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:#91a196;font-size:1
 .ai-output ul{padding-right:22px;margin:7px 0 14px;color:#e0e7df;font-size:13px;line-height:2}
 .ai-output li{padding:2px 0}
 @media(max-width:600px){.ai-report{padding:14px;margin:18px 0}.ai-report h2{font-size:19px}.ai-actions .btn{width:100%;min-height:46px}.ai-output{padding:13px}.ai-output p,.ai-output li{font-size:12px}}
+
+.value-chart{margin:24px 0;padding:17px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025)}
+.value-chart h3{font:400 20px 'IP Poster',Vazir,sans-serif;color:var(--lime);margin:0 0 5px}
+.chart-caption{margin:0 0 16px;color:var(--muted);font-size:12px;line-height:1.9}
+.chart-legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:0 0 15px}
+.chart-legend span{display:inline-flex;align-items:center;gap:6px;color:#d4ded5;font-size:11px}
+.legend-dot{width:9px;height:9px;border-radius:3px;display:inline-block}
+.value-chart-list{display:grid;gap:9px}
+.value-chart-row{display:grid;grid-template-columns:28px minmax(0,1fr) 40px;align-items:center;gap:9px}
+.value-chart-rank{font-size:12px;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
+.value-chart-track{height:30px;border-radius:8px;background:rgba(255,255,255,.055);overflow:hidden;position:relative}
+.value-chart-bar{height:100%;min-width:3px;border-radius:8px;display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden;color:#10201a;font-size:12px;font-weight:500;transition:width .35s ease}
+.value-chart-bar.top{background:linear-gradient(90deg,#6bd3a5,#a9e8c8)}
+.value-chart-bar.middle{background:linear-gradient(90deg,#e7c56e,#f4dfa0)}
+.value-chart-bar.lower{background:linear-gradient(90deg,#83b8e8,#b8d7f2)}
+.value-chart-row.is-top .value-chart-rank{color:#8fe0b8;font-weight:700}
+.value-chart-row.is-top .value-chart-bar{font-weight:700}
+.value-chart-band{font-size:10px;color:var(--muted);text-align:left;white-space:nowrap}
+@media(max-width:600px){.value-chart{padding:13px 10px}.value-chart-row{grid-template-columns:24px minmax(0,1fr) 34px;gap:6px}.value-chart-track{height:32px}.value-chart-bar{font-size:11px;padding:0 7px}.value-chart-band{font-size:9px}.chart-legend{gap:7px 10px}}
+@media print{.value-chart{background:#fff;border-color:#aaa;break-inside:avoid}.value-chart h3,.chart-caption,.chart-legend span,.value-chart-rank,.value-chart-band{color:#222}.value-chart-track{background:#eee}.value-chart-bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -105,7 +125,17 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:#91a196;font-size:1
 <p class="result-intro">این فهرست از انتخاب‌های دوتایی خودت ساخته شده است. ارزش‌های بالاتر در مقایسه‌های انجام‌شده بر ارزش‌های پایین‌تر اولویت گرفته‌اند؛ این ترتیب، گزارش ترجیحات تو در همین نوبت است و نمره یا تشخیص روان‌شناختی محسوب نمی‌شود.</p>
 <h3 style="font:400 19px 'IP Poster',Vazir,sans-serif;margin:20px 0 10px">پنج اولویت نخست</h3>
 <div class="top-five" id="topFive"></div>
-<div class="full-list"><h3>فهرست کامل از اولویت بیشتر به کمتر</h3><ol id="fullList"></ol></div>
+<section class="value-chart" aria-labelledby="valueChartTitle">
+<h3 id="valueChartTitle">نقشه اولویت‌های شما</h3>
+<p class="chart-caption">هر ردیف یک ارزش است. هرچه نوار بلندتر باشد، آن ارزش در انتخاب‌های شما جایگاه بالاتری دارد. رنگ‌ها فقط سه بخش از ترتیب را نشان می‌دهند؛ این نوارها نمره روان‌شناختی یا فاصله واقعی بین ارزش‌ها نیستند.</p>
+<div class="chart-legend" aria-label="راهنمای رنگ‌ها">
+<span><i class="legend-dot" style="background:#6bd3a5"></i> اولویت‌های بالاتر</span>
+<span><i class="legend-dot" style="background:#e7c56e"></i> اولویت‌های میانی</span>
+<span><i class="legend-dot" style="background:#83b8e8"></i> اولویت‌های پایین‌تر در این مقایسه</span>
+</div>
+<div class="value-chart-list" id="valueChartList" role="list" aria-label="نمودار رتبه‌بندی ۲۵ ارزش"></div>
+</section>
+<div class="full-list"><h3>معنای هر ارزش</h3><ol id="fullList"></ol></div>
 <div class="summary-note">این نتیجه نشان می‌دهد هنگام انتخاب اجباری میان دو ارزش، کدام‌یک را مقدم دانسته‌ای. پایین‌تر قرارگرفتن یک ارزش به معنای بی‌اهمیت‌بودن آن نیست. ارزش‌ها ممکن است در موقعیت‌های مختلف زندگی تغییر اولویت دهند؛ بنابراین نتیجه را نقطه شروعی برای فکرکردن درباره انتخاب‌هایت بدان.</div>
 <section class="ai-report" id="aiReport" aria-labelledby="aiTitle">
 <h2 id="aiTitle">تحلیل عمیق اولویت‌های شما با هوش مصنوعی</h2>
@@ -215,6 +245,17 @@ function finish(){
   const text=document.createElement('div');const name=document.createElement('div');name.className='rank-name';name.textContent=value.name;
   const desc=document.createElement('span');desc.className='rank-desc';desc.textContent=value.desc;
   text.append(name,desc);row.append(num,text);top.append(row);
+ });
+ const chart=$('valueChartList');chart.replaceChildren();
+ ranked.forEach((value,index)=>{
+  const rank=index+1, band=rank<=8?'top':rank<=17?'middle':'lower';
+  const row=document.createElement('div');row.className='value-chart-row'+(rank<=5?' is-top':'');row.setAttribute('role','listitem');
+  const number=document.createElement('span');number.className='value-chart-rank';number.textContent=fa(rank);
+  const track=document.createElement('div');track.className='value-chart-track';
+  const bar=document.createElement('div');bar.className='value-chart-bar '+band;bar.style.width=(rank/VALUES.length*100)+'%';bar.textContent=value.name;bar.setAttribute('aria-label',value.name+'، جایگاه '+fa(rank)+' از ۲۵');
+  track.append(bar);
+  const bandLabel=document.createElement('span');bandLabel.className='value-chart-band';bandLabel.textContent=rank<=8?'بالاتر':rank<=17?'میانی':'پایین‌تر';
+  row.append(number,track,bandLabel);chart.append(row);
  });
  const list=$('fullList');list.replaceChildren();
  ranked.forEach(value=>{const li=document.createElement('li');li.textContent=value.name+' — ';const span=document.createElement('span');span.textContent=value.desc;li.append(span);list.append(li);});
