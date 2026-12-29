@@ -1,49 +1,100 @@
-/* Site-wide visual refresh: restrained light palette, consistent typography and readable surfaces. */
+/* Seymari visual system — unified light palette, readable contrast and responsive containment. */
 :root{
-  --ds-bg:#f7f9f7;--ds-surface:#fff;--ds-surface-raised:#f0f4f0;--ds-text:#24352c;--ds-text-muted:#65756b;
-  --ds-accent:#315f45;--ds-accent-soft:#dce9df;--ds-border:#dce5de;--ds-focus-ring:3px solid #315f45;
-  --bg:#f7f9f7;--bg2:#f1f5f1;--surface:#fff;--surface2:#f0f4f0;--panel:#fff;--panel2:#f0f4f0;
-  --cream:#26372e;--text:#26372e;--muted:#65756b;--mint:#dce9df;--lime:#315f45;--gold:#8a6a37;--line:#dfe7e0;--shadow:0 12px 36px rgba(34,58,42,.08);
+  color-scheme:light;
+  --bg:#f6f8f6;--bg2:#eef3ef;--surface:#fff;--surface2:#f2f6f2;
+  --panel:#fff;--panel2:#f2f6f2;--cream:#26372d;--text:#26372d;
+  --muted:#617267;--mint:#dce9df;--lime:#315f45;--gold:#80602f;
+  --line:#dce5de;--danger:#a83d35;--accent:#315f45;
+  --ds-bg:#f6f8f6;--ds-surface:#fff;--ds-surface-raised:#f2f6f2;
+  --ds-text:#26372d;--ds-text-muted:#617267;--ds-accent:#315f45;
+  --ds-accent-soft:#dce9df;--ds-border:#dce5de;--ds-focus-ring:3px solid #315f45;
+  --shadow:0 10px 32px rgba(34,58,42,.07);
 }
-html,body{background:#f7f9f7!important;color:#26372e!important}
-body{color-scheme:light}
-h1,h2,h3,h4,h5,h6,.brand,.eyebrow,.kicker,.section-head h2,.intro h1,.hero h1,.method-copy h2{color:#24372c}
-p,li,small,label,figcaption,.muted,.hero-desc,.intro p,.subtitle,.content p,.content li,.meta,.detail small,.credential small,.service p,.timeline-card p,.section-head p,.about-copy p,.method-copy p,.question-sub,.quiz-head,.option-text,.notice,.toc ol,.card p,.empty{color:#5f7065!important}
-a{color:#315f45}
-.topbar,.top,header,.nav,.site-mobile-tabs,.site-stats,.trust-strip{background:rgba(255,255,255,.96)!important;color:#26372e!important;border-color:#e1e8e2!important}
-.brand,.brand small,.navlinks,.navlinks a,.back,.footer-name,.footer-inner,.foot,.footin{color:#34493b!important}
-.navlinks a:hover,.back:hover{color:#315f45!important}
-.credential-panel,.service,.timeline-card,.quiz,.result,.card,.toc,.panel,.notice,.sources,.author,.map-navigation,.site-stats__inner,.method-visual,.contact-details .detail,.assessment-card,.free-test-card,.profile-record,.profile-panel,.result-panel,.result-block,.ai-long-report,.type-card,.question-card{
- background:#fff!important;color:#26372e!important;border:1px solid #dfe7e0!important;box-shadow:0 10px 32px rgba(34,58,42,.06)!important
+html{background:var(--bg);color:var(--text);scrollbar-gutter:stable}
+body{background:var(--bg)!important;color:var(--text)!important;color-scheme:light}
+body,body button,body input,body textarea,body select{font-synthesis:none}
+body :where(p,li,dd,dt,label,small,figcaption,.muted,.subtitle,.intro p,.hero-desc,.content p,.content li,.meta,.detail small,.credential small,.service p,.timeline-card p,.section-head p,.about-copy p,.method-copy p,.question-sub,.quiz-head,.option-text,.notice,.toc ol,.card p,.empty,.fineprint,.profile-license-info){
+  color:var(--muted);
 }
-.service:hover,.card:hover{background:#fff!important;border-color:#9bb8a1!important}
-.service h3,.credential strong,.timeline-card h3,.card h2,.toc h2,.content h2,.content h3,.sources h2,.result h2,.result-panel h2,.result-block h3,.question-title,.profile-heading,.research-title{color:#294c37!important}
-.btn,.ui-button,.primary,.nav-cta,.contact-box .btn{background:#315f45!important;color:#fff!important;border-color:#315f45!important}
-.btn-outline,.secondary,.nav a.back,.license-verify{background:#fff!important;color:#315f45!important;border:1px solid #b9cbbd!important}
-.option{background:#fff!important;border-color:#dce5de!important;color:#293a30!important}
-.option:has(input:checked){background:#edf4ee!important;border-color:#648d70!important}
-.progress{background:#e8eee9!important}.progress span{background:#4f805d!important}
+body :where(h1,h2,h3,h4,h5,h6,.brand,.profile-heading,.research-title,.section-title,.section-head h2,.intro h1,.hero h1,.method-copy h2,.question-title){
+  color:#263d30;
+}
+body a{color:#315f45}
+body a:hover{color:#244b35}
+:where(.topbar,.top,header,.nav,.site-mobile-tabs,.site-stats,.trust-strip){
+  background:rgba(255,255,255,.97)!important;color:#26372d!important;
+  border-color:#dce5de!important;
+}
+:where(.brand,.brand small,.navlinks,.navlinks a,.back,.footer-name,.footer-inner,.foot,.footin){color:#34493b!important}
+:where(.navlinks a:hover,.back:hover){color:#315f45!important}
+
+/* All recurring panels/cards share the same surface and border. */
+:where(.credential-panel,.credential,.service,.timeline-card,.quiz,.result,.card,.toc,.panel,.notice,.sources,.author,.map-navigation,.method-visual,.contact-details .detail,.assessment-card,.free-test-card,.profile-record,.profile-panel,.result-panel,.result-block,.ai-long-report,.type-card,.question-card,.article-card,.video-card,.service-card,.info-card,.stat-card,.contact-card,.map-card,.test-card){
+  background:#fff!important;color:#26372d!important;
+  border:1px solid #dce5de!important;
+  box-shadow:0 8px 28px rgba(34,58,42,.055)!important;
+}
+:where(.service:hover,.card:hover,.assessment-card:hover,.free-test-card:hover){background:#fff!important;border-color:#a9c2ad!important}
+:where(.service h3,.credential strong,.timeline-card h3,.card h2,.toc h2,.content h2,.content h3,.sources h2,.result h2,.result-panel h2,.result-block h3,.question-title,.profile-heading,.research-title,.type-card h3,.assessment-card h3){
+  color:#294c37!important;
+}
+:where(.eyebrow,.kicker,.tag,.service-num,.credential-title,.trust-item b,.hero h1 span,.section-head .kicker,.map-navigation-title){
+  color:#315f45!important;
+}
+:where(.hero-meta,.trust-item,.profile-license,.profile-license-info,.map-navigation-title,.detail strong){color:#52665a!important}
+.eyebrow:before{background:#315f45!important}
+:where(.btn,.ui-button,.primary,.nav-cta,.contact-box .btn,.button-primary){
+  background:#315f45!important;color:#fff!important;border:1px solid #315f45!important;
+}
+:where(.btn-outline,.secondary,.nav a.back,.license-verify,.button-secondary){
+  background:#fff!important;color:#315f45!important;border:1px solid #b9cbbd!important;
+}
+:where(.option,.answer-option,.choice){
+  background:#fff!important;color:#293a30!important;border:1px solid #dce5de!important;
+}
+:where(.option:has(input:checked),.option.selected,.answer-option.selected,.choice.selected){
+  background:#edf4ee!important;border-color:#648d70!important;color:#243b2c!important;
+}
+:where(input,textarea,select){
+  max-width:100%;background:#fff;color:#26372d;border:1px solid #cbd8ce;
+}
+:where(input::placeholder,textarea::placeholder){color:#78877d}
+:where(.progress,.progress-track){background:#e8eee9!important}
+:where(.progress span,.progress-bar){background:#4f805d!important}
 .notice{background:#f1f6f1!important;border-color:#d5e4d8!important}
-.content a,.sources a,.related a,.read,.tag,.map-option{color:#315f45!important}
-footer,.foot{background:#f1f5f1!important;border-color:#dfe7e0!important;color:#65756b!important}
-.contact-box{background:#e7f0e8!important;color:#26372e!important;border:1px solid #d1e0d4!important}
-.contact-box p,.contact-box h2{color:#26372e!important}
-.map-option-icon{background:#fff!important;border-color:#e0e7e1!important}
+:where(.content a,.sources a,.related a,.read,.tag,.map-option){color:#315f45!important}
+:where(footer,.foot){background:#eef3ef!important;border-color:#dce5de!important;color:#617267!important}
+.contact-box{background:#e7f0e8!important;color:#26372d!important;border:1px solid #d1e0d4!important}
+:where(.contact-box p,.contact-box h2){color:#26372d!important}
+.map-option-icon{background:#fff!important;border-color:#dce5de!important}
+:where(svg){max-width:100%}
+
+/* Prevent grid/flex children, long labels and media from escaping their containers. */
+*,*::before,*::after{box-sizing:border-box}
+:where(main,section,article,aside,header,footer,nav,form,figure,.wrap,.container,.content,.grid,.card,.panel,.quiz,.result,.question-card){min-width:0;max-width:100%}
+:where(p,li,a,button,label,strong,small,h1,h2,h3,h4,td,th,span){overflow-wrap:anywhere}
+img,video,iframe,canvas,svg{max-width:100%;height:auto}
+table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}
+pre,code{max-width:100%;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+button,input,textarea,select{font:inherit}
 :where(a,button,input,textarea,select,summary,[tabindex]):focus-visible{outline:3px solid #315f45!important;outline-offset:3px}
-@media(max-width:700px){
+
+/* Mobile layout safeguards. */
+@media(max-width:760px){
   body{font-size:16px}
-  .wrap{max-width:100%}
-  .hero{min-height:0;padding-top:42px;padding-bottom:50px}
-  section{padding-block:70px}
-  .nav{gap:10px}
-  .navlinks{gap:12px}
-  .quiz,.result{border-radius:16px}
+  .wrap{width:min(100% - 28px,var(--max,1160px));max-width:100%}
+  :where(.hero,.layout,.profile-layout,.about-layout,.contact-layout){grid-template-columns:minmax(0,1fr)!important}
+  :where(.grid,.services-grid,.cards-grid,.assessment-grid){grid-template-columns:minmax(0,1fr)!important}
+  :where(.hero,.layout,.profile-layout,.about-layout,.contact-layout,.grid,.services-grid,.cards-grid,.assessment-grid)>*{min-width:0;max-width:100%}
+  :where(.actions,.nav,.top,.quiz-head,.hero-meta){flex-wrap:wrap}
+  :where(.quiz,.result,.card,.service,.timeline-card,.question-card){border-radius:16px}
+  :where(input,textarea,select,button){max-width:100%}
+}
+@media(max-width:480px){
+  .wrap{width:calc(100% - 24px)}
+  :where(.quiz,.result,.card,.service,.timeline-card,.question-card){padding:18px!important}
+  :where(.btn,.ui-button,.nav-cta){max-width:100%;white-space:normal;text-align:center}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
-/* Improve contrast for accent labels and homepage credentials on the light surfaces. */
-.eyebrow,.kicker,.tag,.service-num,.credential-title,.trust-item b,.hero h1 span,.section-head .kicker,.map-navigation-title{color:#315f45!important}
-.hero-meta,.trust-item,.profile-license,.profile-license-info,.map-navigation-title,.detail strong{color:#52665a!important}
-.profile-license strong{color:#315f45!important}
-.eyebrow:before{background:#315f45!important}
