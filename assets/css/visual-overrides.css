@@ -98,3 +98,44 @@ button,input,textarea,select{font:inherit}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Contrast repair: preserve the dark editorial sections instead of applying light-surface text colors to them. */
+:where(.services-section,.clinic-gallery,.profile-section,.free-tests-section){
+  color:#f1eee5!important;
+  --cream:#f1eee5;--text:#f1eee5;--muted:#c0cec4;--lime:#c8dda0;--gold:#e0c58f;
+  --line:rgba(225,239,225,.18);
+}
+:where(.services-section,.clinic-gallery,.profile-section,.free-tests-section) :where(h1,h2,h3,h4,h5,h6,.section-head h2,.profile-heading,.research-title,.assessment-category-head h3){
+  color:#f1eee5!important;
+}
+:where(.services-section,.clinic-gallery,.profile-section,.free-tests-section) :where(p,li,small,figcaption,.muted,.section-head p,.about-copy p,.method-copy p,.assessment-category-head p,.profile-license-info,.detail small,.credential small){
+  color:#c0cec4!important;
+}
+:where(.services-section,.clinic-gallery,.profile-section,.free-tests-section) :where(.kicker,.eyebrow,.service-num,.credential-title,.assessment-category-icon,.map-navigation-title){
+  color:#c8dda0!important;
+}
+:where(.services-section,.clinic-gallery,.profile-section,.free-tests-section) .eyebrow:before{background:#c8dda0!important}
+:where(.services-section,.clinic-gallery,.profile-section,.free-tests-section) a:not(.btn):not(.free-test-link){color:#c8dda0!important}
+:where(.services-section,.clinic-gallery,.profile-section,.free-tests-section) :where(.service,.timeline-card,.credential-panel,.profile-record,.profile-panel,.assessment-card,.free-test-card,.card,.panel){
+  background:#fff!important;color:#26372d!important;border-color:#dce5de!important;
+}
+:where(.services-section,.clinic-gallery,.profile-section,.free-tests-section) :where(.service,.timeline-card,.credential-panel,.profile-record,.profile-panel,.assessment-card,.free-test-card,.card,.panel) :where(h1,h2,h3,h4,h5,h6,strong){color:#294c37!important}
+:where(.services-section,.clinic-gallery,.profile-section,.free-tests-section) :where(.service,.timeline-card,.credential-panel,.profile-record,.profile-panel,.assessment-card,.free-test-card,.card,.panel) :where(p,li,small,span,div){color:#52665a}
+
+/* Gallery: give the clinic photographs enough visual weight and keep captions legible. */
+.clinic-gallery .clinic-gallery-grid,.clinic-gallery .gallery-grid,.clinic-gallery .gallery-track{align-items:stretch}
+.clinic-gallery :where(img){display:block;max-width:100%;object-fit:cover}
+.clinic-gallery :where(.gallery-item,.clinic-photo,.gallery-card){overflow:hidden;border-radius:16px}
+.clinic-gallery :where(.gallery-item img,.clinic-photo img,.gallery-card img){width:100%;height:clamp(190px,24vw,300px);object-fit:cover}
+
+/* Improve reading rhythm and avoid overly compressed labels on narrow screens. */
+@media(max-width:760px){
+  :where(.services-section,.clinic-gallery,.profile-section,.free-tests-section) .section-head{margin-bottom:24px}
+  :where(.services-section,.clinic-gallery,.profile-section,.free-tests-section) .section-head p{font-size:15px;line-height:2}
+  .clinic-gallery :where(.gallery-item img,.clinic-photo img,.gallery-card img){height:220px}
+}
+@media(max-width:480px){
+  :where(.services-section,.clinic-gallery,.profile-section,.free-tests-section) .section-head h2{font-size:25px!important;line-height:1.7!important}
+  :where(.services-section,.clinic-gallery,.profile-section,.free-tests-section) .section-head p{font-size:14px}
+}
