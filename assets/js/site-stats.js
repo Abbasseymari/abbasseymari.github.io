@@ -39,15 +39,50 @@
     }
   };
 
-  const track = () => fetch(`${API}/track`, {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ path: window.location.pathname }),
-    keepalive: true
-  }).then(() => {
+  const makeId = () => (crypto.randomUUID ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2))).replace(/-/g, "");
+  let sessionId = sessionStorage.getItem("seymari_analytics_session");
+  if (!sessionId) {
+    sessionId = makeId();
+    sessionStorage.setItem("seymari_analytics_session", sessionId);
+  }
+  const eventId = makeId();
+  let activeMs = 0;
+  let lastTick = document.visibilityState === "visible" ? Date.now() : 0;
+  const sendEvent = (type) => {
+    const payload = {
+      type, path: window.location.pathname, session_id: sessionId, event_id: eventId,
+      referrer: type === "view" ? document.referrer : "",
+      duration_ms: Math.round(activeMs)
+    };
+    return fetch(`${API}/track`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(payload),
+      keepalive: true
+    });
+  };
+  const track = () => sendEvent("view").then(() => {
     if (root) update();
   }).catch(() => {
     if (root) update();
+  });
+  const tick = () => {
+    const now = Date.now();
+    if (document.visibilityState === "visible" && lastTick) activeMs += Math.min(now - lastTick, 30000);
+    lastTick = document.visibilityState === "visible" ? now : 0;
+  };
+  window.setInterval(() => {
+    tick();
+    if (document.visibilityState === "visible") sendEvent("pulse").catch(() => {});
+  }, 15000);
+  document.addEventListener("visibilitychange", () => {
+    tick();
+    if (document.visibilityState === "visible") lastTick = Date.now();
+    else sendEvent("pulse").catch(() => {});
+  });
+  window.addEventListener("pagehide", () => {
+    tick();
+    sendEvent("leave").catch(() => {});
   });
 
   if (document.readyState === "loading") {
