@@ -49,9 +49,24 @@
   let activeMs = 0;
   let lastTick = document.visibilityState === "visible" ? Date.now() : 0;
   const sendEvent = (type) => {
+    let referrer = "";
+    let entrySource = "ورود مستقیم یا لینک بدون معرف";
+    let campaign = "";
+    if (type === "view") {
+      try {
+        const current = new URL(window.location.href);
+        const ref = document.referrer ? new URL(document.referrer) : null;
+        campaign = current.searchParams.get("utm_source") || current.searchParams.get("src") || "";
+        if (campaign) entrySource = "لینک اشتراکی: " + campaign;
+        else if (ref && ref.hostname.toLowerCase().replace(/^www\\./, "") !== "seymari.ir") {
+          referrer = ref.href;
+          entrySource = ref.hostname.toLowerCase().replace(/^www\\./, "");
+        } else if (ref) entrySource = "از داخل سایت";
+      } catch {}
+    }
     const payload = {
       type, path: window.location.pathname, session_id: sessionId, event_id: eventId,
-      referrer: type === "view" && document.referrer && !new URL(document.referrer).hostname.endsWith("seymari.ir") ? document.referrer : "",
+      referrer, entry_source: entrySource, campaign,
       duration_ms: Math.round(activeMs)
     };
     return fetch(`${API}/track`, {
