@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f7f8fa">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#292929">
 <link rel="stylesheet" href="/assets/css/design-system.css">
-<title>گزارش تحلیلی سایت | سیمری</title>
+<title>Website Analytics | Seymari</title>
 <style>
 @font-face{font-family:Vazir;src:url('/assets/fonts/Vazir.ttf') format('truetype');font-weight:400;font-display:swap}
 @font-face{font-family:Vazir;src:url('/assets/fonts/Vazir-Medium.ttf') format('truetype');font-weight:500 900;font-display:swap}
@@ -15,74 +15,76 @@ button,select,input{font:inherit}.wrap{max-width:1240px;margin:auto;padding:30px
 .section{margin-top:17px}.section h2,.card h2{font-size:14px;font-weight:800;margin:0 0 14px;display:flex;align-items:center;gap:8px}.section h2:before,.card h2:before{content:"";display:inline-block;width:4px;height:17px;border-radius:5px;background:var(--accent2)}.two{display:grid;grid-template-columns:1.3fr 1fr;gap:15px}.bars{display:flex;align-items:end;gap:10px;height:220px;padding:16px 8px 3px;border-bottom:1px solid var(--line);overflow:hidden;position:relative;background:repeating-linear-gradient(to top,transparent 0,transparent 48px,#edf2f3 49px,#edf2f3 50px)}.barcol{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px;min-width:0;position:relative;z-index:1}.bar{width:min(28px,72%);min-height:3px;border-radius:9px 9px 3px 3px;background:linear-gradient(180deg,#83b8ad 0%,#397b78 100%);box-shadow:0 3px 8px #397b7820;transition:height .5s ease;position:relative}.bar:hover{filter:brightness(1.08)}.barcol small{font-size:10px;color:var(--muted);white-space:nowrap}.barcol em{font-style:normal;font-size:10px;color:#45666a;font-weight:700}.list{display:grid;gap:14px}.rank{display:grid;grid-template-columns:minmax(0,1fr) 45px;gap:12px;align-items:center}.rank label{overflow-wrap:anywhere;font-size:12px;color:#40535b}.track{height:8px;border-radius:10px;background:#edf2f2;margin-top:6px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#9ac9bd,#397b78);border-radius:10px}.rank b{direction:ltr;text-align:left;font-size:12px;color:#315d5b;font-weight:800}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:12px}th,td{text-align:right;padding:12px 11px;border-bottom:1px solid var(--line)}th{color:#62757d;font-weight:700;background:#f6f9f9}tbody tr:hover{background:#f8fbfa}tbody tr:last-child td{border-bottom:0}td.path{max-width:320px;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:right}.muted{color:var(--muted)}.status{margin:12px 2px;color:var(--muted);font-size:12px}.login{max-width:440px;margin:12vh auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 18px 55px #203b3b12}.login h2{margin:0 0 5px;font-size:20px}.login p{color:var(--muted);font-size:13px}.login input{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;margin:8px 0 12px;direction:ltr;text-align:left}.error{color:#b54747}.hidden{display:none!important}.pill{background:var(--soft);color:var(--accent);border-radius:20px;padding:3px 9px;font-size:11px}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.wrap{padding:18px 13px 42px}.top{padding:18px}}
 @media(max-width:520px){body{font-size:13px}.top{align-items:stretch;flex-direction:column;gap:13px}.actions{width:100%;flex-wrap:wrap}.actions select{flex:1;min-width:0}.btn{padding:9px 11px}.brand h1{font-size:19px}.grid{gap:10px}.card{padding:14px;border-radius:15px}.metric{min-height:118px}.metric strong{font-size:25px}.metric small{font-size:11px}.bars{height:190px;gap:5px;padding-inline:2px}.bar{width:min(22px,75%)}.barcol small{font-size:9px}.rank{gap:8px}}
+
+:root{color-scheme:dark;--bg:#242424;--card:#303030;--ink:#eee5d2;--muted:#b8ae9b;--line:#4a463d;--accent:#c4a45b;--accent2:#d7bd7b;--soft:#403a2e;--shadow:0 12px 32px rgba(0,0,0,.22)}body{background:radial-gradient(ellipse at 90% 0%,#39352d 0,transparent 36%),var(--bg);color:var(--ink)}.top{background:linear-gradient(120deg,#303030 35%,#38352f);border-color:var(--line)}.btn,select,.login input,#campaignName,#shareLink{background:#292929;color:var(--ink);border-color:var(--line)}.btn:hover,select:hover{border-color:#a98b4d}.btn.primary{background:#9e803f;color:#fff4d8;border-color:#b29350;box-shadow:0 4px 12px #0005}.card,.login{background:var(--card);border-color:var(--line)}.metric strong{color:#e1c47c}.metric:after{background:var(--soft)}.bar{background:linear-gradient(180deg,#e0c77f,#98783a);box-shadow:0 3px 8px #0004}.bars{border-bottom-color:var(--line);background:repeating-linear-gradient(to top,transparent 0,transparent 48px,#403d36 49px,#403d36 50px)}.barcol em,.rank b{color:#e0c47c}.rank label{color:#e8dfce}.track{background:#48443b}.fill{background:linear-gradient(90deg,#d7bd7b,#98783a)}th{color:#d6c79f;background:#39362f}th,td{border-bottom-color:var(--line)}tbody tr:hover{background:#39362f}.pill{background:var(--soft);color:#e0c47c}.section h2:before,.card h2:before{background:var(--accent2)}.status,.muted{color:var(--muted)}.login input::placeholder,#campaignName::placeholder{color:#928a7c}table{direction:ltr}th,td{text-align:left}td.path{text-align:left}
 </style>
 </head>
 <body>
 <div id="login" class="login">
-<h2>ورود به گزارش تحلیلی</h2><p>برای مشاهده اطلاعات خصوصی آمار سایت، رمز مدیریت را وارد کنید.</p>
-<form id="loginForm"><input id="token" type="password" autocomplete="current-password" placeholder="رمز مدیریت" required><button class="btn primary" type="submit" style="width:100%">ورود به داشبورد</button></form>
+<h2>Analytics Login</h2><p>Enter your administrator password to view private website analytics.</p>
+<form id="loginForm"><input id="token" type="password" autocomplete="current-password" placeholder="Administrator password" required><button class="btn primary" type="submit" style="width:100%">Sign in</button></form>
 <div id="loginError" class="status error"></div>
 </div>
 <main id="app" class="wrap hidden">
-<header class="top"><div class="brand"><h1>گزارش تحلیلی سایت سیمری</h1><p>داشبورد خصوصی بازدید و رفتار کاربران</p></div>
-<div class="actions"><select id="days"><option value="7">۷ روز اخیر</option><option value="30" selected>۳۰ روز اخیر</option><option value="90">۹۰ روز اخیر</option><option value="365">یک سال اخیر</option></select><button id="refresh" class="btn primary">به‌روزرسانی</button><button id="logout" class="btn">خروج</button></div></header>
-<div id="status" class="status">در حال دریافت آمار…</div>
+<header class="top"><div class="brand"><h1>Seymari Website Analytics</h1><p>Private visitor and user-behavior dashboard</p></div>
+<div class="actions"><select id="days"><option value="1">Last 24 hours</option><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last year</option></select><button id="refresh" class="btn primary">Refresh</button><button id="logout" class="btn">Log out</button></div></header>
+<div id="status" class="status">Loading analytics…</div>
 <section class="grid">
-<div class="card metric"><small>تعداد بازدید صفحات</small><strong id="views">—</strong><span>در بازه انتخابی</span></div>
-<div class="card metric"><small>نشست‌های بازدید</small><strong id="sessions">—</strong><span>شناسه‌های نشست مرورگر</span></div>
-<div class="card metric"><small>میانگین زمان فعال در صفحه</small><strong id="avg">—</strong><span>برآورد بر اساس فعالیت صفحه</span></div>
-<div class="card metric"><small>مجموع زمان ثبت‌شده</small><strong id="totalTime">—</strong><span>زمان فعال تجمیعی</span></div>
+<div class="card metric"><small>Page views</small><strong id="views">—</strong><span>Selected period</span></div>
+<div class="card metric"><small>Sessions</small><strong id="sessions">—</strong><span>Browser session IDs</span></div>
+<div class="card metric"><small>Average active time per page</small><strong id="avg">—</strong><span>Estimated from page activity</span></div>
+<div class="card metric"><small>Total recorded time</small><strong id="totalTime">—</strong><span>Active time Aggregate</span></div>
 </section>
 <section class="section two">
-<div class="card"><h2>روند بازدید روزانه</h2><div id="dailyChart" class="bars"></div></div>
-<div class="card"><h2>ساعت‌های پرتردد</h2><div id="hourChart" class="bars"></div></div>
+<div class="card"><h2>Daily page views</h2><div id="dailyChart" class="bars"></div></div>
+<div class="card"><h2>Traffic by hour</h2><div id="hourChart" class="bars"></div></div>
 </section>
 <section class="section two">
-<div class="card"><h2>صفحات پربازدید</h2><div id="pages" class="list"></div></div>
-<div class="card"><h2>کشور بازدیدکنندگان</h2><div id="countries" class="list"></div></div>
+<div class="card"><h2>Top pages</h2><div id="pages" class="list"></div></div>
+<div class="card"><h2>Visitors by country</h2><div id="countries" class="list"></div></div>
 </section>
 <section class="section two">
-<div class="card"><h2>منابع ورود</h2><div id="sources" class="list"></div></div>
-<div class="card"><h2>دستگاه و مرورگر</h2><div id="devices" class="list"></div></div>
+<div class="card"><h2>Traffic sources</h2><div id="sources" class="list"></div></div>
+<div class="card"><h2>Devices and browsers</h2><div id="devices" class="list"></div></div>
 </section>
 <section class="section two">
 <div class="card">
-<h2>عملکرد لینک‌های اختصاصی</h2>
-<p class="muted" style="font-size:12px;margin:-5px 0 13px">هر لینکی که از این بخش می‌سازید شناسه مستقل دارد؛ بنابراین می‌توانید بفهمید دقیقاً کدام استوری، بیو، پست یا کانال باعث ورود به پرسشنامه شده است.</p>
+<h2>Campaign link performance</h2>
+<p class="muted" style="font-size:12px;margin:-5px 0 13px">Each link created here has a unique ID, so you can identify which story, bio, post, or channel brought visitors to a questionnaire.</p>
 <div id="campaignRanks" class="list"></div>
 </div>
 <div class="card">
-<h2>ساخت لینک اختصاصی رهگیری</h2>
-<p class="muted" style="font-size:12px;margin:-5px 0 12px">برای هر محل انتشار، یک لینک جدا بسازید و همان لینک را منتشر کنید. لینک مستقیماً صفحه آزمون را باز می‌کند.</p>
-<label for="shareTest">پرسشنامه مقصد</label>
+<h2>Create a tracking link</h2>
+<p class="muted" style="font-size:12px;margin:-5px 0 12px">Create a separate link for each placement and publish that exact link. The link opens the selected test directly.</p>
+<label for="shareTest">Destination questionnaire</label>
 <select id="shareTest" style="width:100%;margin:4px 0 10px">
-<option value="/tests/depression/">آزمون افسردگی</option><option value="/tests/bai/">آزمون اضطراب بک</option><option value="/tests/scl90/">آزمون SCL-90-R</option><option value="/tests/mbti/">آزمون شخصیت MBTI</option><option value="/tests/perfectionism/">آزمون کمال‌گرایی</option><option value="/tests/character/">آزمون منش</option><option value="/tests/attachment/">آزمون سبک دلبستگی</option><option value="/tests/values/">آزمون ارزش‌ها</option>
+<option value="/tests/depression/">Depression Test</option><option value="/tests/bai/">Beck Anxiety Inventory</option><option value="/tests/scl90/">SCL-90-R Test</option><option value="/tests/mbti/">MBTI Personality Test</option><option value="/tests/perfectionism/">Perfectionism Test</option><option value="/tests/character/">Character Test</option><option value="/tests/attachment/">Attachment Style Test</option><option value="/tests/values/">Values Test</option>
 </select>
-<label for="shareSource">پلتفرم انتشار</label>
-<select id="shareSource" style="width:100%;margin:4px 0 10px"><option value="instagram">اینستاگرام</option><option value="telegram">تلگرام</option><option value="whatsapp">واتساپ</option><option value="bale">بله</option><option value="rubika">روبیکا</option><option value="divar">دیوار</option><option value="other">سایر</option></select>
-<label for="shareMedium">محل انتشار</label>
-<select id="shareMedium" style="width:100%;margin:4px 0 10px"><option value="story">استوری</option><option value="bio">بیو</option><option value="post">پست</option><option value="channel">کانال</option><option value="direct">پیام مستقیم</option><option value="ad">تبلیغ</option><option value="other">سایر</option></select>
-<label for="campaignName">نام قابل تشخیص این لینک</label>
-<input id="campaignName" maxlength="100" placeholder="مثلاً استوری افسردگی ۳۰ آذر" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;margin:4px 0 12px">
-<button id="makeShareLink" class="btn primary" style="width:100%">ساخت لینک اختصاصی</button>
-<div id="shareLinkBox" class="hidden" style="margin-top:12px"><p class="muted" style="font-size:11px">این لینک را بدون تغییر در همان محل انتشار قرار دهید:</p><input id="shareLink" readonly style="width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;direction:ltr;text-align:left"><button id="copyShareLink" class="btn" style="width:100%;margin-top:8px">کپی لینک</button><div id="linkMeta" class="muted" style="font-size:11px;margin-top:6px"></div></div>
+<label for="shareSource">Publishing platform</label>
+<select id="shareSource" style="width:100%;margin:4px 0 10px"><option value="instagram">Instagram</option><option value="telegram">Telegram</option><option value="whatsapp">WhatsApp</option><option value="bale">Bale</option><option value="rubika">Rubika</option><option value="divar">Divar</option><option value="other">Other</option></select>
+<label for="shareMedium">Placement</label>
+<select id="shareMedium" style="width:100%;margin:4px 0 10px"><option value="story">Story</option><option value="bio">Bio</option><option value="post">Post</option><option value="channel">Channel</option><option value="direct">Direct message</option><option value="ad">Ad</option><option value="other">Other</option></select>
+<label for="campaignName">Link name</label>
+<input id="campaignName" maxlength="100" placeholder="e.g. Depression story – Dec 20" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;margin:4px 0 12px">
+<button id="makeShareLink" class="btn primary" style="width:100%">Generate tracking link</button>
+<div id="shareLinkBox" class="hidden" style="margin-top:12px"><p class="muted" style="font-size:11px">Publish this link without changing it:</p><input id="shareLink" readonly style="width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;direction:ltr;text-align:left"><button id="copyShareLink" class="btn" style="width:100%;margin-top:8px">Copy link</button><div id="linkMeta" class="muted" style="font-size:11px;margin-top:6px"></div></div>
 </div>
 </section>
 <section class="section card">
-<h2>خلاصه عملکرد هر لینک</h2>
-<div class="tablewrap"><table><thead><tr><th>نام لینک / شناسه</th><th>پرسشنامه</th><th>پلتفرم</th><th>محل انتشار</th><th>ورودها</th><th>نشست یکتا</th><th>کشورها</th></tr></thead><tbody id="campaignTable"></tbody></table></div>
+<h2>Campaign link summary</h2>
+<div class="tablewrap"><table><thead><tr><th>Link name / ID</th><th>Questionnaire</th><th>Platform</th><th>Placement</th><th>Entries</th><th>Unique sessions</th><th>Countries</th></tr></thead><tbody id="campaignTable"></tbody></table></div>
 </section>
 <section class="section card">
-<h2>توزیع کشور و دستگاه به تفکیک لینک</h2>
-<div class="tablewrap"><table><thead><tr><th>نام لینک / شناسه</th><th>کشور</th><th>سیستم‌عامل</th><th>دستگاه / مرورگر</th><th>ورودها</th><th>نشست یکتا</th></tr></thead><tbody id="campaignBreakdownTable"></tbody></table></div>
+<h2>Country and device breakdown by link</h2>
+<div class="tablewrap"><table><thead><tr><th>Link name / ID</th><th>Country</th><th>Operating system</th><th>Device / browser</th><th>Entries</th><th>Unique sessions</th></tr></thead><tbody id="campaignBreakdownTable"></tbody></table></div>
 </section>
 <section class="section card">
-<h2>جزئیات ورود از لینک‌های اختصاصی</h2>
-<p class="muted" style="font-size:12px;margin:-5px 0 12px">هر ردیف یعنی صفحه آزمون با یک لینک رهگیری اختصاصی باز شده است. زمان بر اساس تهران و کشور بر اساس تخمین شبکه ثبت می‌شود.</p>
-<div class="tablewrap"><table><thead><tr><th>تاریخ و ساعت تهران</th><th>نام کمپین</th><th>پرسشنامه</th><th>کشور</th><th>سیستم‌عامل</th><th>دستگاه / مرورگر</th><th>زمان فعال</th></tr></thead><tbody id="campaignEntriesTable"></tbody></table></div>
+<h2>Tracking link entry details</h2>
+<p class="muted" style="font-size:12px;margin:-5px 0 12px">Each row represents a test page opened through a unique tracking link. Times are recorded in Tehran time; country is estimated from network data.</p>
+<div class="tablewrap"><table><thead><tr><th>Date and time (Tehran)</th><th>Campaign name</th><th>Questionnaire</th><th>Country</th><th>Operating system</th><th>Device / browser</th><th>Active time</th></tr></thead><tbody id="campaignEntriesTable"></tbody></table></div>
 </section>
-<section class="section card"><h2>آخرین نشست‌های بازدید</h2><div class="tablewrap"><table><thead><tr><th>زمان شروع</th><th>تعداد صفحات</th><th>مدت فعال</th><th>مسیر مشاهده‌شده</th></tr></thead><tbody id="sessionsTable"></tbody></table></div></section>
-<footer class="status">اطلاعات کشور بر اساس تخمین شبکه و مدت حضور بر اساس فعالیت قابل مشاهده مرورگر محاسبه می‌شود. IP خام در این گزارش ذخیره یا نمایش داده نمی‌شود.</footer>
+<section class="section card"><h2>Latest visitor sessions</h2><div class="tablewrap"><table><thead><tr><th>Start time</th><th>Pages viewed</th><th>Active duration</th><th>Visited path</th></tr></thead><tbody id="sessionsTable"></tbody></table></div></section>
+<footer class="status">Country is estimated from network data, and active time is based on observable browser activity. Raw IP addresses are not stored or displayed.</footer>
 </main>
 <script src="/assets/js/site-ui.js" defer></script>
 <script>
@@ -90,38 +92,38 @@ button,select,input{font:inherit}.wrap{max-width:1240px;margin:auto;padding:30px
 const API="https://seymari-visitor-counter.seymari1994.workers.dev";
 const $=id=>document.getElementById(id);
 let token=sessionStorage.getItem("seymari_admin_token")||"";
-const fmt=n=>new Intl.NumberFormat("fa-IR").format(Number(n)||0);
-const dur=s=>{s=Math.max(0,Math.round(Number(s)||0));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;return h?fmt(h)+"س "+fmt(m)+"د":m?fmt(m)+"د "+fmt(sec)+"ث":fmt(sec)+"ث"};
-const date=s=>s?new Intl.DateTimeFormat("fa-IR",{dateStyle:"short",timeStyle:"short",timeZone:"Asia/Tehran"}).format(new Date(s)): "—";
-const countryName=code=>{try{return !code||code==="XX"?"نامشخص":new Intl.DisplayNames(["fa"],{type:"region"}).of(code)||code}catch{return code||"نامشخص"}};
+const fmt=n=>new Intl.NumberFormat("en-US").format(Number(n)||0);
+const dur=s=>{s=Math.max(0,Math.round(Number(s)||0));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;return [h?fmt(h)+"H":"",m?fmt(m)+"M":"",sec?fmt(sec)+"S":(!h&&!m?"0S":"")].filter(Boolean).join(" ")};
+const date=s=>s?new Intl.DateTimeFormat("en-GB",{dateStyle:"short",timeStyle:"short",hour12:false,timeZone:"Asia/Tehran"}).format(new Date(s)): "—";
+const countryName=code=>{try{return !code||code==="XX"?"Unknown":new Intl.DisplayNames(["en"],{type:"region"}).of(code)||code}catch{return code||"Unknown"}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function rank(el,rows,label,value){const max=Math.max(1,...rows.map(x=>Number(x[value])||0));$(el).innerHTML=rows.length?rows.map(x=>'<div class="rank"><div><label>'+esc(label(x))+'</label><div class="track"><div class="fill" style="width:'+Math.max(1,(Number(x[value])||0)/max*100)+'%"></div></div></div><b>'+fmt(x[value])+'</b></div>').join(""):'<span class="muted">هنوز داده‌ای ثبت نشده است.</span>'}
-function chart(el,rows,label,value){const max=Math.max(1,...rows.map(x=>Number(x[value])||0));$(el).innerHTML=rows.length?rows.map(x=>'<div class="barcol"><em>'+fmt(x[value])+'</em><div class="bar" style="height:'+Math.max(2,(Number(x[value])||0)/max*125)+'px"></div><small>'+esc(label(x))+'</small></div>').join(""):'<span class="muted">داده‌ای وجود ندارد.</span>'}
+function rank(el,rows,label,value){const max=Math.max(1,...rows.map(x=>Number(x[value])||0));$(el).innerHTML=rows.length?rows.map(x=>'<div class="rank"><div><label>'+esc(label(x))+'</label><div class="track"><div class="fill" style="width:'+Math.max(1,(Number(x[value])||0)/max*100)+'%"></div></div></div><b>'+fmt(x[value])+'</b></div>').join(""):'<span class="muted">No data recorded yet.</span>'}
+function chart(el,rows,label,value){const max=Math.max(1,...rows.map(x=>Number(x[value])||0));$(el).innerHTML=rows.length?rows.map(x=>'<div class="barcol"><em>'+fmt(x[value])+'</em><div class="bar" style="height:'+Math.max(2,(Number(x[value])||0)/max*125)+'px"></div><small>'+esc(label(x))+'</small></div>').join(""):'<span class="muted">No data available.</span>'}
 async function load(){
- $("refresh").disabled=true;$("status").textContent="در حال دریافت گزارش…";
+ $("refresh").disabled=true;$("status").textContent="Loading report…";
  try{
   const r=await fetch(API+"/stats?days="+$("days").value,{headers:{Authorization:"Bearer "+token},cache:"no-store"});
-  const d=await r.json();if(r.status===401)throw new Error("رمز مدیریت معتبر نیست. دوباره وارد شوید.");if(!r.ok||!d.success)throw new Error(d.error||"دریافت آمار ناموفق بود.");
+  const d=await r.json();if(r.status===401)throw new Error("Invalid administrator password. Please sign in again.");if(!r.ok||!d.success)throw new Error(d.error||"Could not load analytics.");
   $("views").textContent=fmt(d.totals?.page_views);$("sessions").textContent=fmt(d.totals?.sessions);
   $("avg").textContent=dur(d.durations?.avg_seconds);$("totalTime").textContent=dur(d.durations?.total_seconds);
   chart("dailyChart",d.daily||[],x=>x.visit_date.slice(5), "page_views");
-  chart("hourChart",d.hours||[],x=>x.hour+":۰۰","visits");
+  chart("hourChart",d.hours||[],x=>x.hour+":00","visits");
   rank("pages",d.pages||[],x=>x.page_path,"page_views");
   const regionNames=new Intl.DisplayNames(["fa"],{type:"region"});
-  rank("countries",d.countries||[],x=>{try{return x.country==="XX"?"نامشخص":regionNames.of(x.country)||x.country}catch{return x.country}},"visits");
+  rank("countries",d.countries||[],x=>{try{return x.country==="XX"?"Unknown":regionNames.of(x.country)||x.country}catch{return x.country}},"visits");
   rank("sources",d.referrers||[],x=>x.source,"visits");
   rank("devices",d.devices||[],x=>x.device+" / "+x.browser,"visits");
-  const testNames={"/tests/depression/":"آزمون افسردگی","/tests/bai/":"آزمون اضطراب بک","/tests/scl90/":"آزمون SCL-90-R","/tests/mbti/":"آزمون شخصیت MBTI","/tests/perfectionism/":"آزمون کمال‌گرایی","/tests/character/":"آزمون منش","/tests/attachment/":"آزمون سبک دلبستگی","/tests/values/":"آزمون ارزش‌ها"};
-  const sourceNames={instagram:"اینستاگرام",telegram:"تلگرام",whatsapp:"واتساپ",bale:"بله",rubika:"روبیکا",divar:"دیوار",other:"سایر"};
-  const mediumNames={story:"استوری",bio:"بیو",post:"پست",channel:"کانال",direct:"پیام مستقیم",ad:"تبلیغ",other:"سایر"};
+  const testNames={"/tests/depression/":"Depression Test","/tests/bai/":"Beck Anxiety Inventory","/tests/scl90/":"SCL-90-R Test","/tests/mbti/":"MBTI Personality Test","/tests/perfectionism/":"Perfectionism Test","/tests/character/":"Character Test","/tests/attachment/":"Attachment Style Test","/tests/values/":"Values Test"};
+  const sourceNames={instagram:"Instagram",telegram:"Telegram",whatsapp:"WhatsApp",bale:"Bale",rubika:"Rubika",divar:"Divar",other:"Other"};
+  const mediumNames={story:"Story",bio:"Bio",post:"Post",channel:"Channel",direct:"Direct message",ad:"Ad",other:"Other"};
   const campaignRows=d.campaign_totals||[];
   rank("campaignRanks",campaignRows,x=>(x.utm_campaign||x.campaign_id)+" · "+(sourceNames[x.utm_source]||x.utm_source)+" / "+(mediumNames[x.utm_medium]||x.utm_medium),"entries");
-  $("campaignTable").innerHTML=campaignRows.map(x=>'<tr><td>'+esc(x.utm_campaign||x.campaign_id)+'<br><small class="muted">'+esc(x.campaign_id)+'</small></td><td>'+esc(testNames[x.page_path]||x.page_path)+'</td><td>'+esc(sourceNames[x.utm_source]||x.utm_source)+'</td><td>'+esc(mediumNames[x.utm_medium]||x.utm_medium)+'</td><td>'+fmt(x.entries)+'</td><td>'+fmt(x.unique_sessions)+'</td><td>'+fmt(x.country_count)+'</td></tr>').join("")||'<tr><td colspan="7" class="muted">هنوز ورودی از لینک اختصاصی ثبت نشده است. پس از انتشار لینک و اولین ورود، آمار اینجا نمایش داده می‌شود.</td></tr>';
-  $("campaignEntriesTable").innerHTML=(d.campaign_entries||[]).map(x=>'<tr><td>'+date(x.started_at)+'</td><td>'+esc(x.utm_campaign||x.campaign_id)+'</td><td>'+esc(testNames[x.page_path]||x.page_path)+'</td><td>'+esc(countryName(x.country))+'</td><td>'+esc(x.os||"نامشخص")+'</td><td>'+esc(x.device||"—")+' / '+esc(x.browser||"—")+'</td><td>'+dur(x.duration_seconds)+'</td></tr>').join("")||'<tr><td colspan="7" class="muted">هنوز ورودی از لینک اختصاصی ثبت نشده است.</td></tr>';
-  $("campaignBreakdownTable").innerHTML=(d.campaign_breakdown||[]).map(x=>{const camp=campaignRows.find(y=>y.campaign_id===x.campaign_id);return '<tr><td>'+esc(camp?.utm_campaign||x.campaign_id)+'<br><small class="muted">'+esc(x.campaign_id)+'</small></td><td>'+esc(x.country||"نامشخص")+'</td><td>'+esc(x.os||"نامشخص")+'</td><td>'+esc(x.device||"—")+' / '+esc(x.browser||"—")+'</td><td>'+fmt(x.entries)+'</td><td>'+fmt(x.unique_sessions)+'</td></tr>'}).join("")||'<tr><td colspan="6" class="muted">هنوز ورودی از لینک اختصاصی ثبت نشده است.</td></tr>';
-  $("sessionsTable").innerHTML=(d.sessions||[]).map(x=>'<tr><td>'+date(x.first_seen)+'</td><td>'+fmt(x.page_count)+'</td><td>'+dur(x.duration_seconds)+'</td><td class="path" title="'+esc(x.path)+'">'+esc(x.path)+'</td></tr>').join("")||'<tr><td colspan="4" class="muted">هنوز نشستی ثبت نشده است.</td></tr>';
-  $("status").textContent="گزارش به‌روز شد؛ بازه "+fmt(d.period_days)+" روز اخیر.";
- }catch(e){$("status").textContent=e.message;if(e.message.includes("رمز مدیریت")){sessionStorage.removeItem("seymari_admin_token");token="";$("app").classList.add("hidden");$("login").classList.remove("hidden");$("loginError").textContent=e.message;}}
+  $("campaignTable").innerHTML=campaignRows.map(x=>'<tr><td>'+esc(x.utm_campaign||x.campaign_id)+'<br><small class="muted">'+esc(x.campaign_id)+'</small></td><td>'+esc(testNames[x.page_path]||x.page_path)+'</td><td>'+esc(sourceNames[x.utm_source]||x.utm_source)+'</td><td>'+esc(mediumNames[x.utm_medium]||x.utm_medium)+'</td><td>'+fmt(x.entries)+'</td><td>'+fmt(x.unique_sessions)+'</td><td>'+fmt(x.country_count)+'</td></tr>').join("")||'<tr><td colspan="7" class="muted">No tracked entries yet. Data will appear here after the link is published and receives its first visit.</td></tr>';
+  $("campaignEntriesTable").innerHTML=(d.campaign_entries||[]).map(x=>'<tr><td>'+date(x.started_at)+'</td><td>'+esc(x.utm_campaign||x.campaign_id)+'</td><td>'+esc(testNames[x.page_path]||x.page_path)+'</td><td>'+esc(countryName(x.country))+'</td><td>'+esc(x.os||"Unknown")+'</td><td>'+esc(x.device||"—")+' / '+esc(x.browser||"—")+'</td><td>'+dur(x.duration_seconds)+'</td></tr>').join("")||'<tr><td colspan="7" class="muted">No tracked entries yet.</td></tr>';
+  $("campaignBreakdownTable").innerHTML=(d.campaign_breakdown||[]).map(x=>{const camp=campaignRows.find(y=>y.campaign_id===x.campaign_id);return '<tr><td>'+esc(camp?.utm_campaign||x.campaign_id)+'<br><small class="muted">'+esc(x.campaign_id)+'</small></td><td>'+esc(x.country||"Unknown")+'</td><td>'+esc(x.os||"Unknown")+'</td><td>'+esc(x.device||"—")+' / '+esc(x.browser||"—")+'</td><td>'+fmt(x.entries)+'</td><td>'+fmt(x.unique_sessions)+'</td></tr>'}).join("")||'<tr><td colspan="6" class="muted">No tracked entries yet.</td></tr>';
+  $("sessionsTable").innerHTML=(d.sessions||[]).map(x=>'<tr><td>'+date(x.first_seen)+'</td><td>'+fmt(x.page_count)+'</td><td>'+dur(x.duration_seconds)+'</td><td class="path" title="'+esc(x.path)+'">'+esc(x.path)+'</td></tr>').join("")||'<tr><td colspan="4" class="muted">No sessions recorded yet.</td></tr>';
+  $("status").textContent="Report updated; period: "+fmt(d.period_days)+" days.";
+ }catch(e){$("status").textContent=e.message;if(e.message.includes("Administrator password")){sessionStorage.removeItem("seymari_admin_token");token="";$("app").classList.add("hidden");$("login").classList.remove("hidden");$("loginError").textContent=e.message;}}
  finally{$("refresh").disabled=false;}
 }
 function enter(t){token=t;sessionStorage.setItem("seymari_admin_token",t);$("login").classList.add("hidden");$("app").classList.remove("hidden");load();}
@@ -131,7 +133,7 @@ $("logout").addEventListener("click",()=>{sessionStorage.removeItem("seymari_adm
 $("makeShareLink").addEventListener("click",()=>{
  const path=$("shareTest").value,source=$("shareSource").value,medium=$("shareMedium").value;
  const name=$("campaignName").value.trim();
- if(!name){$("campaignName").focus();$("linkMeta").textContent="ابتدا یک نام برای تشخیص این لینک وارد کنید.";return;}
+ if(!name){$("campaignName").focus();$("linkMeta").textContent="Enter a name to identify this link first.";return;}
  const unique=Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,7);
  const campaignId=("cmp-"+unique).slice(0,90);
  const url=new URL(path,location.origin);
@@ -140,13 +142,13 @@ $("makeShareLink").addEventListener("click",()=>{
  url.searchParams.set("utm_campaign",name);
  url.searchParams.set("utm_id",campaignId);
  $("shareLink").value=url.toString();
- $("linkMeta").textContent="شناسه مستقل: "+campaignId+" | هر محل انتشار را با لینک جداگانه بسازید.";
- $("copyShareLink").textContent="کپی لینک";
+ $("linkMeta").textContent="Unique ID: "+campaignId+" | Create a separate link for each placement.";
+ $("copyShareLink").textContent="Copy link";
  $("shareLinkBox").classList.remove("hidden");
 });
 $("copyShareLink").addEventListener("click",async()=>{
- try{$("shareLink").select();await navigator.clipboard.writeText($("shareLink").value);$("copyShareLink").textContent="لینک کپی شد";}
- catch{$("shareLink").select();$("copyShareLink").textContent="لینک انتخاب شد؛ کپی کنید";}
+ try{$("shareLink").select();await navigator.clipboard.writeText($("shareLink").value);$("copyShareLink").textContent="Link copied";}
+ catch{$("shareLink").select();$("copyShareLink").textContent="Link selected; copy it manually";}
 });
 if(token){$("login").classList.add("hidden");$("app").classList.remove("hidden");load();}
 })();
