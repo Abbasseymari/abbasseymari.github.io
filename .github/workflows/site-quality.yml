@@ -20,7 +20,7 @@ jobs:
       - name: Validate document structure and local assets
         run: node scripts/check-site.mjs
       - name: Check shared and existing JavaScript syntax
-        run: node --check assets/js/site-ui.js && node --check assets/js/video-library.js && node --check assets/js/video-data.js
+        run: node --check assets/js/site-ui.js && node --check assets/js/site-stats.js && node --check assets/js/video-library.js && node --check assets/js/video-data.js && node --check cloudflare/visitor-counter/worker.js
       - name: Run Cloudflare Worker unit tests
         run: cd cloudflare/assessment-worker && npm test
   browser-tests:
