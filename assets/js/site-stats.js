@@ -51,7 +51,7 @@
   const sendEvent = (type) => {
     const payload = {
       type, path: window.location.pathname, session_id: sessionId, event_id: eventId,
-      referrer: type === "view" ? document.referrer : "",
+      referrer: type === "view" && document.referrer && !new URL(document.referrer).hostname.endsWith("seymari.ir") ? document.referrer : "",
       duration_ms: Math.round(activeMs)
     };
     return fetch(`${API}/track`, {
