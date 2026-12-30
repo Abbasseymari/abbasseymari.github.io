@@ -37,13 +37,23 @@ async function hashVisitor(ip,ua,date) {
   return Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join("");
 }
 async function ensureSchema(db) {
-  if(!schemaReady) schemaReady=db.prepare(`CREATE TABLE IF NOT EXISTS visit_events (
-    event_id TEXT PRIMARY KEY, session_id TEXT NOT NULL, event_type TEXT NOT NULL,
-    page_path TEXT NOT NULL, referrer_host TEXT, country TEXT, device TEXT, browser TEXT,
-    duration_ms INTEGER NOT NULL DEFAULT 0, started_at TEXT NOT NULL, updated_at TEXT NOT NULL
-  )`).run().then(()=>db.prepare("CREATE INDEX IF NOT EXISTS idx_visit_events_started ON visit_events(started_at)").run())
-    .then(()=>db.prepare("CREATE INDEX IF NOT EXISTS idx_visit_events_session ON visit_events(session_id, started_at)").run())
-    .catch(e=>{schemaReady=null;throw e;});
+  if(!schemaReady) schemaReady=(async()=>{
+    await db.prepare(`CREATE TABLE IF NOT EXISTS visit_events (
+      event_id TEXT PRIMARY KEY, session_id TEXT NOT NULL, event_type TEXT NOT NULL,
+      page_path TEXT NOT NULL, referrer_host TEXT, country TEXT, device TEXT, browser TEXT,
+      duration_ms INTEGER NOT NULL DEFAULT 0, started_at TEXT NOT NULL, updated_at TEXT NOT NULL,
+      os TEXT NOT NULL DEFAULT 'Other', entry_source TEXT NOT NULL DEFAULT 'نامشخص',
+      campaign TEXT NOT NULL DEFAULT ''
+    )`).run();
+    const info=await db.prepare("PRAGMA table_info(visit_events)").all();
+    const columns=new Set((info.results||[]).map(x=>x.name));
+    for(const [name,definition] of [["os","TEXT NOT NULL DEFAULT 'Other'"],["entry_source","TEXT NOT NULL DEFAULT 'نامشخص'"],["campaign","TEXT NOT NULL DEFAULT ''"]]) {
+      if(!columns.has(name)) await db.prepare(`ALTER TABLE visit_events ADD COLUMN ${name} ${definition}`).run();
+    }
+    await db.prepare("CREATE INDEX IF NOT EXISTS idx_visit_events_started ON visit_events(started_at)").run();
+    await db.prepare("CREATE INDEX IF NOT EXISTS idx_visit_events_session ON visit_events(session_id, started_at)").run();
+    await db.prepare("CREATE INDEX IF NOT EXISTS idx_visit_events_test_entry ON visit_events(page_path, started_at)").run();
+  })().catch(e=>{schemaReady=null;throw e;});
   return schemaReady;
 }
 function rangeStart(days) {
@@ -78,10 +88,12 @@ export default {
       await env.DB.prepare(`INSERT INTO page_stats(visit_date,page_path,page_views) VALUES(?,?,1)
         ON CONFLICT(visit_date,page_path) DO UPDATE SET page_views=page_views+1`).bind(date,path).run();
       const info=deviceInfo(ua), country=(request.cf?.country||"XX").slice(0,2);
+      const source=String(body.entry_source||"نامشخص").slice(0,180);
+      const campaign=String(body.campaign||"").slice(0,100);
       await env.DB.prepare(`INSERT OR REPLACE INTO visit_events
-        (event_id,session_id,event_type,page_path,referrer_host,country,device,browser,duration_ms,started_at,updated_at)
-        VALUES(?,?,'pageview',?,?,?,?,?,0,?,?)`)
-        .bind(eventId,session,path,cleanReferrer(body.referrer),country,info.device,info.browser,now,now).run();
+        (event_id,session_id,event_type,page_path,referrer_host,country,device,browser,duration_ms,started_at,updated_at,os,entry_source,campaign)
+        VALUES(?,?,'pageview',?,?,?,?,?,0,?,?,?,?,?)`)
+        .bind(eventId,session,path,cleanReferrer(body.referrer),country,info.device,info.browser,now,now,info.os,source,campaign).run();
     } else {
       const duration=Math.min(7200000,Math.max(0,Number(body.duration_ms)||0));
       await env.DB.prepare(`UPDATE visit_events SET duration_ms=MAX(duration_ms,?), updated_at=?
@@ -105,7 +117,7 @@ export default {
    try {
     await ensureSchema(env.DB);
     const days=Math.min(365,Math.max(1,Number(url.searchParams.get("days"))||30)), from=rangeStart(days);
-    const [daily,pages,countries,referrers,hours,devices,sessions,totals,durations]=await Promise.all([
+    const [daily,pages,countries,referrers,hours,devices,sessions,totals,durations,testEntries,testTotals]=await Promise.all([
      env.DB.prepare(`SELECT visit_date, page_views, unique_visitors FROM daily_stats WHERE visit_date>=? ORDER BY visit_date`).bind(from).all(),
      env.DB.prepare(`SELECT page_path,COUNT(*) AS page_views,ROUND(AVG(duration_ms)/1000,1) AS avg_seconds FROM visit_events WHERE event_type='pageview' AND substr(started_at,1,10)>=? GROUP BY page_path ORDER BY page_views DESC LIMIT 30`).bind(from).all(),
      env.DB.prepare(`SELECT country,COUNT(*) AS visits FROM visit_events WHERE event_type='pageview' AND substr(started_at,1,10)>=? GROUP BY country ORDER BY visits DESC LIMIT 20`).bind(from).all(),
@@ -114,9 +126,11 @@ export default {
      env.DB.prepare(`SELECT device,browser,COUNT(*) AS visits FROM visit_events WHERE event_type='pageview' AND substr(started_at,1,10)>=? GROUP BY device,browser ORDER BY visits DESC`).bind(from).all(),
      env.DB.prepare(`SELECT session_id,MIN(started_at) AS first_seen,MAX(updated_at) AS last_seen,COUNT(*) AS page_count,ROUND(SUM(duration_ms)/1000,1) AS duration_seconds,GROUP_CONCAT(page_path,' → ') AS path FROM visit_events WHERE event_type='pageview' AND substr(started_at,1,10)>=? GROUP BY session_id ORDER BY first_seen DESC LIMIT 100`).bind(from).all(),
      env.DB.prepare(`SELECT COUNT(*) AS page_views,COUNT(DISTINCT session_id) AS sessions FROM visit_events WHERE event_type='pageview' AND substr(started_at,1,10)>=?`).bind(from).first(),
-     env.DB.prepare(`SELECT ROUND(AVG(duration_ms)/1000,1) AS avg_seconds,ROUND(SUM(duration_ms)/1000,1) AS total_seconds FROM visit_events WHERE event_type='pageview' AND substr(started_at,1,10)>=?`).bind(from).first()
+     env.DB.prepare(`SELECT ROUND(AVG(duration_ms)/1000,1) AS avg_seconds,ROUND(SUM(duration_ms)/1000,1) AS total_seconds FROM visit_events WHERE event_type='pageview' AND substr(started_at,1,10)>=?`).bind(from).first(),
+     env.DB.prepare(`SELECT page_path,entry_source,COALESCE(NULLIF(campaign,''),'—') AS campaign,country,os,device,browser,started_at,referrer_host FROM visit_events WHERE event_type='pageview' AND page_path LIKE '/tests/%' AND substr(started_at,1,10)>=? ORDER BY started_at DESC LIMIT 200`).bind(from).all(),
+     env.DB.prepare(`SELECT page_path,COUNT(*) AS visits FROM visit_events WHERE event_type='pageview' AND page_path LIKE '/tests/%' AND substr(started_at,1,10)>=? GROUP BY page_path ORDER BY visits DESC`).bind(from).all()
     ]);
-    return json({success:true,period_days:days,from,totals,durations,daily:daily.results,pages:pages.results,countries:countries.results,referrers:referrers.results,hours:hours.results,devices:devices.results,sessions:sessions.results},200,origin);
+    return json({success:true,period_days:days,from,totals,durations,daily:daily.results,pages:pages.results,countries:countries.results,referrers:referrers.results,hours:hours.results,devices:devices.results,sessions:sessions.results,test_entries:testEntries.results,test_totals:testTotals.results},200,origin);
    } catch(e) { console.error("Stats error",e); return json({error:"Could not retrieve statistics"},500,origin); }
   }
   return json({service:"Seymari Visitor Counter",status:"running",endpoints:["/health","/track","/public-stats","/stats"]},200,origin);
