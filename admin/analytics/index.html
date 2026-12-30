@@ -46,24 +46,35 @@ button,select,input{font:inherit}.wrap{max-width:1240px;margin:auto;padding:30px
 </section>
 <section class="section two">
 <div class="card">
-<h2>ورود به پرسشنامه‌ها</h2>
-<p class="muted" style="font-size:12px;margin:-5px 0 13px">بازدیدهایی که مستقیماً به یکی از صفحات آزمون وارد شده‌اند؛ همراه با کشور، سیستم‌عامل، دستگاه، مرورگر و زمان ورود.</p>
-<div id="testRanks" class="list"></div>
+<h2>عملکرد لینک‌های اختصاصی</h2>
+<p class="muted" style="font-size:12px;margin:-5px 0 13px">هر لینکی که از این بخش می‌سازید شناسه مستقل دارد؛ بنابراین می‌توانید بفهمید دقیقاً کدام استوری، بیو، پست یا کانال باعث ورود به پرسشنامه شده است.</p>
+<div id="campaignRanks" class="list"></div>
 </div>
 <div class="card">
-<h2>ساخت لینک رهگیری آزمون</h2>
-<p class="muted" style="font-size:12px;margin:-5px 0 12px">برای اینکه ورود از لینک‌های منتشرشده در شبکه‌های اجتماعی دقیقاً مشخص شود، از این لینک‌ها برای اشتراک‌گذاری استفاده کنید.</p>
-<select id="shareTest" style="width:100%;margin-bottom:9px">
+<h2>ساخت لینک اختصاصی رهگیری</h2>
+<p class="muted" style="font-size:12px;margin:-5px 0 12px">برای هر محل انتشار، یک لینک جدا بسازید و همان لینک را منتشر کنید. لینک مستقیماً صفحه آزمون را باز می‌کند.</p>
+<label for="shareTest">پرسشنامه مقصد</label>
+<select id="shareTest" style="width:100%;margin:4px 0 10px">
 <option value="/tests/depression/">آزمون افسردگی</option><option value="/tests/bai/">آزمون اضطراب بک</option><option value="/tests/scl90/">آزمون SCL-90-R</option><option value="/tests/mbti/">آزمون شخصیت MBTI</option><option value="/tests/perfectionism/">آزمون کمال‌گرایی</option><option value="/tests/character/">آزمون منش</option><option value="/tests/attachment/">آزمون سبک دلبستگی</option><option value="/tests/values/">آزمون ارزش‌ها</option>
 </select>
-<select id="shareSource" style="width:100%;margin-bottom:9px"><option value="instagram">اینستاگرام</option><option value="telegram">تلگرام</option><option value="whatsapp">واتساپ</option><option value="bale">بله</option><option value="rubika">روبیکا</option><option value="divar">دیوار</option><option value="other">سایر</option></select>
-<button id="makeShareLink" class="btn primary" style="width:100%">ساخت لینک قابل رهگیری</button>
-<div id="shareLinkBox" class="hidden" style="margin-top:12px"><input id="shareLink" readonly style="width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;direction:ltr;text-align:left"><button id="copyShareLink" class="btn" style="width:100%;margin-top:8px">کپی لینک</button></div>
+<label for="shareSource">پلتفرم انتشار</label>
+<select id="shareSource" style="width:100%;margin:4px 0 10px"><option value="instagram">اینستاگرام</option><option value="telegram">تلگرام</option><option value="whatsapp">واتساپ</option><option value="bale">بله</option><option value="rubika">روبیکا</option><option value="divar">دیوار</option><option value="other">سایر</option></select>
+<label for="shareMedium">محل انتشار</label>
+<select id="shareMedium" style="width:100%;margin:4px 0 10px"><option value="story">استوری</option><option value="bio">بیو</option><option value="post">پست</option><option value="channel">کانال</option><option value="direct">پیام مستقیم</option><option value="ad">تبلیغ</option><option value="other">سایر</option></select>
+<label for="campaignName">نام قابل تشخیص این لینک</label>
+<input id="campaignName" maxlength="100" placeholder="مثلاً استوری افسردگی ۳۰ آذر" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;margin:4px 0 12px">
+<button id="makeShareLink" class="btn primary" style="width:100%">ساخت لینک اختصاصی</button>
+<div id="shareLinkBox" class="hidden" style="margin-top:12px"><p class="muted" style="font-size:11px">این لینک را بدون تغییر در همان محل انتشار قرار دهید:</p><input id="shareLink" readonly style="width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;direction:ltr;text-align:left"><button id="copyShareLink" class="btn" style="width:100%;margin-top:8px">کپی لینک</button><div id="linkMeta" class="muted" style="font-size:11px;margin-top:6px"></div></div>
 </div>
 </section>
 <section class="section card">
-<h2>جزئیات ورود به آزمون‌ها</h2>
-<div class="tablewrap"><table><thead><tr><th>تاریخ و ساعت</th><th>پرسشنامه</th><th>منبع ورود</th><th>کشور</th><th>سیستم‌عامل</th><th>دستگاه / مرورگر</th></tr></thead><tbody id="testEntriesTable"></tbody></table></div>
+<h2>خلاصه عملکرد هر لینک</h2>
+<div class="tablewrap"><table><thead><tr><th>نام لینک / شناسه</th><th>پرسشنامه</th><th>پلتفرم</th><th>محل انتشار</th><th>ورودها</th><th>نشست یکتا</th><th>کشورها</th></tr></thead><tbody id="campaignTable"></tbody></table></div>
+</section>
+<section class="section card">
+<h2>جزئیات ورود از لینک‌های اختصاصی</h2>
+<p class="muted" style="font-size:12px;margin:-5px 0 12px">هر ردیف یعنی صفحه آزمون با یک لینک رهگیری اختصاصی باز شده است. زمان بر اساس تهران و کشور بر اساس تخمین شبکه ثبت می‌شود.</p>
+<div class="tablewrap"><table><thead><tr><th>تاریخ و ساعت تهران</th><th>نام کمپین</th><th>پرسشنامه</th><th>کشور</th><th>سیستم‌عامل</th><th>دستگاه / مرورگر</th><th>زمان فعال</th></tr></thead><tbody id="campaignEntriesTable"></tbody></table></div>
 </section>
 <section class="section card"><h2>آخرین نشست‌های بازدید</h2><div class="tablewrap"><table><thead><tr><th>زمان شروع</th><th>تعداد صفحات</th><th>مدت فعال</th><th>مسیر مشاهده‌شده</th></tr></thead><tbody id="sessionsTable"></tbody></table></div></section>
 <footer class="status">اطلاعات کشور بر اساس تخمین شبکه و مدت حضور بر اساس فعالیت قابل مشاهده مرورگر محاسبه می‌شود. IP خام در این گزارش ذخیره یا نمایش داده نمی‌شود.</footer>
@@ -94,8 +105,12 @@ async function load(){
   rank("sources",d.referrers||[],x=>x.source,"visits");
   rank("devices",d.devices||[],x=>x.device+" / "+x.browser,"visits");
   const testNames={"/tests/depression/":"آزمون افسردگی","/tests/bai/":"آزمون اضطراب بک","/tests/scl90/":"آزمون SCL-90-R","/tests/mbti/":"آزمون شخصیت MBTI","/tests/perfectionism/":"آزمون کمال‌گرایی","/tests/character/":"آزمون منش","/tests/attachment/":"آزمون سبک دلبستگی","/tests/values/":"آزمون ارزش‌ها"};
-  rank("testRanks",d.test_totals||[],x=>testNames[x.page_path]||x.page_path,"visits");
-  $("testEntriesTable").innerHTML=(d.test_entries||[]).map(x=>'<tr><td>'+date(x.started_at)+'</td><td>'+esc(testNames[x.page_path]||x.page_path)+'</td><td>'+esc(x.entry_source||"نامشخص")+(x.campaign?' · '+esc(x.campaign):'')+'</td><td>'+esc(x.country||"نامشخص")+'</td><td>'+esc(x.os||"نامشخص")+'</td><td>'+esc(x.device||"—")+' / '+esc(x.browser||"—")+'</td></tr>').join("")||'<tr><td colspan="6" class="muted">هنوز ورود ثبت‌شده‌ای به آزمون‌ها وجود ندارد.</td></tr>';
+  const sourceNames={instagram:"اینستاگرام",telegram:"تلگرام",whatsapp:"واتساپ",bale:"بله",rubika:"روبیکا",divar:"دیوار",other:"سایر"};
+  const mediumNames={story:"استوری",bio:"بیو",post:"پست",channel:"کانال",direct:"پیام مستقیم",ad:"تبلیغ",other:"سایر"};
+  const campaignRows=d.campaign_totals||[];
+  rank("campaignRanks",campaignRows,x=>(x.utm_campaign||x.campaign_id)+" · "+(sourceNames[x.utm_source]||x.utm_source)+" / "+(mediumNames[x.utm_medium]||x.utm_medium),"entries");
+  $("campaignTable").innerHTML=campaignRows.map(x=>'<tr><td>'+esc(x.utm_campaign||x.campaign_id)+'<br><small class="muted">'+esc(x.campaign_id)+'</small></td><td>'+esc(testNames[x.page_path]||x.page_path)+'</td><td>'+esc(sourceNames[x.utm_source]||x.utm_source)+'</td><td>'+esc(mediumNames[x.utm_medium]||x.utm_medium)+'</td><td>'+fmt(x.entries)+'</td><td>'+fmt(x.unique_sessions)+'</td><td>'+fmt(x.country_count)+'</td></tr>').join("")||'<tr><td colspan="7" class="muted">هنوز ورودی از لینک اختصاصی ثبت نشده است. پس از انتشار لینک و اولین ورود، آمار اینجا نمایش داده می‌شود.</td></tr>';
+  $("campaignEntriesTable").innerHTML=(d.campaign_entries||[]).map(x=>'<tr><td>'+date(x.started_at)+'</td><td>'+esc(x.utm_campaign||x.campaign_id)+'</td><td>'+esc(testNames[x.page_path]||x.page_path)+'</td><td>'+esc(x.country||"نامشخص")+'</td><td>'+esc(x.os||"نامشخص")+'</td><td>'+esc(x.device||"—")+' / '+esc(x.browser||"—")+'</td><td>'+dur(x.duration_seconds)+'</td></tr>').join("")||'<tr><td colspan="7" class="muted">هنوز ورودی از لینک اختصاصی ثبت نشده است.</td></tr>';
   $("sessionsTable").innerHTML=(d.sessions||[]).map(x=>'<tr><td>'+date(x.first_seen)+'</td><td>'+fmt(x.page_count)+'</td><td>'+dur(x.duration_seconds)+'</td><td class="path" title="'+esc(x.path)+'">'+esc(x.path)+'</td></tr>').join("")||'<tr><td colspan="4" class="muted">هنوز نشستی ثبت نشده است.</td></tr>';
   $("status").textContent="گزارش به‌روز شد؛ بازه "+fmt(d.period_days)+" روز اخیر.";
  }catch(e){$("status").textContent=e.message;if(e.message.includes("رمز مدیریت")){sessionStorage.removeItem("seymari_admin_token");token="";$("app").classList.add("hidden");$("login").classList.remove("hidden");$("loginError").textContent=e.message;}}
@@ -106,8 +121,20 @@ $("loginForm").addEventListener("submit",e=>{e.preventDefault();$("loginError").
 $("refresh").addEventListener("click",load);$("days").addEventListener("change",load);
 $("logout").addEventListener("click",()=>{sessionStorage.removeItem("seymari_admin_token");token="";$("app").classList.add("hidden");$("login").classList.remove("hidden");$("token").value="";});
 $("makeShareLink").addEventListener("click",()=>{
- const path=$("shareTest").value,source=$("shareSource").value;
- $("shareLink").value=location.origin+path+"?utm_source="+encodeURIComponent(source);
+ const path=$("shareTest").value,source=$("shareSource").value,medium=$("shareMedium").value;
+ const name=$("campaignName").value.trim();
+ if(!name){$("campaignName").focus();$("linkMeta").textContent="ابتدا یک نام برای تشخیص این لینک وارد کنید.";return;}
+ const slug=name.toLowerCase().normalize("NFKD").replace(/[^a-z0-9\\u0600-\\u06FF]+/g,"-").replace(/^-+|-+$/g,"").slice(0,48)||"campaign";
+ const unique=Date.now().toString(36);
+ const campaignId=(slug+"-"+unique).slice(0,90);
+ const url=new URL(path,location.origin);
+ url.searchParams.set("utm_source",source);
+ url.searchParams.set("utm_medium",medium);
+ url.searchParams.set("utm_campaign",name);
+ url.searchParams.set("utm_id",campaignId);
+ $("shareLink").value=url.toString();
+ $("linkMeta").textContent="شناسه مستقل: "+campaignId+" | هر محل انتشار را با لینک جداگانه بسازید.";
+ $("copyShareLink").textContent="کپی لینک";
  $("shareLinkBox").classList.remove("hidden");
 });
 $("copyShareLink").addEventListener("click",async()=>{
