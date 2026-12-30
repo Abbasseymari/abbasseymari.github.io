@@ -14,6 +14,11 @@ function tehranDate(date=new Date()) {
   const v = n => p.find(x=>x.type===n)?.value;
   return v("year")+"-"+v("month")+"-"+v("day");
 }
+function tehranTimestamp(date=new Date()) {
+  const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tehran",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(date);
+  const v=n=>parts.find(x=>x.type===n)?.value;
+  return `${v("year")}-${v("month")}-${v("day")}T${v("hour")}:${v("minute")}:${v("second")}+03:30`;
+}
 function safePath(v) {
   if(typeof v!=="string") return "/";
   try { return new URL(v,"https://seymari.ir").pathname.slice(0,500)||"/"; } catch { return "/"; }
@@ -62,7 +67,7 @@ export default {
     const session=String(body.session_id||"").slice(0,80), eventId=String(body.event_id||"").slice(0,80);
     if(!/^[a-zA-Z0-9_-]{12,80}$/.test(session)||!/^[a-zA-Z0-9_-]{12,80}$/.test(eventId)) return json({error:"Invalid session or event identifier"},400,origin);
     await ensureSchema(env.DB);
-    const now=new Date().toISOString(), date=tehranDate();
+    const now=tehranTimestamp(), date=tehranDate();
     if(type==="view") {
       const ip=request.headers.get("CF-Connecting-IP")||"";
       const visitorHash=await hashVisitor(ip,ua,date);
