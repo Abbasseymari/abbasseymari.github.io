@@ -51,13 +51,25 @@
   const sendEvent = (type) => {
     let referrer = "";
     let entrySource = "ورود مستقیم یا لینک بدون معرف";
-    let campaign = "";
+    let attribution = {};
+    let isCampaignEntry = false;
     if (type === "view") {
       try {
         const current = new URL(window.location.href);
+        const params = current.searchParams;
+        const source = params.get("utm_source") || "";
+        const medium = params.get("utm_medium") || "";
+        const campaign = params.get("utm_campaign") || "";
+        const campaignId = params.get("utm_id") || "";
+        isCampaignEntry = Boolean(source && campaignId);
+        if (isCampaignEntry) {
+          attribution = { source, medium, campaign, campaignId };
+          sessionStorage.setItem("seymari_campaign_attribution", JSON.stringify(attribution));
+        } else {
+          try { attribution = JSON.parse(sessionStorage.getItem("seymari_campaign_attribution") || "{}"); } catch {}
+        }
         const ref = document.referrer ? new URL(document.referrer) : null;
-        campaign = current.searchParams.get("utm_source") || current.searchParams.get("src") || "";
-        if (campaign) entrySource = "لینک اشتراکی: " + campaign;
+        if (attribution.source) entrySource = "لینک کمپین: " + attribution.source;
         else if (ref && ref.hostname.toLowerCase().replace(/^www\\./, "") !== "seymari.ir") {
           referrer = ref.href;
           entrySource = ref.hostname.toLowerCase().replace(/^www\\./, "");
@@ -66,7 +78,10 @@
     }
     const payload = {
       type, path: window.location.pathname, session_id: sessionId, event_id: eventId,
-      referrer, entry_source: entrySource, campaign,
+      referrer, entry_source: entrySource,
+      utm_source: attribution.source || "", utm_medium: attribution.medium || "",
+      utm_campaign: attribution.campaign || "", campaign_id: attribution.campaignId || "",
+      is_campaign_entry: isCampaignEntry,
       duration_ms: Math.round(activeMs)
     };
     return fetch(`${API}/track`, {
