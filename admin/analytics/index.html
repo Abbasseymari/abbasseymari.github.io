@@ -72,6 +72,10 @@ button,select,input{font:inherit}.wrap{max-width:1240px;margin:auto;padding:30px
 <div class="tablewrap"><table><thead><tr><th>نام لینک / شناسه</th><th>پرسشنامه</th><th>پلتفرم</th><th>محل انتشار</th><th>ورودها</th><th>نشست یکتا</th><th>کشورها</th></tr></thead><tbody id="campaignTable"></tbody></table></div>
 </section>
 <section class="section card">
+<h2>توزیع کشور و دستگاه به تفکیک لینک</h2>
+<div class="tablewrap"><table><thead><tr><th>نام لینک / شناسه</th><th>کشور</th><th>سیستم‌عامل</th><th>دستگاه / مرورگر</th><th>ورودها</th><th>نشست یکتا</th></tr></thead><tbody id="campaignBreakdownTable"></tbody></table></div>
+</section>
+<section class="section card">
 <h2>جزئیات ورود از لینک‌های اختصاصی</h2>
 <p class="muted" style="font-size:12px;margin:-5px 0 12px">هر ردیف یعنی صفحه آزمون با یک لینک رهگیری اختصاصی باز شده است. زمان بر اساس تهران و کشور بر اساس تخمین شبکه ثبت می‌شود.</p>
 <div class="tablewrap"><table><thead><tr><th>تاریخ و ساعت تهران</th><th>نام کمپین</th><th>پرسشنامه</th><th>کشور</th><th>سیستم‌عامل</th><th>دستگاه / مرورگر</th><th>زمان فعال</th></tr></thead><tbody id="campaignEntriesTable"></tbody></table></div>
@@ -111,6 +115,7 @@ async function load(){
   rank("campaignRanks",campaignRows,x=>(x.utm_campaign||x.campaign_id)+" · "+(sourceNames[x.utm_source]||x.utm_source)+" / "+(mediumNames[x.utm_medium]||x.utm_medium),"entries");
   $("campaignTable").innerHTML=campaignRows.map(x=>'<tr><td>'+esc(x.utm_campaign||x.campaign_id)+'<br><small class="muted">'+esc(x.campaign_id)+'</small></td><td>'+esc(testNames[x.page_path]||x.page_path)+'</td><td>'+esc(sourceNames[x.utm_source]||x.utm_source)+'</td><td>'+esc(mediumNames[x.utm_medium]||x.utm_medium)+'</td><td>'+fmt(x.entries)+'</td><td>'+fmt(x.unique_sessions)+'</td><td>'+fmt(x.country_count)+'</td></tr>').join("")||'<tr><td colspan="7" class="muted">هنوز ورودی از لینک اختصاصی ثبت نشده است. پس از انتشار لینک و اولین ورود، آمار اینجا نمایش داده می‌شود.</td></tr>';
   $("campaignEntriesTable").innerHTML=(d.campaign_entries||[]).map(x=>'<tr><td>'+date(x.started_at)+'</td><td>'+esc(x.utm_campaign||x.campaign_id)+'</td><td>'+esc(testNames[x.page_path]||x.page_path)+'</td><td>'+esc(x.country||"نامشخص")+'</td><td>'+esc(x.os||"نامشخص")+'</td><td>'+esc(x.device||"—")+' / '+esc(x.browser||"—")+'</td><td>'+dur(x.duration_seconds)+'</td></tr>').join("")||'<tr><td colspan="7" class="muted">هنوز ورودی از لینک اختصاصی ثبت نشده است.</td></tr>';
+  $("campaignBreakdownTable").innerHTML=(d.campaign_breakdown||[]).map(x=>{const camp=campaignRows.find(y=>y.campaign_id===x.campaign_id);return '<tr><td>'+esc(camp?.utm_campaign||x.campaign_id)+'<br><small class="muted">'+esc(x.campaign_id)+'</small></td><td>'+esc(x.country||"نامشخص")+'</td><td>'+esc(x.os||"نامشخص")+'</td><td>'+esc(x.device||"—")+' / '+esc(x.browser||"—")+'</td><td>'+fmt(x.entries)+'</td><td>'+fmt(x.unique_sessions)+'</td></tr>'}).join("")||'<tr><td colspan="6" class="muted">هنوز ورودی از لینک اختصاصی ثبت نشده است.</td></tr>';
   $("sessionsTable").innerHTML=(d.sessions||[]).map(x=>'<tr><td>'+date(x.first_seen)+'</td><td>'+fmt(x.page_count)+'</td><td>'+dur(x.duration_seconds)+'</td><td class="path" title="'+esc(x.path)+'">'+esc(x.path)+'</td></tr>').join("")||'<tr><td colspan="4" class="muted">هنوز نشستی ثبت نشده است.</td></tr>';
   $("status").textContent="گزارش به‌روز شد؛ بازه "+fmt(d.period_days)+" روز اخیر.";
  }catch(e){$("status").textContent=e.message;if(e.message.includes("رمز مدیریت")){sessionStorage.removeItem("seymari_admin_token");token="";$("app").classList.add("hidden");$("login").classList.remove("hidden");$("loginError").textContent=e.message;}}
