@@ -65,7 +65,7 @@ async function load(){
   chart("dailyChart",d.daily||[],x=>x.visit_date.slice(5), "page_views");
   chart("hourChart",d.hours||[],x=>x.hour+":۰۰","visits");
   rank("pages",d.pages||[],x=>x.page_path,"page_views");
-  rank("countries",d.countries||[],x=>x.country==="XX"?"نامشخص":x.country,"visits");
+  const regionNames=new Intl.DisplayNames(["fa"],{type:"region"});\n  rank("countries",d.countries||[],x=>{try{return x.country==="XX"?"نامشخص":regionNames.of(x.country)||x.country}catch{return x.country}},"visits");
   rank("sources",d.referrers||[],x=>x.source,"visits");
   rank("devices",d.devices||[],x=>x.device+" / "+x.browser,"visits");
   $("sessionsTable").innerHTML=(d.sessions||[]).map(x=>'<tr><td>'+date(x.first_seen)+'</td><td>'+fmt(x.page_count)+'</td><td>'+dur(x.duration_seconds)+'</td><td class="path" title="'+esc(x.path)+'">'+esc(x.path)+'</td></tr>').join("")||'<tr><td colspan="4" class="muted">هنوز نشستی ثبت نشده است.</td></tr>';
