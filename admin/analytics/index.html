@@ -44,6 +44,27 @@ button,select,input{font:inherit}.wrap{max-width:1240px;margin:auto;padding:30px
 <div class="card"><h2>منابع ورود</h2><div id="sources" class="list"></div></div>
 <div class="card"><h2>دستگاه و مرورگر</h2><div id="devices" class="list"></div></div>
 </section>
+<section class="section two">
+<div class="card">
+<h2>ورود به پرسشنامه‌ها</h2>
+<p class="muted" style="font-size:12px;margin:-5px 0 13px">بازدیدهایی که مستقیماً به یکی از صفحات آزمون وارد شده‌اند؛ همراه با کشور، سیستم‌عامل، دستگاه، مرورگر و زمان ورود.</p>
+<div id="testRanks" class="list"></div>
+</div>
+<div class="card">
+<h2>ساخت لینک رهگیری آزمون</h2>
+<p class="muted" style="font-size:12px;margin:-5px 0 12px">برای اینکه ورود از لینک‌های منتشرشده در شبکه‌های اجتماعی دقیقاً مشخص شود، از این لینک‌ها برای اشتراک‌گذاری استفاده کنید.</p>
+<select id="shareTest" style="width:100%;margin-bottom:9px">
+<option value="/tests/depression/">آزمون افسردگی</option><option value="/tests/bai/">آزمون اضطراب بک</option><option value="/tests/scl90/">آزمون SCL-90-R</option><option value="/tests/mbti/">آزمون شخصیت MBTI</option><option value="/tests/perfectionism/">آزمون کمال‌گرایی</option><option value="/tests/character/">آزمون منش</option><option value="/tests/attachment/">آزمون سبک دلبستگی</option><option value="/tests/values/">آزمون ارزش‌ها</option>
+</select>
+<select id="shareSource" style="width:100%;margin-bottom:9px"><option value="instagram">اینستاگرام</option><option value="telegram">تلگرام</option><option value="whatsapp">واتساپ</option><option value="bale">بله</option><option value="rubika">روبیکا</option><option value="divar">دیوار</option><option value="other">سایر</option></select>
+<button id="makeShareLink" class="btn primary" style="width:100%">ساخت لینک قابل رهگیری</button>
+<div id="shareLinkBox" class="hidden" style="margin-top:12px"><input id="shareLink" readonly style="width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;direction:ltr;text-align:left"><button id="copyShareLink" class="btn" style="width:100%;margin-top:8px">کپی لینک</button></div>
+</div>
+</section>
+<section class="section card">
+<h2>جزئیات ورود به آزمون‌ها</h2>
+<div class="tablewrap"><table><thead><tr><th>تاریخ و ساعت</th><th>پرسشنامه</th><th>منبع ورود</th><th>کشور</th><th>سیستم‌عامل</th><th>دستگاه / مرورگر</th></tr></thead><tbody id="testEntriesTable"></tbody></table></div>
+</section>
 <section class="section card"><h2>آخرین نشست‌های بازدید</h2><div class="tablewrap"><table><thead><tr><th>زمان شروع</th><th>تعداد صفحات</th><th>مدت فعال</th><th>مسیر مشاهده‌شده</th></tr></thead><tbody id="sessionsTable"></tbody></table></div></section>
 <footer class="status">اطلاعات کشور بر اساس تخمین شبکه و مدت حضور بر اساس فعالیت قابل مشاهده مرورگر محاسبه می‌شود. IP خام در این گزارش ذخیره یا نمایش داده نمی‌شود.</footer>
 </main>
@@ -72,6 +93,9 @@ async function load(){
   rank("countries",d.countries||[],x=>{try{return x.country==="XX"?"نامشخص":regionNames.of(x.country)||x.country}catch{return x.country}},"visits");
   rank("sources",d.referrers||[],x=>x.source,"visits");
   rank("devices",d.devices||[],x=>x.device+" / "+x.browser,"visits");
+  const testNames={"/tests/depression/":"آزمون افسردگی","/tests/bai/":"آزمون اضطراب بک","/tests/scl90/":"آزمون SCL-90-R","/tests/mbti/":"آزمون شخصیت MBTI","/tests/perfectionism/":"آزمون کمال‌گرایی","/tests/character/":"آزمون منش","/tests/attachment/":"آزمون سبک دلبستگی","/tests/values/":"آزمون ارزش‌ها"};
+  rank("testRanks",d.test_totals||[],x=>testNames[x.page_path]||x.page_path,"visits");
+  $("testEntriesTable").innerHTML=(d.test_entries||[]).map(x=>'<tr><td>'+date(x.started_at)+'</td><td>'+esc(testNames[x.page_path]||x.page_path)+'</td><td>'+esc(x.entry_source||"نامشخص")+(x.campaign?' · '+esc(x.campaign):'')+'</td><td>'+esc(x.country||"نامشخص")+'</td><td>'+esc(x.os||"نامشخص")+'</td><td>'+esc(x.device||"—")+' / '+esc(x.browser||"—")+'</td></tr>').join("")||'<tr><td colspan="6" class="muted">هنوز ورود ثبت‌شده‌ای به آزمون‌ها وجود ندارد.</td></tr>';
   $("sessionsTable").innerHTML=(d.sessions||[]).map(x=>'<tr><td>'+date(x.first_seen)+'</td><td>'+fmt(x.page_count)+'</td><td>'+dur(x.duration_seconds)+'</td><td class="path" title="'+esc(x.path)+'">'+esc(x.path)+'</td></tr>').join("")||'<tr><td colspan="4" class="muted">هنوز نشستی ثبت نشده است.</td></tr>';
   $("status").textContent="گزارش به‌روز شد؛ بازه "+fmt(d.period_days)+" روز اخیر.";
  }catch(e){$("status").textContent=e.message;if(e.message.includes("رمز مدیریت")){sessionStorage.removeItem("seymari_admin_token");token="";$("app").classList.add("hidden");$("login").classList.remove("hidden");$("loginError").textContent=e.message;}}
@@ -81,6 +105,15 @@ function enter(t){token=t;sessionStorage.setItem("seymari_admin_token",t);$("log
 $("loginForm").addEventListener("submit",e=>{e.preventDefault();$("loginError").textContent="";enter($("token").value.trim());});
 $("refresh").addEventListener("click",load);$("days").addEventListener("change",load);
 $("logout").addEventListener("click",()=>{sessionStorage.removeItem("seymari_admin_token");token="";$("app").classList.add("hidden");$("login").classList.remove("hidden");$("token").value="";});
+$("makeShareLink").addEventListener("click",()=>{
+ const path=$("shareTest").value,source=$("shareSource").value;
+ $("shareLink").value=location.origin+path+"?utm_source="+encodeURIComponent(source);
+ $("shareLinkBox").classList.remove("hidden");
+});
+$("copyShareLink").addEventListener("click",async()=>{
+ try{$("shareLink").select();await navigator.clipboard.writeText($("shareLink").value);$("copyShareLink").textContent="لینک کپی شد";}
+ catch{$("shareLink").select();$("copyShareLink").textContent="لینک انتخاب شد؛ کپی کنید";}
+});
 if(token){$("login").classList.add("hidden");$("app").classList.remove("hidden");load();}
 })();
 </script>
