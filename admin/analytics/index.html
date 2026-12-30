@@ -124,9 +124,8 @@ $("makeShareLink").addEventListener("click",()=>{
  const path=$("shareTest").value,source=$("shareSource").value,medium=$("shareMedium").value;
  const name=$("campaignName").value.trim();
  if(!name){$("campaignName").focus();$("linkMeta").textContent="ابتدا یک نام برای تشخیص این لینک وارد کنید.";return;}
- const slug=name.toLowerCase().normalize("NFKD").replace(/[^a-z0-9\\u0600-\\u06FF]+/g,"-").replace(/^-+|-+$/g,"").slice(0,48)||"campaign";
- const unique=Date.now().toString(36);
- const campaignId=(slug+"-"+unique).slice(0,90);
+ const unique=Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,7);
+ const campaignId=("cmp-"+unique).slice(0,90);
  const url=new URL(path,location.origin);
  url.searchParams.set("utm_source",source);
  url.searchParams.set("utm_medium",medium);
