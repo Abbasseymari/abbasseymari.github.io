@@ -126,7 +126,7 @@ export default {
    try {
     await ensureSchema(env.DB);
     const days=Math.min(365,Math.max(1,Number(url.searchParams.get("days"))||30)), from=rangeStart(days);
-    const [daily,pages,countries,referrers,hours,devices,sessions,totals,durations,campaignEntries,campaignTotals]=await Promise.all([
+    const [daily,pages,countries,referrers,hours,devices,sessions,totals,durations,campaignEntries,campaignTotals,campaignBreakdown]=await Promise.all([
      env.DB.prepare(`SELECT visit_date, page_views, unique_visitors FROM daily_stats WHERE visit_date>=? ORDER BY visit_date`).bind(from).all(),
      env.DB.prepare(`SELECT page_path,COUNT(*) AS page_views,ROUND(AVG(duration_ms)/1000,1) AS avg_seconds FROM visit_events WHERE event_type='pageview' AND substr(started_at,1,10)>=? GROUP BY page_path ORDER BY page_views DESC LIMIT 30`).bind(from).all(),
      env.DB.prepare(`SELECT country,COUNT(*) AS visits FROM visit_events WHERE event_type='pageview' AND substr(started_at,1,10)>=? GROUP BY country ORDER BY visits DESC LIMIT 20`).bind(from).all(),
@@ -137,9 +137,10 @@ export default {
      env.DB.prepare(`SELECT COUNT(*) AS page_views,COUNT(DISTINCT session_id) AS sessions FROM visit_events WHERE event_type='pageview' AND substr(started_at,1,10)>=?`).bind(from).first(),
      env.DB.prepare(`SELECT ROUND(AVG(duration_ms)/1000,1) AS avg_seconds,ROUND(SUM(duration_ms)/1000,1) AS total_seconds FROM visit_events WHERE event_type='pageview' AND substr(started_at,1,10)>=?`).bind(from).first(),
      env.DB.prepare(`SELECT page_path,utm_source,utm_medium,utm_campaign,campaign_id,country,os,device,browser,started_at,session_id,ROUND(duration_ms/1000,1) AS duration_seconds FROM visit_events WHERE event_type='pageview' AND is_campaign_entry=1 AND substr(started_at,1,10)>=? ORDER BY started_at DESC LIMIT 500`).bind(from).all(),
-     env.DB.prepare(`SELECT campaign_id,utm_source,utm_medium,utm_campaign,page_path,COUNT(*) AS entries,COUNT(DISTINCT session_id) AS unique_sessions,COUNT(DISTINCT country) AS country_count FROM visit_events WHERE event_type='pageview' AND is_campaign_entry=1 AND substr(started_at,1,10)>=? GROUP BY campaign_id,utm_source,utm_medium,utm_campaign,page_path ORDER BY entries DESC`).bind(from).all()
+     env.DB.prepare(`SELECT campaign_id,utm_source,utm_medium,utm_campaign,page_path,COUNT(*) AS entries,COUNT(DISTINCT session_id) AS unique_sessions,COUNT(DISTINCT country) AS country_count FROM visit_events WHERE event_type='pageview' AND is_campaign_entry=1 AND substr(started_at,1,10)>=? GROUP BY campaign_id,utm_source,utm_medium,utm_campaign,page_path ORDER BY entries DESC`).bind(from).all(),
+     env.DB.prepare(`SELECT campaign_id,country,os,device,browser,COUNT(*) AS entries,COUNT(DISTINCT session_id) AS unique_sessions FROM visit_events WHERE event_type='pageview' AND is_campaign_entry=1 AND substr(started_at,1,10)>=? GROUP BY campaign_id,country,os,device,browser ORDER BY entries DESC`).bind(from).all()
     ]);
-    return json({success:true,period_days:days,from,totals,durations,daily:daily.results,pages:pages.results,countries:countries.results,referrers:referrers.results,hours:hours.results,devices:devices.results,sessions:sessions.results,campaign_entries:campaignEntries.results,campaign_totals:campaignTotals.results},200,origin);
+    return json({success:true,period_days:days,from,totals,durations,daily:daily.results,pages:pages.results,countries:countries.results,referrers:referrers.results,hours:hours.results,devices:devices.results,sessions:sessions.results,campaign_entries:campaignEntries.results,campaign_totals:campaignTotals.results,campaign_breakdown:campaignBreakdown.results},200,origin);
    } catch(e) { console.error("Stats error",e); return json({error:"Could not retrieve statistics"},500,origin); }
   }
   return json({service:"Seymari Visitor Counter",status:"running",endpoints:["/health","/track","/public-stats","/stats"]},200,origin);
