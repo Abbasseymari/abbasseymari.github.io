@@ -101,7 +101,7 @@ export default {
       const isCampaignEntry=body.is_campaign_entry===true?1:0;
       await env.DB.prepare(`INSERT OR REPLACE INTO visit_events
         (event_id,session_id,event_type,page_path,referrer_host,country,device,browser,duration_ms,started_at,updated_at,os,entry_source,campaign,utm_source,utm_medium,utm_campaign,campaign_id,is_campaign_entry)
-        VALUES(?,?,'pageview',?,?,?,?,?,0,?,?,?,?,?,?,?,?,?)`)
+        VALUES(?,?,'pageview',?,?,?,?,?,0,?,?,?,?,?,?,?,?,?,?)`)
         .bind(eventId,session,path,cleanReferrer(body.referrer),country,info.device,info.browser,now,now,info.os,source,campaign,utmSource,utmMedium,utmCampaign,campaignId,isCampaignEntry).run();
     } else {
       const duration=Math.min(7200000,Math.max(0,Number(body.duration_ms)||0));
