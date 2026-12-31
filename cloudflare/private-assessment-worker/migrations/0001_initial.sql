@@ -1,5 +1,3 @@
-PRAGMA foreign_keys = ON;
-
 CREATE TABLE IF NOT EXISTS clients (
   id TEXT PRIMARY KEY,
   name_ciphertext TEXT NOT NULL,
