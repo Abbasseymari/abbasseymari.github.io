@@ -1,6 +1,6 @@
 import { verifyAdminPassword, randomToken, sha256, encryptJson, decryptJson } from "./crypto.js";
 import { json, fail, nowSeconds, id, corsHeaders, readJson, setCookie, clearCookie, setClientCookie, clearClientCookie, getCookie, createSession, requireAdmin, checkRateLimit } from "./http.js";
-import { getAssessment, listAssessments } from "./assessments/catalog.js";
+import { getAssessment } from "./assessments/catalog.js";
 
 const ADMIN_ORIGIN = "https://seymari.ir";
 const CLIENT_ORIGIN = "https://seymari.ir";
