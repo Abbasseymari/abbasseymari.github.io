@@ -50,6 +50,7 @@ async function adminRoute(request, env, url) {
   if (path === "/api/admin/assessments/import" && method === "POST") {
     const data = await body(request, 180000);
     const assessmentId = String(data.assessmentId || "");
+    if (data.templateOnly === true) return fail("این فایل فقط قالب ساختاری است و قابل واردکردن نیست. متن و گزینه‌های مجاز را جایگزین کنید و پرچم templateOnly را حذف کنید.", 422);
     const version = String(data.version || "");
     const title = typeof data.title === "string" ? data.title.trim() : "";
     const scoringConfig = data.scoringConfig === undefined ? {} : data.scoringConfig;
