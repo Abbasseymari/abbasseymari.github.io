@@ -32,6 +32,8 @@
 - `POST /api/admin/login`
 - `POST /api/admin/logout`
 - `GET /api/admin/me`
+- `GET /api/admin/assessments`
+- `POST /api/admin/assessments/import`
 - `GET|POST /api/admin/clients`
 - `POST /api/admin/clients/:id/delete`
 - `GET|POST /api/admin/links`
