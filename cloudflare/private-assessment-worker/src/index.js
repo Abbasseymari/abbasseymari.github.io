@@ -148,13 +148,15 @@ async function adminRoute(request, env, url) {
     const client = await env.DB.prepare("SELECT id FROM clients WHERE id = ? AND deleted_at IS NULL").bind(clientId).first();
     if (!client) return fail("پرونده مراجع پیدا نشد.", 404);
     const assessment = getAssessment(assessmentId);
-    if (!assessment) return fail("این آزمون هنوز برای اجرای خصوصی فعال نشده است.", 422);
+    if (!assessment) return fail("ماژول نمره‌گذاری این آزمون فعال نیست.", 422);
+    const versionRow = await env.DB.prepare("SELECT id,version,title,content_ciphertext FROM assessment_versions WHERE assessment_id=? AND enabled=1 ORDER BY created_at DESC LIMIT 1").bind(assessmentId).first();
+    if (!versionRow || !getAssessment(assessmentId, versionRow.version)) return fail("محتوای خصوصی این آزمون هنوز وارد سامانه نشده است.", 422);
+    const content = await decryptJson(versionRow.content_ciphertext, env);
+    if (!Array.isArray(content.items) || !content.items.length) return fail("بانک سؤال این آزمون معتبر نیست.", 503);
     const ttl = Math.min(Math.max(Number(data.linkTtlSeconds || env.CLIENT_LINK_DEFAULT_TTL_SECONDS || 259200), 3600), 2592000);
     const attemptTtl = Math.min(Math.max(Number(data.attemptTtlSeconds || env.CLIENT_ATTEMPT_TTL_SECONDS || 3600), 900), 86400);
     const token = randomToken(32), tokenHash = await sha256(token), linkId = id(), now = nowSeconds();
-    const versionId = assessment.id + ":" + assessment.version;
-    await env.DB.prepare("INSERT OR IGNORE INTO assessment_versions (id, assessment_id, version, title, enabled, config_json, created_at) VALUES (?, ?, ?, ?, 1, ?, ?)")
-      .bind(versionId, assessment.id, assessment.version, assessment.title, JSON.stringify({ itemCount: assessment.items.length }), now).run();
+    const versionId = versionRow.id;
     await env.DB.prepare("INSERT INTO assessment_links (id,client_id,assessment_version_id,token_hash,status,created_at,expires_at,attempt_ttl_seconds) VALUES (?,?,?,?,?,?,?,?)")
       .bind(linkId, clientId, versionId, tokenHash, "active", now, now + ttl, attemptTtl).run();
     await audit(env, "link.created", "link", linkId, { assessmentId });
