@@ -22,15 +22,11 @@ npx wrangler d1 migrations apply seymari-private-assessments-db --remote
 
 قبل از ادامه، خروجی باید اجرای موفق migration شماره `0001_initial.sql` را نشان دهد.
 
-## ۲. ساخت Rate Limiting binding
+## ۲. Rate Limiting
 
-در تنظیمات Worker جدید، یک Rate Limiting binding با مشخصات زیر بساز:
+Binding با نام `AUTH_LIMITER` و محدودیت ۸ درخواست در ۶۰ ثانیه از قبل در `wrangler.toml` تعریف شده است. شناسه اختصاصی این سامانه `2026123194` است. این شناسه باید در حساب Cloudflare یکتا باشد؛ اگر قبلاً برای Rate Limiting دیگری استفاده شده، آن را به یک عدد مثبت دیگر تغییر بده.
 
-- Variable name: `AUTH_LIMITER`
-- Limit: ۸ درخواست
-- Period: ۶۰ ثانیه
-
-شناسه Namespace که Cloudflare می‌دهد را در `wrangler.toml` جایگزین `REPLACE_AFTER_CREATING_RATE_LIMIT` کن. این محدودکننده برای تلاش‌های ورود و تولید گزارش هوش مصنوعی استفاده می‌شود.
+نیازی به ساخت Binding جداگانه در داشبورد نیست؛ Wrangler آن را هنگام انتشار از روی تنظیمات می‌سازد.
 
 ## ۳. تولید Secrets
 
