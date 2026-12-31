@@ -47,7 +47,52 @@ async function adminRoute(request, env, url) {
   if (!session) return fail("برای ادامه وارد پنل شوید.", 401);
 
   if (path === "/api/admin/me" && method === "GET") return json({ authenticated: true });
-  if (path === "/api/admin/assessments" && method === "GET") return json({ assessments: listAssessments() });
+  if (path === "/api/admin/assessments/import" && method === "POST") {
+    const data = await body(request, 180000);
+    const assessmentId = String(data.assessmentId || "");
+    const version = String(data.version || "");
+    const title = typeof data.title === "string" ? data.title.trim() : "";
+    const module = getAssessment(assessmentId, version);
+    if (!module) return fail("ماژول نمره‌گذاری این آزمون یا نسخه آن ثبت نشده است.", 422);
+    if (title.length < 3 || title.length > 160 || !Array.isArray(data.items) || data.items.length < 1 || data.items.length > 300) return fail("مشخصات آزمون یا فهرست سؤال‌ها معتبر نیست.", 422);
+    const seen = new Set();
+    for (const item of data.items) {
+      if (!item || typeof item.id !== "string" || !item.id || seen.has(item.id) || typeof item.prompt !== "string" || !item.prompt.trim() || !Array.isArray(item.options) || item.options.length < 2 || item.options.length > 10) return fail("ساختار یکی از سؤال‌ها معتبر نیست.", 422);
+      seen.add(item.id);
+      const keys = new Set();
+      for (const option of item.options) {
+        if (!option || typeof option.key !== "string" || !option.key || keys.has(option.key) || typeof option.label !== "string" || !option.label.trim()) return fail("ساختار گزینه‌های یکی از سؤال‌ها معتبر نیست.", 422);
+        keys.add(option.key);
+      }
+    }
+    if (module.validateDefinition && module.validateDefinition(data.items, data.scoringConfig) !== true) return fail("ساختار سؤال‌ها با ماژول نمره‌گذاری این آزمون سازگار نیست.", 422);
+    const versionId = assessmentId + ":" + version;
+    const existing = await env.DB.prepare("SELECT id FROM assessment_versions WHERE id=?").bind(versionId).first();
+    if (existing) return fail("این نسخه قبلاً ثبت شده است؛ برای تغییر سؤال‌ها نسخه جدید تعریف کنید.", 409);
+    const now = nowSeconds();
+    const content = {
+      description: typeof data.description === "string" ? data.description.slice(0, 1000) : "",
+      instructions: typeof data.instructions === "string" ? data.instructions.slice(0, 2000) : "",
+      items: data.items,
+      scoringConfig: data.scoringConfig ?? {}
+    };
+    const encryptedContent = await encryptJson(content, env);
+    await env.DB.prepare("UPDATE assessment_versions SET enabled=0 WHERE assessment_id=?").bind(assessmentId).run();
+    await env.DB.prepare("INSERT INTO assessment_versions (id,assessment_id,version,title,enabled,config_json,content_ciphertext,created_at) VALUES (?,?,?,?,1,?,?,?)")
+      .bind(versionId, assessmentId, version, title, JSON.stringify({ itemCount: data.items.length }), encryptedContent, now).run();
+    await audit(env, "assessment.imported", "assessment", versionId, { itemCount: data.items.length });
+    return json({ ok: true, assessment: { id: assessmentId, version, title, itemCount: data.items.length } }, 201);
+  }
+  if (path === "/api/admin/assessments" && method === "GET") {
+    const rows = await env.DB.prepare("SELECT id,assessment_id,version,title,content_ciphertext,created_at FROM assessment_versions WHERE enabled=1 ORDER BY title").all();
+    const assessments = [];
+    for (const row of rows.results) {
+      if (!getAssessment(row.assessment_id, row.version)) continue;
+      const content = await decryptJson(row.content_ciphertext, env);
+      assessments.push({ id: row.assessment_id, version: row.version, title: row.title, itemCount: content.items.length, createdAt: row.created_at });
+    }
+    return json({ assessments });
+  }
 
   if (path === "/api/admin/clients" && method === "GET") {
     const rows = await env.DB.prepare("SELECT id, name_ciphertext, created_at FROM clients WHERE deleted_at IS NULL ORDER BY created_at DESC LIMIT 300").all();
