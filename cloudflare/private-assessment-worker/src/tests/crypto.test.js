@@ -40,3 +40,22 @@ test("AES-GCM rejects modified ciphertext", async () => {
   envelope.data = btoa(String.fromCharCode(...bytes));
   await assert.rejects(() => decryptJson(JSON.stringify(envelope), env));
 });
+
+test("admin password verification reports missing secrets without exposing values", async () => {
+  const { verifyAdminPassword } = await import("../crypto.js");
+  await assert.rejects(() => verifyAdminPassword("sample-password", {}), { message: "ADMIN_AUTH_SALT_MISSING" });
+  await assert.rejects(() => verifyAdminPassword("sample-password", { ADMIN_PASSWORD_SALT: btoa(String.fromCharCode(...new Uint8Array(16))) }), { message: "ADMIN_AUTH_HASH_MISSING" });
+});
+
+test("admin password verification identifies malformed salt and hash configuration", async () => {
+  const { verifyAdminPassword } = await import("../crypto.js");
+  const validHash = btoa(String.fromCharCode(...new Uint8Array(32)));
+  await assert.rejects(
+    () => verifyAdminPassword("sample-password", { ADMIN_PASSWORD_SALT: "not-base64!", ADMIN_PASSWORD_HASH: validHash }),
+    { message: "ADMIN_AUTH_SALT_INVALID_BASE64" }
+  );
+  await assert.rejects(
+    () => verifyAdminPassword("sample-password", { ADMIN_PASSWORD_SALT: btoa(String.fromCharCode(...new Uint8Array(16))), ADMIN_PASSWORD_HASH: btoa("short") }),
+    { message: "ADMIN_AUTH_HASH_INVALID_LENGTH_OR_ENCODING" }
+  );
+});
