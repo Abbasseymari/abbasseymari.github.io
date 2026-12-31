@@ -253,9 +253,11 @@ async function publicRoute(request, env, url) {
 
   if (url.pathname === "/api/public/submit") {
     const attemptId = String(data.attemptId || "");
-    const attempt = await env.DB.prepare("SELECT id,state,expires_at FROM attempts WHERE id=? AND link_id=?")
+    const attempt = await env.DB.prepare("SELECT id,state,expires_at,client_session_hash,client_session_expires_at FROM attempts WHERE id=? AND link_id=?")
       .bind(attemptId, link.id).first();
     if (!attempt || attempt.state !== "in_progress" || attempt.expires_at <= now) return fail("فرصت پاسخ‌گویی به پایان رسیده است.", 410);
+    const clientToken = getCookie(request, "__Host-seymari_client");
+    if (!clientToken || attempt.client_session_expires_at <= now || await sha256(clientToken) !== attempt.client_session_hash) return fail("نشست اجرای آزمون معتبر نیست. از همان مرورگری که آزمون را شروع کرده‌اید ادامه دهید.", 403);
     const saved = await env.DB.prepare("SELECT answers_ciphertext FROM responses WHERE attempt_id=?").bind(attemptId).first();
     if (!saved) return fail("پاسخی برای ثبت نهایی وجود ندارد.", 422);
     const answers = await decryptJson(saved.answers_ciphertext, env);
