@@ -1,0 +1,22 @@
+name = "seymari-private-assessments"
+main = "src/index.js"
+compatibility_date = "2026-12-31"
+
+[ai]
+binding = "AI"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "seymari-private-assessments-db"
+database_id = "REPLACE_AFTER_CREATING_D1"
+migrations_dir = "migrations"
+
+[[ratelimits]]
+name = "AUTH_LIMITER"
+namespace_id = "2026123194"
+simple = { limit = 8, period = 60 }
+
+[vars]
+ADMIN_SESSION_TTL_SECONDS = "28800"
+CLIENT_LINK_DEFAULT_TTL_SECONDS = "259200"
+CLIENT_ATTEMPT_TTL_SECONDS = "3600"

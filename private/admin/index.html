@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f6f7f4">
+<title>پنل آزمون‌های خصوصی | سیمری</title>
+<link rel="stylesheet" href="/assets/css/design-system.css">
+<style>
+@font-face{font-family:Vazir;src:url('/assets/fonts/Vazir.ttf') format('truetype');font-display:swap}
+@font-face{font-family:IPPoster;src:url('/assets/fonts/MRT_poster.ttf') format('truetype');font-display:swap}
+:root{color-scheme:light;--ink:#24352d;--muted:#6d7b72;--line:#e1e7e1;--paper:#f6f7f4;--green:#315d49;--pale:#eaf1e9}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.9 Vazir,Tahoma,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.shell{width:min(1100px,calc(100% - 32px));margin:auto;padding:28px 0 70px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:26px}.brand{font:24px IPPoster,Vazir,sans-serif}.sub{color:var(--muted);font-size:12px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 8px 28px #20352b08}
+h1,h2,h3{font-family:IPPoster,Vazir,sans-serif;font-weight:400;margin:0 0 12px}h1{font-size:30px}h2{font-size:21px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:grid;gap:5px;margin:10px 0}.field label{font-size:13px;color:var(--muted)}
+input,select{width:100%;border:1px solid #dce4dc;border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink);min-height:45px}
+.btn{border:0;border-radius:10px;background:var(--green);color:white;padding:11px 17px}.btn.secondary{background:#edf2ed;color:var(--ink);border:1px solid var(--line)}.btn.danger{background:#fff0ed;color:#9a3e31;border:1px solid #f0d2cc}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.hidden{display:none!important}.status{margin:10px 0;color:var(--muted);font-size:13px}.error{color:#a33d32}.success{color:#276344}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.stat{background:var(--pale);border-radius:13px;padding:14px}.stat strong{display:block;font:25px IPPoster,Vazir,sans-serif}.stat span{font-size:12px;color:var(--muted)}
+.list{display:grid;gap:9px}.item{border:1px solid var(--line);border-radius:12px;padding:13px;display:flex;align-items:center;justify-content:space-between;gap:12px}.item-main{min-width:0}.item-title{font-weight:600}.item-meta{font-size:12px;color:var(--muted)}.pill{display:inline-block;background:#edf3ed;border-radius:30px;padding:2px 9px;font-size:11px}
+a{color:var(--green)}.empty{color:var(--muted);font-size:13px;padding:12px 0}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:16px}.item{align-items:flex-start;flex-direction:column}.shell{padding-top:18px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header><div><div class="brand">سامانه آزمون‌های خصوصی سیمری</div><div class="sub">پنل محرمانه مدیریت ارزیابی‌ها</div></div><button id="logout" class="btn secondary hidden">خروج امن</button></header>
+<section id="loginPanel" class="panel">
+<h1>ورود مدیر</h1><p class="sub">این بخش فقط برای مدیر سامانه در دسترس است.</p>
+<form id="loginForm"><div class="field"><label for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password" required maxlength="256"></div><button class="btn" type="submit">ورود به پنل</button></form><p id="loginStatus" class="status" role="status"></p>
+</section>
+<section id="app" class="hidden">
+<div class="cards">
+<div class="stat"><strong id="clientCount">۰</strong><span>پرونده مراجعان</span></div>
+<div class="stat"><strong id="activeCount">۰</strong><span>لینک‌های فعال</span></div>
+<div class="stat"><strong id="resultCount">۰</strong><span>ارزیابی تکمیل‌شده</span></div>
+</div>
+<section class="panel"><h2>ثبت مراجع</h2><form id="clientForm" class="grid"><div class="field"><label for="clientName">نام و نام خانوادگی</label><input id="clientName" required minlength="3" maxlength="120" autocomplete="off"></div><div class="field" style="align-self:end"><button class="btn" type="submit">ایجاد پرونده</button></div></form><p id="clientStatus" class="status"></p><div id="clientList" class="list"></div></section>
+<section class="panel"><h2>افزودن آزمون منتخب</h2><p class="sub">فایل بانک سؤال و تنظیمات نمره‌گذاری فقط از طریق این پنل رمزنگاری و در D1 خصوصی ذخیره می‌شود؛ فایل خام در مخزن سایت قرار نمی‌گیرد.</p><form id="assessmentImportForm"><div class="field"><label for="assessmentFile">فایل JSON آزمون</label><input id="assessmentFile" type="file" accept=".json,application/json" required></div><p class="sub">قالب‌های ساختاری بدون متن واقعی سؤال‌ها: <a href="/private/templates/bdi-ii-fa.template.json" download>قالب BDI-II</a> · <a href="/private/templates/bai-21-fa.template.json" download>قالب BAI</a>. این فایل‌ها عمداً قابل واردکردن نیستند؛ پس از تکمیل متن و گزینه‌ها، عبارت templateOnly را از فایل حذف کنید.</p><button class="btn secondary" type="submit">واردکردن بانک سؤال</button></form><p id="importStatus" class="status"></p></section>
+<section class="panel"><h2>ساخت لینک اختصاصی آزمون</h2><form id="linkForm">
+<div class="grid"><div class="field"><label for="clientSelect">مراجع</label><select id="clientSelect" required><option value="">ابتدا مراجع را ثبت کنید</option></select></div>
+<div class="field"><label for="assessmentSelect">آزمون منتخب</label><select id="assessmentSelect" required><option value="">در انتظار فعال‌سازی آزمون‌ها</option></select></div>
+<div class="field"><label for="linkDays">اعتبار لینک (روز)</label><input id="linkDays" type="number" min="1" max="30" value="3" required></div>
+<div class="field"><label for="attemptMinutes">مهلت تکمیل پس از شروع (دقیقه)</label><input id="attemptMinutes" type="number" min="15" max="1440" value="60" required></div></div>
+<button class="btn" id="createLink" type="submit" disabled>ساخت لینک</button></form><p id="linkStatus" class="status">هنوز آزمونی برای نسخه خصوصی فعال نشده است. ابتدا باید آزمون‌های منتخب را منتقل و بررسی کنیم.</p><div id="createdLink" class="hidden"></div></section>
+<section class="panel"><h2>لینک‌های ارسالی</h2><div id="links" class="list"><p class="empty">در حال بارگذاری…</p></div></section>
+<section class="panel"><h2>نتایج ثبت‌شده</h2><div id="results" class="list"><p class="empty">در حال بارگذاری…</p></div></section>
+</section>
+</main>
+<script>
+(()=>{
+'use strict';
+const API='https://private-api.seymari.ir';
+const $=id=>document.getElementById(id);
+const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
+async function call(path,options={}){const response=await fetch(API+path,{...options,credentials:'include',cache:'no-store',headers:{'Content-Type':'application/json',...(options.headers||{})}});let data={};try{data=await response.json()}catch{}if(!response.ok)throw new Error(data.error||'ارتباط با سامانه برقرار نشد.');return data}
+function message(id,text,type=''){const el=$(id);el.textContent=text;el.className='status '+type}
+function node(tag,text,className){const el=document.createElement(tag);el.textContent=text;if(className)el.className=className;return el}
+function date(ts){return ts?new Date(ts*1000).toLocaleString('fa-IR'):'—'}
+function statusLabel(s){return ({active:'فعال',started:'در حال تکمیل',completed:'تکمیل‌شده',expired:'منقضی‌شده',revoked:'لغوشده'})[s]||s}
+function setLoggedIn(value){$('loginPanel').classList.toggle('hidden',value);$('app').classList.toggle('hidden',!value);$('logout').classList.toggle('hidden',!value)}
+async function load(){
+ const [clients,assessments,links,results]=await Promise.all([call('/api/admin/clients'),call('/api/admin/assessments'),call('/api/admin/links'),call('/api/admin/results')]);
+ $('clientCount').textContent=fa(clients.clients.length);$('activeCount').textContent=fa(links.links.filter(x=>['active','started'].includes(x.status)).length);$('resultCount').textContent=fa(results.results.length);
+ const cs=$('clientSelect');cs.replaceChildren(new Option('انتخاب مراجع',''));clients.clients.forEach(c=>cs.add(new Option(c.name,c.id)));
+ const as=$('assessmentSelect');as.replaceChildren(new Option(assessments.assessments.length?'انتخاب آزمون':'هنوز آزمونی فعال نیست',''));assessments.assessments.forEach(a=>as.add(new Option(a.title+' · '+a.itemCount+' سؤال',a.id)));
+ $('createLink').disabled=!clients.clients.length||!assessments.assessments.length;
+ renderClients(clients.clients);renderLinks(links.links);renderResults(results.results);
+}
+function renderClients(items){const root=$('clientList');root.replaceChildren();if(!items.length){root.append(node('p','هنوز پرونده‌ای ثبت نشده است.','empty'));return}items.forEach(client=>{const row=node('div','','item'),main=node('div','','item-main');main.append(node('div',client.name,'item-title'),node('div','شناسه: '+client.id,'item-meta'));const del=node('button','حذف پرونده و تمام نتایج','btn danger');del.addEventListener('click',async()=>{if(!confirm('با حذف این پرونده، تمام لینک‌ها، پاسخ‌ها، نمرات و گزارش‌های مرتبط نیز برای همیشه حذف می‌شوند. ادامه می‌دهید؟'))return;try{await call('/api/admin/clients/'+client.id+'/delete',{method:'POST',body:'{}'});await load()}catch(e){alert(e.message)}});row.append(main,del);root.append(row)})}
+function renderLinks(items){const root=$('links');root.replaceChildren();if(!items.length){root.append(node('p','هنوز لینکی ساخته نشده است.','empty'));return}
+ items.forEach(item=>{const row=node('div','','item'),main=node('div','','item-main');main.append(node('div',item.clientName+' — '+item.assessmentTitle,'item-title'),node('div','وضعیت: '+statusLabel(item.status)+' · انقضا: '+date(item.expiresAt),'item-meta'));row.append(main);
+ if(['active','started'].includes(item.status)){const b=node('button','لغو لینک','btn danger');b.type='button';b.addEventListener('click',async()=>{if(!confirm('این لینک فوراً غیرفعال شود؟'))return;try{await call('/api/admin/links/'+item.id+'/revoke',{method:'POST',body:'{}'});await load()}catch(e){alert(e.message)}});row.append(b)}else row.append(node('span',statusLabel(item.status),'pill'));root.append(row)});
+}
+function renderResults(items){const root=$('results');root.replaceChildren();if(!items.length){root.append(node('p','هنوز نتیجه‌ای ثبت نشده است.','empty'));return}
+ items.forEach(item=>{const row=node('div','','item'),main=node('div','','item-main');main.append(node('div',item.clientName+' — '+item.assessmentTitle,'item-title'),node('div','تاریخ ثبت: '+date(item.createdAt),'item-meta'));const actions=node('div','','actions');const view=node('button','مشاهده نتیجه','btn secondary');view.addEventListener('click',async()=>{try{const d=await call('/api/admin/results/'+item.id);const r=d.result;const reportText=(r.aiReports||[]).map(x=>'\n\nگزارش هوش مصنوعی ('+x.model+'):\n'+x.report).join('');alert('مراجع: '+r.clientName+'\nآزمون: '+r.assessmentTitle+'\n\n'+JSON.stringify(r,null,2)+reportText)}catch(e){alert(e.message)}});actions.append(view);
+ if(item.aiConsent){const ai=node('button','تولید تحلیل هوشمند','btn');ai.addEventListener('click',async()=>{if(!confirm('تحلیل هوش مصنوعی فقط با رضایت ثبت‌شده مراجع انجام می‌شود. ادامه می‌دهید؟'))return;ai.disabled=true;ai.textContent='در حال تحلیل…';try{const d=await call('/api/admin/results/'+item.id+'/ai',{method:'POST',body:'{}'});alert(d.report)}catch(e){alert(e.message)}finally{ai.disabled=false;ai.textContent='تولید تحلیل هوشمند'}});actions.append(ai)}
+ else actions.append(node('span','رضایت هوش مصنوعی ثبت نشده','pill'));
+ row.append(main,actions);root.append(row)});
+}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();message('loginStatus','در حال بررسی…');try{await call('/api/admin/login',{method:'POST',body:JSON.stringify({password:$('password').value})});$('password').value='';setLoggedIn(true);await load()}catch(err){message('loginStatus',err.message,'error')}});
+$('logout').addEventListener('click',async()=>{try{await call('/api/admin/logout',{method:'POST',body:'{}'})}finally{setLoggedIn(false)}});
+$('clientForm').addEventListener('submit',async e=>{e.preventDefault();try{await call('/api/admin/clients',{method:'POST',body:JSON.stringify({name:$('clientName').value})});$('clientName').value='';message('clientStatus','پرونده مراجع ایجاد شد.','success');await load()}catch(err){message('clientStatus',err.message,'error')}});
+$('assessmentImportForm').addEventListener('submit',async e=>{e.preventDefault();const file=$('assessmentFile').files[0];if(!file)return;try{message('importStatus','در حال بررسی و رمزنگاری بانک سؤال…');const raw=await file.text();const data=JSON.parse(raw);await call('/api/admin/assessments/import',{method:'POST',body:JSON.stringify(data)});$('assessmentFile').value='';message('importStatus','آزمون با موفقیت وارد شد.','success');await load()}catch(err){message('importStatus',err.message||'فایل JSON معتبر نیست.','error')}});
+$('linkForm').addEventListener('submit',async e=>{e.preventDefault();try{const d=await call('/api/admin/links',{method:'POST',body:JSON.stringify({clientId:$('clientSelect').value,assessmentId:$('assessmentSelect').value,linkTtlSeconds:Number($('linkDays').value)*86400,attemptTtlSeconds:Number($('attemptMinutes').value)*60})});const box=$('createdLink');box.replaceChildren();box.classList.remove('hidden');const input=node('input',d.link);input.value=d.link;input.readOnly=true;input.dir='ltr';const copy=node('button','کپی لینک','btn secondary');copy.addEventListener('click',async()=>{await navigator.clipboard.writeText(d.link);message('linkStatus','لینک کپی شد.','success')});box.append(input,copy);message('linkStatus','لینک اختصاصی ساخته شد؛ آن را فقط برای مراجع مربوط ارسال کن.','success');await load()}catch(err){message('linkStatus',err.message,'error')}});
+(async()=>{try{await call('/api/admin/me');setLoggedIn(true);await load()}catch{setLoggedIn(false)}})();
+})();
+</script>
+<script src="/assets/js/site-ui.js" defer></script>
+</body></html>

@@ -1,0 +1,13 @@
+{
+  "name": "seymari-private-assessment-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test src/tests/*.test.js",
+    "check": "node --check src/index.js && node --check src/crypto.js && node --check src/http.js && node --check src/assessments/catalog.js && node --check scripts/generate-secrets.mjs",
+    "secrets": "node scripts/generate-secrets.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

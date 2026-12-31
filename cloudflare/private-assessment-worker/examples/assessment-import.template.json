@@ -1,0 +1,20 @@
+{
+  "assessmentId": "replace-with-registered-module-id",
+  "version": "1.0",
+  "title": "عنوان آزمون",
+  "description": "توضیح کوتاه برای مراجع",
+  "instructions": "راهنمای پاسخ‌گویی",
+  "items": [
+    {
+      "id": "q1",
+      "prompt": "متن سؤال اول",
+      "options": [
+        { "key": "option_a", "label": "گزینه اول" },
+        { "key": "option_b", "label": "گزینه دوم" }
+      ]
+    }
+  ],
+  "scoringConfig": {
+    "note": "تنظیمات نمره‌گذاری را فقط پس از پیاده‌سازی ماژول معتبر وارد کنید."
+  }
+}

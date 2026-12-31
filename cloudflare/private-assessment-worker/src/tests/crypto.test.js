@@ -1,0 +1,42 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { randomToken, sha256, encryptJson, decryptJson } from "../crypto.js";
+
+const key = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32))));
+const env = { DATA_ENCRYPTION_KEY: key };
+
+test("random tokens have sufficient encoded length and are unique", () => {
+  const a = randomToken(32), b = randomToken(32);
+  assert.ok(a.length >= 42);
+  assert.notEqual(a, b);
+});
+test("SHA-256 produces stable token hashes", async () => {
+  assert.equal(await sha256("sample"), await sha256("sample"));
+  assert.notEqual(await sha256("sample"), await sha256("other"));
+});
+test("AES-GCM encryption round-trips JSON", async () => {
+  const value = { name: "مراجع آزمایشی", answers: [1, 2, 3] };
+  const encrypted = await encryptJson(value, env);
+  assert.notEqual(encrypted, JSON.stringify(value));
+  assert.deepEqual(await decryptJson(encrypted, env), value);
+});
+
+test("admin password verification accepts only the configured password", async () => {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const material = await crypto.subtle.importKey("raw", new TextEncoder().encode("a-long-test-password"), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt, iterations: 310000, hash: "SHA-256" }, material, 256);
+  const encode = bytes => btoa(String.fromCharCode(...bytes));
+  const configured = { ADMIN_PASSWORD_SALT: encode(salt), ADMIN_PASSWORD_HASH: encode(new Uint8Array(bits)) };
+  const { verifyAdminPassword } = await import("../crypto.js");
+  assert.equal(await verifyAdminPassword("a-long-test-password", configured), true);
+  assert.equal(await verifyAdminPassword("a-different-password", configured), false);
+});
+
+test("AES-GCM rejects modified ciphertext", async () => {
+  const encrypted = await encryptJson({ value: "private" }, env);
+  const envelope = JSON.parse(encrypted);
+  const bytes = Uint8Array.from(atob(envelope.data), char => char.charCodeAt(0));
+  bytes[0] ^= 1;
+  envelope.data = btoa(String.fromCharCode(...bytes));
+  await assert.rejects(() => decryptJson(JSON.stringify(envelope), env));
+});
