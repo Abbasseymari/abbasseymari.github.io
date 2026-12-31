@@ -24,7 +24,7 @@ function decodeAdminSecret(value, name, expectedBytes) {
 export function randomToken(bytes = 32) {
   const value = new Uint8Array(bytes);
   crypto.getRandomValues(value);
-  return toBase64(value).replace(/\\+/g, "-").replace(/\\//g, "_").replace(/=+$/g, "");
+  return toBase64(value).split("+").join("-").split("/").join("_").replace(/=+$/g, "");
 }
 export async function sha256(value) {
   const digest = await crypto.subtle.digest("SHA-256", encoder.encode(value));
