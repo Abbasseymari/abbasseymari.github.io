@@ -58,6 +58,8 @@ npx wrangler secret put DATA_ENCRYPTION_KEY
 npx wrangler deploy
 ```
 
+Binding هوش مصنوعی `AI` نیز در `wrangler.toml` تعریف شده است؛ فقط زمانی که مدیر تحلیل را اجرا کند و مراجع رضایت داده باشد استفاده می‌شود. اجرای مدل Workers AI ممکن است مشمول هزینه مصرف Cloudflare باشد.
+
 در داشبورد Cloudflare برای Worker جدید، دامنه سفارشی زیر را اضافه کن:
 
 `private-api.seymari.ir`
