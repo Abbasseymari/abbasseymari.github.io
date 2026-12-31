@@ -58,11 +58,11 @@ async function adminRoute(request, env, url) {
     if (title.length < 3 || title.length > 160 || !scoringConfig || typeof scoringConfig !== "object" || Array.isArray(scoringConfig) || !Array.isArray(data.items) || data.items.length < 1 || data.items.length > 300) return fail("مشخصات آزمون یا فهرست سؤال‌ها معتبر نیست.", 422);
     const seen = new Set();
     for (const item of data.items) {
-      if (!item || typeof item.id !== "string" || !item.id || seen.has(item.id) || typeof item.prompt !== "string" || !item.prompt.trim() || !Array.isArray(item.options) || item.options.length < 2 || item.options.length > 10) return fail("ساختار یکی از سؤال‌ها معتبر نیست.", 422);
+      if (!item || typeof item.id !== "string" || !item.id || item.id.length > 80 || seen.has(item.id) || typeof item.prompt !== "string" || !item.prompt.trim() || item.prompt.length > 2000 || !Array.isArray(item.options) || item.options.length < 2 || item.options.length > 10) return fail("ساختار یکی از سؤال‌ها معتبر نیست.", 422);
       seen.add(item.id);
       const keys = new Set();
       for (const option of item.options) {
-        if (!option || typeof option.key !== "string" || !option.key || keys.has(option.key) || typeof option.label !== "string" || !option.label.trim()) return fail("ساختار گزینه‌های یکی از سؤال‌ها معتبر نیست.", 422);
+        if (!option || typeof option.key !== "string" || !option.key || option.key.length > 80 || keys.has(option.key) || typeof option.label !== "string" || !option.label.trim() || option.label.length > 500) return fail("ساختار گزینه‌های یکی از سؤال‌ها معتبر نیست.", 422);
         keys.add(option.key);
       }
     }
