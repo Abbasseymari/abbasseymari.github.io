@@ -43,7 +43,9 @@ CREATE TABLE IF NOT EXISTS attempts (
   last_saved_at INTEGER,
   submitted_at INTEGER,
   ai_consent INTEGER NOT NULL DEFAULT 0 CHECK (ai_consent IN (0,1)),
-  ai_consent_at INTEGER
+  ai_consent_at INTEGER,
+  client_session_hash TEXT NOT NULL,
+  client_session_expires_at INTEGER NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS responses (
