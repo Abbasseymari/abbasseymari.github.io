@@ -1,0 +1,29 @@
+name: Private assessment Worker checks
+
+on:
+  pull_request:
+    paths:
+      - "cloudflare/private-assessment-worker/**"
+      - ".github/workflows/private-assessment-worker-tests.yml"
+  push:
+    branches:
+      - main
+      - feature/private-assessment-platform
+    paths:
+      - "cloudflare/private-assessment-worker/**"
+      - ".github/workflows/private-assessment-worker-tests.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check Worker JavaScript syntax
+        working-directory: cloudflare/private-assessment-worker
+        run: npm run check
+      - name: Run security utility tests
+        working-directory: cloudflare/private-assessment-worker
+        run: npm test
