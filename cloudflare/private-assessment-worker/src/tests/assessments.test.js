@@ -64,7 +64,7 @@ test("BDI-II classifies the existing website cut-score boundaries", () => {
     for (let index = 0; index < 21 && remaining > 0; index++) {
       const id = "bdi_" + String(index + 1).padStart(2, "0");
       const value = Math.min(3, remaining);
-      response[id] = String(value);
+      response[id] = String(value === 3 && (index === 15 || index === 17) ? 5 : value === 2 && (index === 15 || index === 17) ? 3 : value);
       remaining -= value;
     }
     assert.equal(remaining, 0);
