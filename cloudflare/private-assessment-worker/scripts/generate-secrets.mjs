@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 import { webcrypto } from "node:crypto";
 
+// Cloudflare Workers currently rejects PBKDF2 iteration counts above 100,000.
+const ADMIN_PASSWORD_ITERATIONS = 100000;
 const password = process.env.ADMIN_PASSWORD || "";
 if (password.length < 14 || password.length > 256) {
   console.error("ابتدا متغیر محیطی ADMIN_PASSWORD را با یک رمز قوی حداقل ۱۴ نویسه‌ای تنظیم کنید.");
@@ -8,11 +10,9 @@ if (password.length < 14 || password.length > 256) {
 }
 const encode = bytes => Buffer.from(bytes).toString("base64");
 const salt = webcrypto.getRandomValues(new Uint8Array(16));
-const key = webcrypto.getRandomValues(new Uint8Array(32));
 const material = await webcrypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
-const bits = await webcrypto.subtle.deriveBits({ name: "PBKDF2", salt, iterations: 310000, hash: "SHA-256" }, material, 256);
+const bits = await webcrypto.subtle.deriveBits({ name: "PBKDF2", salt, iterations: ADMIN_PASSWORD_ITERATIONS, hash: "SHA-256" }, material, 256);
 console.log("\nمقادیر زیر را فقط به‌عنوان Cloudflare Worker Secrets ثبت کنید؛ آن‌ها را در GitHub یا فایل پروژه قرار ندهید.\n");
 console.log("ADMIN_PASSWORD_SALT=" + encode(salt));
 console.log("ADMIN_PASSWORD_HASH=" + encode(new Uint8Array(bits)));
-console.log("DATA_ENCRYPTION_KEY=" + encode(key));
-console.log("\nپس از ثبت موفق، متغیر محیطی ADMIN_PASSWORD را از ترمینال پاک کنید. کلید رمزنگاری را در محل امن و آفلاین پشتیبان‌گیری کنید؛ گم‌شدن آن به معنی غیرقابل‌خواندن‌شدن داده‌های رمزنگاری‌شده است.\n");
+console.log("\nفقط همین دو Secret مربوط به رمز مدیر را جایگزین کنید. مقدار DATA_ENCRYPTION_KEY فعلی را تغییر ندهید؛ تغییر آن می‌تواند داده‌های رمزنگاری‌شده قبلی را غیرقابل‌بازیابی کند.\n");

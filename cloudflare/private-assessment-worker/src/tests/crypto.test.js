@@ -24,7 +24,7 @@ test("AES-GCM encryption round-trips JSON", async () => {
 test("admin password verification accepts only the configured password", async () => {
   const salt = crypto.getRandomValues(new Uint8Array(16));
   const material = await crypto.subtle.importKey("raw", new TextEncoder().encode("a-long-test-password"), "PBKDF2", false, ["deriveBits"]);
-  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt, iterations: 310000, hash: "SHA-256" }, material, 256);
+  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt, iterations: 100000, hash: "SHA-256" }, material, 256);
   const encode = bytes => btoa(String.fromCharCode(...bytes));
   const configured = { ADMIN_PASSWORD_SALT: encode(salt), ADMIN_PASSWORD_HASH: encode(new Uint8Array(bits)) };
   const { verifyAdminPassword } = await import("../crypto.js");

@@ -1,6 +1,9 @@
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 
+// Cloudflare Workers currently rejects PBKDF2 iteration counts above 100,000.
+const ADMIN_PASSWORD_ITERATIONS = 100000;
+
 function toBase64(bytes) {
   let binary = "";
   for (const byte of bytes) binary += String.fromCharCode(byte);
@@ -24,7 +27,7 @@ function decodeAdminSecret(value, name, expectedBytes) {
 export function randomToken(bytes = 32) {
   const value = new Uint8Array(bytes);
   crypto.getRandomValues(value);
-  return toBase64(value).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+  return toBase64(value).replace(/\\+/g, "-").replace(/\\//g, "_").replace(/=+$/g, "");
 }
 export async function sha256(value) {
   const digest = await crypto.subtle.digest("SHA-256", encoder.encode(value));
@@ -40,7 +43,7 @@ export async function verifyAdminPassword(password, env) {
     const bits = await crypto.subtle.deriveBits({
       name: "PBKDF2",
       salt,
-      iterations: 310000,
+      iterations: ADMIN_PASSWORD_ITERATIONS,
       hash: "SHA-256"
     }, material, 256);
     const actual = new Uint8Array(bits);
