@@ -52,8 +52,8 @@ export async function requireAdmin(request, env) {
 }
 export async function checkRateLimit(request, env, prefix) {
   if (!env.AUTH_LIMITER) return false;
-  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-  const result = await env.AUTH_LIMITER.limit({ key: prefix + ":" + ip });
+  const key = prefix === "login" ? "admin-login" : "admin-ai";
+  const result = await env.AUTH_LIMITER.limit({ key });
   return result.success;
 }
 
