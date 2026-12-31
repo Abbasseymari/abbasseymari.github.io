@@ -41,7 +41,9 @@ CREATE TABLE IF NOT EXISTS attempts (
   started_at INTEGER NOT NULL,
   expires_at INTEGER NOT NULL,
   last_saved_at INTEGER,
-  submitted_at INTEGER
+  submitted_at INTEGER,
+  ai_consent INTEGER NOT NULL DEFAULT 0 CHECK (ai_consent IN (0,1)),
+  ai_consent_at INTEGER
 );
 
 CREATE TABLE IF NOT EXISTS responses (
