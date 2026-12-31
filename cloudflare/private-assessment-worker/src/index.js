@@ -52,9 +52,10 @@ async function adminRoute(request, env, url) {
     const assessmentId = String(data.assessmentId || "");
     const version = String(data.version || "");
     const title = typeof data.title === "string" ? data.title.trim() : "";
+    const scoringConfig = data.scoringConfig === undefined ? {} : data.scoringConfig;
     const module = getAssessment(assessmentId, version);
     if (!module) return fail("ماژول نمره‌گذاری این آزمون یا نسخه آن ثبت نشده است.", 422);
-    if (title.length < 3 || title.length > 160 || !Array.isArray(data.items) || data.items.length < 1 || data.items.length > 300) return fail("مشخصات آزمون یا فهرست سؤال‌ها معتبر نیست.", 422);
+    if (title.length < 3 || title.length > 160 || !scoringConfig || typeof scoringConfig !== "object" || Array.isArray(scoringConfig) || !Array.isArray(data.items) || data.items.length < 1 || data.items.length > 300) return fail("مشخصات آزمون یا فهرست سؤال‌ها معتبر نیست.", 422);
     const seen = new Set();
     for (const item of data.items) {
       if (!item || typeof item.id !== "string" || !item.id || seen.has(item.id) || typeof item.prompt !== "string" || !item.prompt.trim() || !Array.isArray(item.options) || item.options.length < 2 || item.options.length > 10) return fail("ساختار یکی از سؤال‌ها معتبر نیست.", 422);
@@ -65,7 +66,7 @@ async function adminRoute(request, env, url) {
         keys.add(option.key);
       }
     }
-    if (module.validateDefinition && module.validateDefinition(data.items, data.scoringConfig) !== true) return fail("ساختار سؤال‌ها با ماژول نمره‌گذاری این آزمون سازگار نیست.", 422);
+    if (module.validateDefinition && module.validateDefinition(data.items, scoringConfig) !== true) return fail("ساختار سؤال‌ها با ماژول نمره‌گذاری این آزمون سازگار نیست.", 422);
     const versionId = assessmentId + ":" + version;
     const existing = await env.DB.prepare("SELECT id FROM assessment_versions WHERE id=?").bind(versionId).first();
     if (existing) return fail("این نسخه قبلاً ثبت شده است؛ برای تغییر سؤال‌ها نسخه جدید تعریف کنید.", 409);
@@ -74,7 +75,7 @@ async function adminRoute(request, env, url) {
       description: typeof data.description === "string" ? data.description.slice(0, 1000) : "",
       instructions: typeof data.instructions === "string" ? data.instructions.slice(0, 2000) : "",
       items: data.items,
-      scoringConfig: data.scoringConfig ?? {}
+      scoringConfig
     };
     const encryptedContent = await encryptJson(content, env);
     await env.DB.prepare("UPDATE assessment_versions SET enabled=0 WHERE assessment_id=?").bind(assessmentId).run();
