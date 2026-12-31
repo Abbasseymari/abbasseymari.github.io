@@ -10,6 +10,17 @@ function fromBase64(value) {
   const binary = atob(value);
   return Uint8Array.from(binary, char => char.charCodeAt(0));
 }
+function decodeAdminSecret(value, name, expectedBytes) {
+  if (typeof value !== "string" || !/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(value)) {
+    throw new Error(name + "_INVALID_BASE64");
+  }
+  let decoded;
+  try { decoded = fromBase64(value); } catch { throw new Error(name + "_INVALID_BASE64"); }
+  if (toBase64(decoded) !== value || decoded.byteLength !== expectedBytes) {
+    throw new Error(name + "_INVALID_LENGTH_OR_ENCODING");
+  }
+  return decoded;
+}
 export function randomToken(bytes = 32) {
   const value = new Uint8Array(bytes);
   crypto.getRandomValues(value);
@@ -20,19 +31,24 @@ export async function sha256(value) {
   return toBase64(new Uint8Array(digest));
 }
 export async function verifyAdminPassword(password, env) {
-  if (!env.ADMIN_PASSWORD_HASH || !env.ADMIN_PASSWORD_SALT) throw new Error("ADMIN_AUTH_NOT_CONFIGURED");
-  const material = await crypto.subtle.importKey("raw", encoder.encode(password), "PBKDF2", false, ["deriveBits"]);
-  const bits = await crypto.subtle.deriveBits({
-    name: "PBKDF2",
-    salt: fromBase64(env.ADMIN_PASSWORD_SALT),
-    iterations: 310000,
-    hash: "SHA-256"
-  }, material, 256);
-  const actual = toBase64(new Uint8Array(bits));
-  if (actual.length !== env.ADMIN_PASSWORD_HASH.length) return false;
-  let diff = 0;
-  for (let i = 0; i < actual.length; i++) diff |= actual.charCodeAt(i) ^ env.ADMIN_PASSWORD_HASH.charCodeAt(i);
-  return diff === 0;
+  if (!env.ADMIN_PASSWORD_HASH || !env.ADMIN_PASSWORD_SALT) throw new Error("ADMIN_AUTH_SECRET_MISSING");
+  const salt = decodeAdminSecret(env.ADMIN_PASSWORD_SALT, "ADMIN_PASSWORD_SALT", 16);
+  const expected = decodeAdminSecret(env.ADMIN_PASSWORD_HASH, "ADMIN_PASSWORD_HASH", 32);
+  try {
+    const material = await crypto.subtle.importKey("raw", encoder.encode(password), "PBKDF2", false, ["deriveBits"]);
+    const bits = await crypto.subtle.deriveBits({
+      name: "PBKDF2",
+      salt,
+      iterations: 310000,
+      hash: "SHA-256"
+    }, material, 256);
+    const actual = new Uint8Array(bits);
+    let diff = 0;
+    for (let i = 0; i < actual.length; i++) diff |= actual[i] ^ expected[i];
+    return diff === 0;
+  } catch {
+    throw new Error("ADMIN_AUTH_CRYPTO_FAILED");
+  }
 }
 async function encryptionKey(env) {
   if (!env.DATA_ENCRYPTION_KEY) throw new Error("DATA_ENCRYPTION_KEY_NOT_CONFIGURED");
