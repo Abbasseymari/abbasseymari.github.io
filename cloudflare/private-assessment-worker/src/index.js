@@ -213,6 +213,7 @@ async function publicRoute(request, env, url) {
       return fail("مهلت تکمیل آزمون به پایان رسیده است.", 410);
     }
     if (!attempt) {
+      if (data.consent !== true) return fail("برای شروع آزمون باید رضایت و توضیحات محرمانگی را تأیید کنید.", 422);
       const attemptId = id(), expiresAt = Math.min(now + link.attempt_ttl_seconds, link.expires_at);
       await env.DB.prepare("INSERT OR IGNORE INTO attempts (id,link_id,state,started_at,expires_at,ai_consent,ai_consent_at) VALUES (?,?,'in_progress',?,?,?,?)")
         .bind(attemptId, link.id, now, expiresAt, data.aiConsent === true ? 1 : 0, data.aiConsent === true ? now : null).run();
