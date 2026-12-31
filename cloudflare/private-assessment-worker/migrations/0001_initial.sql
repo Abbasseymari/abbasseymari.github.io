@@ -13,6 +13,7 @@ CREATE TABLE IF NOT EXISTS assessment_versions (
   title TEXT NOT NULL,
   enabled INTEGER NOT NULL DEFAULT 0 CHECK (enabled IN (0,1)),
   config_json TEXT NOT NULL,
+  content_ciphertext TEXT NOT NULL,
   created_at INTEGER NOT NULL,
   UNIQUE (assessment_id, version)
 );
