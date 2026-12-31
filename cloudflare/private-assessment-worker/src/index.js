@@ -211,11 +211,12 @@ async function publicRoute(request, env, url) {
     }
     if (!attempt) {
       const attemptId = id(), expiresAt = Math.min(now + link.attempt_ttl_seconds, link.expires_at);
-      await env.DB.prepare("INSERT INTO attempts (id,link_id,state,started_at,expires_at,ai_consent,ai_consent_at) VALUES (?,?,'in_progress',?,?,?,?)")
+      await env.DB.prepare("INSERT OR IGNORE INTO attempts (id,link_id,state,started_at,expires_at,ai_consent,ai_consent_at) VALUES (?,?,'in_progress',?,?,?,?)")
         .bind(attemptId, link.id, now, expiresAt, data.aiConsent === true ? 1 : 0, data.aiConsent === true ? now : null).run();
       await env.DB.prepare("UPDATE assessment_links SET status='started',started_at=? WHERE id=? AND status='active'")
         .bind(now, link.id).run();
-      attempt = { id: attemptId, state: "in_progress", expires_at: expiresAt, ai_consent: data.aiConsent === true ? 1 : 0 };
+      attempt = await env.DB.prepare("SELECT id,state,expires_at,ai_consent,ai_consent_at FROM attempts WHERE link_id=?").bind(link.id).first();
+      if (!attempt) return fail("شروع آزمون انجام نشد. لطفاً دوباره تلاش کنید.", 503);
       await audit(env, "assessment.started", "link", link.id);
     }
     const saved = await env.DB.prepare("SELECT answers_ciphertext FROM responses WHERE attempt_id=?").bind(attempt.id).first();
