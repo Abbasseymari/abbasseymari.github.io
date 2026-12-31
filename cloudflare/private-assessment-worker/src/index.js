@@ -141,7 +141,7 @@ function publicAssessment(assessment) {
   return {
     id: assessment.id, title: assessment.title, description: assessment.description,
     instructions: assessment.instructions,
-    questions: assessment.items.map(item => ({ id: item.id, prompt: item.prompt, options: item.options }))
+    questions: assessment.items.map(item => ({ id: item.id, prompt: item.prompt, options: item.options.map(option => ({ value: option.key, label: option.label })) }))
   };
 }
 async function publicRoute(request, env, url) {
