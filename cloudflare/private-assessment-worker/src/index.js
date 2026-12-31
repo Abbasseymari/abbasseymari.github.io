@@ -32,7 +32,16 @@ async function adminRoute(request, env, url) {
     const data = await body(request, 3000);
     if (typeof data.password !== "string" || data.password.length < 1 || data.password.length > 256) return fail("اطلاعات ورود معتبر نیست.", 400);
     let ok = false;
-    try { ok = await verifyAdminPassword(data.password, env); } catch { return fail("احراز هویت هنوز در Cloudflare پیکربندی نشده است.", 503); }
+    try {
+      ok = await verifyAdminPassword(data.password, env);
+    } catch (error) {
+      // فقط کد خطای داخلی ثبت می‌شود؛ هیچ Secret یا مقدار محرمانه‌ای وارد Log نمی‌شود.
+      const code = typeof error?.message === "string" && /^ADMIN_AUTH_[A-Z0-9_]+$/.test(error.message)
+        ? error.message
+        : "ADMIN_AUTH_UNEXPECTED_ERROR";
+      console.error("ADMIN_AUTH_DIAGNOSTIC", code);
+      return fail("تنظیمات احراز هویت در Cloudflare معتبر نیست. مدیر سامانه باید گزارش Worker را بررسی کند.", 503);
+    }
     if (!ok) return fail("رمز عبور صحیح نیست.", 401);
     const session = await createSession(env);
     await audit(env, "admin.login");
