@@ -116,6 +116,25 @@ async function adminRoute(request, env, url) {
     })));
     return json({ results });
   }
+  const aiMatch = path.match(/^\/api\/admin\/results\/([0-9a-f-]+)\/ai$/);
+  if (aiMatch && method === "POST") {
+    if (!env.AI) return fail("سرویس هوش مصنوعی در Cloudflare متصل نشده است.", 503);
+    const row = await env.DB.prepare("SELECT r.id,r.result_ciphertext,a.ai_consent,a.ai_consent_at,av.assessment_id,av.version FROM results r JOIN attempts a ON a.id=r.attempt_id JOIN assessment_links l ON l.id=a.link_id JOIN assessment_versions av ON av.id=l.assessment_version_id WHERE r.id=?").bind(aiMatch[1]).first();
+    if (!row) return fail("نتیجه پیدا نشد.", 404);
+    if (row.ai_consent !== 1 || !row.ai_consent_at) return fail("مراجع برای پردازش هوش مصنوعی رضایت نداده است.", 403);
+    const assessment = getAssessment(row.assessment_id, row.version);
+    if (!assessment?.buildAiPrompt) return fail("تحلیل هوشمند برای این آزمون آماده نشده است.", 422);
+    const result = await decryptJson(row.result_ciphertext, env);
+    const { system, prompt } = assessment.buildAiPrompt(result);
+    const model = env.MODEL || "@cf/google/gemma-4-26b-a4b-it";
+    const generated = await env.AI.run(model, { messages: [{ role: "system", content: system }, { role: "user", content: JSON.stringify(prompt) }], chat_template_kwargs: { enable_thinking: false }, max_completion_tokens: 2200, temperature: 0.2 });
+    const report = generated?.response || generated?.choices?.[0]?.message?.content || "";
+    if (typeof report !== "string" || report.trim().length < 80) return fail("گزارش قابل استفاده‌ای دریافت نشد.", 502);
+    const reportId = id(), now = nowSeconds();
+    await env.DB.prepare("INSERT INTO ai_reports (id,result_id,model,report_ciphertext,consent_recorded_at,created_at) VALUES (?,?,?,?,?,?)").bind(reportId, row.id, model, await encryptJson({ report: report.trim() }, env), row.ai_consent_at, now).run();
+    await audit(env, "ai_report.created", "result", row.id, { model });
+    return json({ report: report.trim(), model, createdAt: now });
+  }
   const resultMatch = path.match(/^\/api\/admin\/results\/([0-9a-f-]+)$/);
   if (resultMatch && method === "GET") {
     const row = await env.DB.prepare(`SELECT r.id,r.scoring_version,r.result_ciphertext,r.created_at,
@@ -125,7 +144,9 @@ async function adminRoute(request, env, url) {
       JOIN assessment_versions av ON av.id=l.assessment_version_id WHERE r.id=?`).bind(resultMatch[1]).first();
     if (!row) return fail("نتیجه پیدا نشد.", 404);
     const result = await decryptJson(row.result_ciphertext, env);
-    return json({ result: { id: row.id, clientName: (await decryptJson(row.name_ciphertext, env)).name, assessmentTitle: row.title, assessmentId: row.assessment_id, scoringVersion: row.scoring_version, createdAt: row.created_at, ...result } });
+    const reportRows = await env.DB.prepare("SELECT id,model,report_ciphertext,created_at FROM ai_reports WHERE result_id=? ORDER BY created_at DESC").bind(row.id).all();
+    const reports = await Promise.all(reportRows.results.map(async item => ({ id: item.id, model: item.model, createdAt: item.created_at, ...(await decryptJson(item.report_ciphertext, env)) })));
+    return json({ result: { id: row.id, clientName: (await decryptJson(row.name_ciphertext, env)).name, assessmentTitle: row.title, assessmentId: row.assessment_id, scoringVersion: row.scoring_version, createdAt: row.created_at, ...result, aiReports: reports } });
   }
   return fail("مسیر موردنظر پیدا نشد.", 404);
 }
@@ -155,7 +176,7 @@ async function publicRoute(request, env, url) {
   if (!assessment) return fail("این آزمون موقتاً در دسترس نیست.", 503);
 
   if (url.pathname === "/api/public/resolve") {
-    const attempt = await env.DB.prepare("SELECT id,state,expires_at FROM attempts WHERE link_id=?").bind(link.id).first();
+    const attempt = await env.DB.prepare("SELECT id,state,expires_at,ai_consent,ai_consent_at FROM attempts WHERE link_id=?").bind(link.id).first();
     return json({
       assessment: { id: assessment.id, title: assessment.title, description: assessment.description, itemCount: assessment.items.length, instructions: assessment.instructions },
       state: link.status,
@@ -164,7 +185,7 @@ async function publicRoute(request, env, url) {
   }
 
   if (url.pathname === "/api/public/start") {
-    let attempt = await env.DB.prepare("SELECT id,state,expires_at FROM attempts WHERE link_id=?").bind(link.id).first();
+    let attempt = await env.DB.prepare("SELECT id,state,expires_at,ai_consent,ai_consent_at FROM attempts WHERE link_id=?").bind(link.id).first();
     if (attempt?.state === "submitted") return fail("این آزمون قبلاً تکمیل شده است.", 409);
     if (attempt && attempt.expires_at <= now) {
       await env.DB.prepare("UPDATE attempts SET state='expired' WHERE id=?").bind(attempt.id).run();
@@ -173,16 +194,16 @@ async function publicRoute(request, env, url) {
     }
     if (!attempt) {
       const attemptId = id(), expiresAt = Math.min(now + link.attempt_ttl_seconds, link.expires_at);
-      await env.DB.prepare("INSERT INTO attempts (id,link_id,state,started_at,expires_at) VALUES (?,?,'in_progress',?,?)")
-        .bind(attemptId, link.id, now, expiresAt).run();
+      await env.DB.prepare("INSERT INTO attempts (id,link_id,state,started_at,expires_at,ai_consent,ai_consent_at) VALUES (?,?,'in_progress',?,?,?,?)")
+        .bind(attemptId, link.id, now, expiresAt, data.aiConsent === true ? 1 : 0, data.aiConsent === true ? now : null).run();
       await env.DB.prepare("UPDATE assessment_links SET status='started',started_at=? WHERE id=? AND status='active'")
         .bind(now, link.id).run();
-      attempt = { id: attemptId, state: "in_progress", expires_at: expiresAt };
+      attempt = { id: attemptId, state: "in_progress", expires_at: expiresAt, ai_consent: data.aiConsent === true ? 1 : 0 };
       await audit(env, "assessment.started", "link", link.id);
     }
     const saved = await env.DB.prepare("SELECT answers_ciphertext FROM responses WHERE attempt_id=?").bind(attempt.id).first();
     const answers = saved ? await decryptJson(saved.answers_ciphertext, env) : {};
-    return json({ attemptId: attempt.id, expiresAt: attempt.expires_at, assessment: publicAssessment(assessment), answers });
+    return json({ attemptId: attempt.id, expiresAt: attempt.expires_at, aiConsent: attempt.ai_consent === 1, assessment: publicAssessment(assessment), answers });
   }
 
   if (url.pathname === "/api/public/save") {
