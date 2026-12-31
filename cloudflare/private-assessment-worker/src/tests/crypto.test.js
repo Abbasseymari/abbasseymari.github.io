@@ -20,3 +20,23 @@ test("AES-GCM encryption round-trips JSON", async () => {
   assert.notEqual(encrypted, JSON.stringify(value));
   assert.deepEqual(await decryptJson(encrypted, env), value);
 });
+
+test("admin password verification accepts only the configured password", async () => {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const material = await crypto.subtle.importKey("raw", new TextEncoder().encode("a-long-test-password"), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt, iterations: 310000, hash: "SHA-256" }, material, 256);
+  const encode = bytes => btoa(String.fromCharCode(...bytes));
+  const configured = { ADMIN_PASSWORD_SALT: encode(salt), ADMIN_PASSWORD_HASH: encode(new Uint8Array(bits)) };
+  const { verifyAdminPassword } = await import("../crypto.js");
+  assert.equal(await verifyAdminPassword("a-long-test-password", configured), true);
+  assert.equal(await verifyAdminPassword("a-different-password", configured), false);
+});
+
+test("AES-GCM rejects modified ciphertext", async () => {
+  const encrypted = await encryptJson({ value: "private" }, env);
+  const envelope = JSON.parse(encrypted);
+  const bytes = Uint8Array.from(atob(envelope.data), char => char.charCodeAt(0));
+  bytes[0] ^= 1;
+  envelope.data = btoa(String.fromCharCode(...bytes));
+  await assert.rejects(() => decryptJson(JSON.stringify(envelope), env));
+});
