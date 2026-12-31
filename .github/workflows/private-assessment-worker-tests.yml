@@ -21,6 +21,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check private UI inline JavaScript syntax
+        run: node scripts/check-private-assessment-pages.mjs
       - name: Check Worker JavaScript syntax
         working-directory: cloudflare/private-assessment-worker
         run: npm run check
