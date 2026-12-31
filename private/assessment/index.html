@@ -32,7 +32,7 @@ p{margin:8px 0;color:#526158}.notice{padding:15px 17px;border-radius:12px;backgr
 'use strict';
 const API='https://private-api.seymari.ir';const $=id=>document.getElementById(id);
 let token='',assessment=null,attemptId='',answers={},index=0,saveTimer=null,saving=Promise.resolve();
-async function call(path,data){const r=await fetch(API+path,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});let j={};try{j=await r.json()}catch{}if(!r.ok)throw new Error(j.error||'ارتباط با سامانه برقرار نشد.');return j}
+async function call(path,data){const r=await fetch(API+path,{method:'POST',mode:'cors',credentials:'include',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});let j={};try{j=await r.json()}catch{}if(!r.ok)throw new Error(j.error||'ارتباط با سامانه برقرار نشد.');return j}
 function show(id){['loading','intro','quiz','done'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
 function status(id,text,error=false){$(id).textContent=text;$(id).className='status'+(error?' error':'')}
 function extractToken(){const raw=location.hash.slice(1);if(raw)sessionStorage.setItem('privateAssessmentToken',raw);history.replaceState(null,'',location.pathname+location.search);return raw||sessionStorage.getItem('privateAssessmentToken')||''}
