@@ -1,5 +1,5 @@
 import { verifyAdminPassword, randomToken, sha256, encryptJson, decryptJson } from "./crypto.js";
-import { json, fail, nowSeconds, id, corsHeaders, readJson, setCookie, clearCookie, createSession, requireAdmin, checkRateLimit } from "./http.js";
+import { json, fail, nowSeconds, id, corsHeaders, readJson, setCookie, clearCookie, setClientCookie, clearClientCookie, getCookie, createSession, requireAdmin, checkRateLimit } from "./http.js";
 import { getAssessment, listAssessments } from "./assessments/catalog.js";
 
 const ADMIN_ORIGIN = "https://seymari.ir";
@@ -196,7 +196,7 @@ async function publicRoute(request, env, url) {
   if (!assessment) return fail("این آزمون موقتاً در دسترس نیست.", 503);
 
   if (url.pathname === "/api/public/resolve") {
-    const attempt = await env.DB.prepare("SELECT id,state,expires_at,ai_consent,ai_consent_at FROM attempts WHERE link_id=?").bind(link.id).first();
+    const attempt = await env.DB.prepare("SELECT id,state,expires_at,ai_consent,ai_consent_at,client_session_hash,client_session_expires_at FROM attempts WHERE link_id=?").bind(link.id).first();
     return json({
       assessment: { id: assessment.id, title: assessment.title, description: assessment.description, itemCount: assessment.items.length, instructions: assessment.instructions },
       state: link.status,
@@ -215,8 +215,10 @@ async function publicRoute(request, env, url) {
     if (!attempt) {
       if (data.consent !== true) return fail("برای شروع آزمون باید رضایت و توضیحات محرمانگی را تأیید کنید.", 422);
       const attemptId = id(), expiresAt = Math.min(now + link.attempt_ttl_seconds, link.expires_at);
-      await env.DB.prepare("INSERT OR IGNORE INTO attempts (id,link_id,state,started_at,expires_at,ai_consent,ai_consent_at) VALUES (?,?,'in_progress',?,?,?,?)")
-        .bind(attemptId, link.id, now, expiresAt, data.aiConsent === true ? 1 : 0, data.aiConsent === true ? now : null).run();
+      newClientToken = randomToken(32);
+      const clientSessionHash = await sha256(newClientToken);
+      await env.DB.prepare("INSERT OR IGNORE INTO attempts (id,link_id,state,started_at,expires_at,ai_consent,ai_consent_at,client_session_hash,client_session_expires_at) VALUES (?,?,'in_progress',?,?,?,?,?,?)")
+        .bind(attemptId, link.id, now, expiresAt, data.aiConsent === true ? 1 : 0, data.aiConsent === true ? now : null, clientSessionHash, expiresAt).run();
       await env.DB.prepare("UPDATE assessment_links SET status='started',started_at=? WHERE id=? AND status='active'")
         .bind(now, link.id).run();
       attempt = await env.DB.prepare("SELECT id,state,expires_at,ai_consent,ai_consent_at FROM attempts WHERE link_id=?").bind(link.id).first();
