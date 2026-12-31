@@ -64,7 +64,23 @@ async function adminRoute(request, env, url) {
     await audit(env, "client.created", "client", clientId);
     return json({ client: { id: clientId, name, createdAt: now } }, 201);
   }
-  const clientDelete = path.match(/^\/api\/admin\/clients\/([0-9a-f-]+)\/delete$/);\n  if (clientDelete && method === "POST") {\n    const clientId = clientDelete[1], now = nowSeconds();\n    const client = await env.DB.prepare("SELECT id FROM clients WHERE id=? AND deleted_at IS NULL").bind(clientId).first();\n    if (!client) return fail("پرونده مراجع پیدا نشد.", 404);\n    await env.DB.batch([\n      env.DB.prepare("DELETE FROM ai_reports WHERE result_id IN (SELECT id FROM results WHERE attempt_id IN (SELECT id FROM attempts WHERE link_id IN (SELECT id FROM assessment_links WHERE client_id=?)))").bind(clientId),\n      env.DB.prepare("DELETE FROM results WHERE attempt_id IN (SELECT id FROM attempts WHERE link_id IN (SELECT id FROM assessment_links WHERE client_id=?))").bind(clientId),\n      env.DB.prepare("DELETE FROM responses WHERE attempt_id IN (SELECT id FROM attempts WHERE link_id IN (SELECT id FROM assessment_links WHERE client_id=?))").bind(clientId),\n      env.DB.prepare("DELETE FROM attempts WHERE link_id IN (SELECT id FROM assessment_links WHERE client_id=?)").bind(clientId),\n      env.DB.prepare("DELETE FROM assessment_links WHERE client_id=?").bind(clientId),\n      env.DB.prepare("DELETE FROM clients WHERE id=?").bind(clientId)\n    ]);\n    await audit(env, "client.deleted", "client", clientId, { deletedAt: now });\n    return json({ ok: true });\n  }\n  if (path === "/api/admin/links" && method === "GET") {
+  const clientDelete = path.match(/^\/api\/admin\/clients\/([0-9a-f-]+)\/delete$/);
+  if (clientDelete && method === "POST") {
+    const clientId = clientDelete[1], now = nowSeconds();
+    const client = await env.DB.prepare("SELECT id FROM clients WHERE id=? AND deleted_at IS NULL").bind(clientId).first();
+    if (!client) return fail("پرونده مراجع پیدا نشد.", 404);
+    await env.DB.batch([
+      env.DB.prepare("DELETE FROM ai_reports WHERE result_id IN (SELECT id FROM results WHERE attempt_id IN (SELECT id FROM attempts WHERE link_id IN (SELECT id FROM assessment_links WHERE client_id=?)))").bind(clientId),
+      env.DB.prepare("DELETE FROM results WHERE attempt_id IN (SELECT id FROM attempts WHERE link_id IN (SELECT id FROM assessment_links WHERE client_id=?))").bind(clientId),
+      env.DB.prepare("DELETE FROM responses WHERE attempt_id IN (SELECT id FROM attempts WHERE link_id IN (SELECT id FROM assessment_links WHERE client_id=?))").bind(clientId),
+      env.DB.prepare("DELETE FROM attempts WHERE link_id IN (SELECT id FROM assessment_links WHERE client_id=?)").bind(clientId),
+      env.DB.prepare("DELETE FROM assessment_links WHERE client_id=?").bind(clientId),
+      env.DB.prepare("DELETE FROM clients WHERE id=?").bind(clientId)
+    ]);
+    await audit(env, "client.deleted", "client", clientId, { deletedAt: now });
+    return json({ ok: true });
+  }
+  if (path === "/api/admin/links" && method === "GET") {
     await env.DB.prepare("UPDATE assessment_links SET status='expired' WHERE status IN ('active','started') AND expires_at <= ?").bind(nowSeconds()).run();
     const rows = await env.DB.prepare(`SELECT l.id,l.client_id,l.status,l.created_at,l.expires_at,l.started_at,l.completed_at,
       c.name_ciphertext,a.assessment_id,a.version,a.title
