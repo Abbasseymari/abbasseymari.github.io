@@ -4,6 +4,8 @@
 
 ## ۱. ساخت پایگاه داده مستقل
 
+Node.js نسخه ۲۲ و Wrangler نسخه ۴٫۳۶ یا جدیدتر لازم است. پیکربندی Rate Limiting در Wrangler به نسخه ۴٫۳۶ یا جدیدتر نیاز دارد.
+
 در پوشه `cloudflare/private-assessment-worker`:
 
 ```bash
