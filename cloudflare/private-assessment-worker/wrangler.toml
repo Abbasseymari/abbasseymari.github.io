@@ -10,7 +10,7 @@ migrations_dir = "migrations"
 
 [[ratelimits]]
 name = "AUTH_LIMITER"
-namespace_id = "REPLACE_AFTER_CREATING_RATE_LIMIT"
+namespace_id = "2026123194"
 simple = { limit = 8, period = 60 }
 
 [vars]
