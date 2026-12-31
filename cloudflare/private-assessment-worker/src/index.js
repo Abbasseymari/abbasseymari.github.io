@@ -105,14 +105,14 @@ async function adminRoute(request, env, url) {
     return json({ ok: true });
   }
   if (path === "/api/admin/results" && method === "GET") {
-    const rows = await env.DB.prepare(`SELECT r.id,r.created_at,av.title,av.assessment_id,c.name_ciphertext
+    const rows = await env.DB.prepare(`SELECT r.id,r.created_at,av.title,av.assessment_id,c.name_ciphertext,a.ai_consent
       FROM results r JOIN attempts a ON a.id=r.attempt_id
       JOIN assessment_links l ON l.id=a.link_id JOIN clients c ON c.id=l.client_id
       JOIN assessment_versions av ON av.id=l.assessment_version_id
       ORDER BY r.created_at DESC LIMIT 300`).all();
     const results = await Promise.all(rows.results.map(async row => ({
       id: row.id, createdAt: row.created_at, assessmentTitle: row.title,
-      assessmentId: row.assessment_id, clientName: (await decryptJson(row.name_ciphertext, env)).name
+      assessmentId: row.assessment_id, aiConsent: row.ai_consent === 1, clientName: (await decryptJson(row.name_ciphertext, env)).name
     })));
     return json({ results });
   }
