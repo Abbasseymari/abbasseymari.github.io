@@ -81,7 +81,9 @@ async function adminRoute(request, env, url) {
     return json({ ok: true });
   }
   if (path === "/api/admin/links" && method === "GET") {
-    await env.DB.prepare("UPDATE assessment_links SET status='expired' WHERE status IN ('active','started') AND expires_at <= ?").bind(nowSeconds()).run();
+    const now = nowSeconds();
+    await env.DB.prepare("UPDATE attempts SET state='expired' WHERE state='in_progress' AND expires_at <= ?").bind(now).run();
+    await env.DB.prepare("UPDATE assessment_links SET status='expired' WHERE status IN ('active','started') AND (expires_at <= ? OR id IN (SELECT link_id FROM attempts WHERE state='expired'))").bind(now).run();
     const rows = await env.DB.prepare(`SELECT l.id,l.client_id,l.status,l.created_at,l.expires_at,l.started_at,l.completed_at,
       c.name_ciphertext,a.assessment_id,a.version,a.title
       FROM assessment_links l JOIN clients c ON c.id=l.client_id
@@ -135,6 +137,7 @@ async function adminRoute(request, env, url) {
   }
   const aiMatch = path.match(/^\/api\/admin\/results\/([0-9a-f-]+)\/ai$/);
   if (aiMatch && method === "POST") {
+    if (!await checkRateLimit(request, env, "ai")) return fail("تعداد درخواست‌های تحلیل بیش از حد مجاز است.", 429);
     if (!env.AI) return fail("سرویس هوش مصنوعی در Cloudflare متصل نشده است.", 503);
     const row = await env.DB.prepare("SELECT r.id,r.result_ciphertext,a.ai_consent,a.ai_consent_at,av.assessment_id,av.version FROM results r JOIN attempts a ON a.id=r.attempt_id JOIN assessment_links l ON l.id=a.link_id JOIN assessment_versions av ON av.id=l.assessment_version_id WHERE r.id=?").bind(aiMatch[1]).first();
     if (!row) return fail("نتیجه پیدا نشد.", 404);
