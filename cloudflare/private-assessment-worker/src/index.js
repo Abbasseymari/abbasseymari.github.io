@@ -237,9 +237,11 @@ async function publicRoute(request, env, url) {
 
   if (url.pathname === "/api/public/save") {
     const attemptId = String(data.attemptId || "");
-    const attempt = await env.DB.prepare("SELECT id,state,expires_at FROM attempts WHERE id=? AND link_id=?")
+    const attempt = await env.DB.prepare("SELECT id,state,expires_at,client_session_hash,client_session_expires_at FROM attempts WHERE id=? AND link_id=?")
       .bind(attemptId, link.id).first();
     if (!attempt || attempt.state !== "in_progress" || attempt.expires_at <= now) return fail("فرصت پاسخ‌گویی به پایان رسیده است.", 410);
+    const clientToken = getCookie(request, "__Host-seymari_client");
+    if (!clientToken || attempt.client_session_expires_at <= now || await sha256(clientToken) !== attempt.client_session_hash) return fail("نشست اجرای آزمون معتبر نیست. از همان مرورگری که آزمون را شروع کرده‌اید ادامه دهید.", 403);
     if (!assessment.validateAnswers(data.answers, { partial: true })) return fail("ساختار پاسخ‌ها معتبر نیست.", 422);
     const encrypted = await encryptJson(data.answers, env);
     await env.DB.prepare(`INSERT INTO responses (attempt_id,answers_ciphertext,updated_at) VALUES (?,?,?)
@@ -267,7 +269,7 @@ async function publicRoute(request, env, url) {
     await env.DB.prepare("UPDATE assessment_links SET status='completed',completed_at=? WHERE id=?")
       .bind(now, link.id).run();
     await audit(env, "assessment.submitted", "link", link.id, { assessmentId: assessment.id });
-    return json({ submitted: true, message: "پاسخ‌های شما با موفقیت ثبت شد." });
+    return json({ submitted: true, message: "پاسخ‌های شما با موفقیت ثبت شد." }, 200, { "Set-Cookie": clearClientCookie() });
   }
   return fail("مسیر موردنظر پیدا نشد.", 404);
 }
