@@ -2,7 +2,7 @@ name = "seymari-private-assessments"
 main = "src/index.js"
 compatibility_date = "2026-12-31"
 
-[[d1_databases]]
+[ai]\nbinding = "AI"\n\n[[d1_databases]]
 binding = "DB"
 database_name = "seymari-private-assessments-db"
 database_id = "REPLACE_AFTER_CREATING_D1"
