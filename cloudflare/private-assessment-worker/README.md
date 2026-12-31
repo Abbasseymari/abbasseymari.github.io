@@ -20,8 +20,42 @@
 2. اجرای migration موجود در `migrations/0001_initial.sql`.
 3. اتصال D1 با Binding به نام `DB`.
 4. ساخت Rate Limiting binding با نام `AUTH_LIMITER`.
-5. تنظیم Secrets: `ADMIN_PASSWORD_SALT`، `ADMIN_PASSWORD_HASH`، `DATA_ENCRYPTION_KEY`.
+5. تولید مقادیر امن با `ADMIN_PASSWORD=<رمز-قوی> npm run secrets` و ثبت خروجی به‌عنوان Secrets با نام‌های `ADMIN_PASSWORD_SALT`، `ADMIN_PASSWORD_HASH` و `DATA_ENCRYPTION_KEY`.
 6. تنظیم Custom Domain برای Worker روی `private-api.seymari.ir`.
 7. میزبانی رابط کاربری روی `https://seymari.ir/private/` یا دامنه خصوصی مورد تأیید.
 
 **مهم:** تا زمان انتخاب آزمون‌های نسخه اول، فهرست آزمون‌های قابل استفاده خالی می‌ماند. آزمون‌های موجود سایت نباید صرفاً با لینک‌دهی به صفحات عمومی به این سامانه متصل شوند؛ سؤال‌ها و نمره‌گذاری باید در سمت سرور ارائه و اجرا شوند.
+
+## APIهای پیاده‌سازی‌شده
+
+### مدیریت (نیازمند نشست مدیر)
+- `POST /api/admin/login`
+- `POST /api/admin/logout`
+- `GET /api/admin/me`
+- `GET|POST /api/admin/clients`
+- `POST /api/admin/clients/:id/delete`
+- `GET|POST /api/admin/links`
+- `POST /api/admin/links/:id/revoke`
+- `GET /api/admin/results`
+- `GET /api/admin/results/:id`
+- `POST /api/admin/results/:id/ai` (فقط در صورت ثبت رضایت جداگانه مراجع)
+
+### اجرای مراجع (نیازمند توکن لینک)
+- `POST /api/public/resolve`
+- `POST /api/public/start`
+- `POST /api/public/save`
+- `POST /api/public/submit`
+
+توکن لینک در fragment صفحه قرار می‌گیرد و مرورگر آن را در sessionStorage همان زبانه نگه می‌دارد تا ادامه آزمون پس از refresh ممکن باشد. توکن به‌صورت path یا query به API ارسال نمی‌شود.
+
+## قرارداد ماژول آزمون خصوصی
+
+هر ماژول فعال در `src/assessments/catalog.js` باید این قرارداد را رعایت کند:
+- `id`, `version`, `title`, `description`, `instructions`
+- `items`: آرایه سؤال‌ها با `id`, `prompt` و `options`؛ هر گزینه شامل `key` و `label` است. فقط `key` و `label` به صفحه مراجع فرستاده می‌شود؛ امتیازها و قواعد نمره‌گذاری در Worker می‌مانند.
+- `validateAnswers(answers, { partial })`: اعتبارسنجی پاسخ‌های ناقص/کامل و بازگرداندن boolean.
+- `score(answers)`: محاسبه نمره استاندارد در سمت سرور.
+- `scoringVersion`: شناسه نسخه الگوریتم نمره‌گذاری.
+- `buildAiPrompt(result)`: در صورت پشتیبانی تحلیل هوشمند، تولید system و prompt بدون نام یا مشخصات هویتی.
+
+تا زمان پیاده‌سازی ماژول و بررسی مجوز، هیچ آزمونی در فهرست پنل نمایش داده نمی‌شود.
