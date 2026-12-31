@@ -40,7 +40,7 @@ a{color:var(--green)}.empty{color:var(--muted);font-size:13px;padding:12px 0}
 <div class="stat"><strong id="activeCount">۰</strong><span>لینک‌های فعال</span></div>
 <div class="stat"><strong id="resultCount">۰</strong><span>ارزیابی تکمیل‌شده</span></div>
 </div>
-<section class="panel"><h2>ثبت مراجع</h2><form id="clientForm" class="grid"><div class="field"><label for="clientName">نام و نام خانوادگی</label><input id="clientName" required minlength="3" maxlength="120" autocomplete="off"></div><div class="field" style="align-self:end"><button class="btn" type="submit">ایجاد پرونده</button></div></form><p id="clientStatus" class="status"></p></section>
+<section class="panel"><h2>ثبت مراجع</h2><form id="clientForm" class="grid"><div class="field"><label for="clientName">نام و نام خانوادگی</label><input id="clientName" required minlength="3" maxlength="120" autocomplete="off"></div><div class="field" style="align-self:end"><button class="btn" type="submit">ایجاد پرونده</button></div></form><p id="clientStatus" class="status"></p><div id="clientList" class="list"></div></section>
 <section class="panel"><h2>ساخت لینک اختصاصی آزمون</h2><form id="linkForm">
 <div class="grid"><div class="field"><label for="clientSelect">مراجع</label><select id="clientSelect" required><option value="">ابتدا مراجع را ثبت کنید</option></select></div>
 <div class="field"><label for="assessmentSelect">آزمون منتخب</label><select id="assessmentSelect" required><option value="">در انتظار فعال‌سازی آزمون‌ها</option></select></div>
@@ -68,8 +68,9 @@ async function load(){
  const cs=$('clientSelect');cs.replaceChildren(new Option('انتخاب مراجع',''));clients.clients.forEach(c=>cs.add(new Option(c.name,c.id)));
  const as=$('assessmentSelect');as.replaceChildren(new Option(assessments.assessments.length?'انتخاب آزمون':'هنوز آزمونی فعال نیست',''));assessments.assessments.forEach(a=>as.add(new Option(a.title+' · '+a.itemCount+' سؤال',a.id)));
  $('createLink').disabled=!clients.clients.length||!assessments.assessments.length;
- renderLinks(links.links);renderResults(results.results);
+ renderClients(clients.clients);renderLinks(links.links);renderResults(results.results);
 }
+function renderClients(items){const root=$('clientList');root.replaceChildren();if(!items.length){root.append(node('p','هنوز پرونده‌ای ثبت نشده است.','empty'));return}items.forEach(client=>{const row=node('div','','item'),main=node('div','','item-main');main.append(node('div',client.name,'item-title'),node('div','شناسه: '+client.id,'item-meta'));const del=node('button','حذف پرونده و تمام نتایج','btn danger');del.addEventListener('click',async()=>{if(!confirm('با حذف این پرونده، تمام لینک‌ها، پاسخ‌ها، نمرات و گزارش‌های مرتبط نیز برای همیشه حذف می‌شوند. ادامه می‌دهید؟'))return;try{await call('/api/admin/clients/'+client.id+'/delete',{method:'POST',body:'{}'});await load()}catch(e){alert(e.message)}});row.append(main,del);root.append(row)})}
 function renderLinks(items){const root=$('links');root.replaceChildren();if(!items.length){root.append(node('p','هنوز لینکی ساخته نشده است.','empty'));return}
  items.forEach(item=>{const row=node('div','','item'),main=node('div','','item-main');main.append(node('div',item.clientName+' — '+item.assessmentTitle,'item-title'),node('div','وضعیت: '+item.status+' · انقضا: '+date(item.expiresAt),'item-meta'));row.append(main);
  if(['active','started'].includes(item.status)){const b=node('button','لغو لینک','btn danger');b.type='button';b.addEventListener('click',async()=>{if(!confirm('این لینک فوراً غیرفعال شود؟'))return;try{await call('/api/admin/links/'+item.id+'/revoke',{method:'POST',body:'{}'});await load()}catch(e){alert(e.message)}});row.append(b)}else row.append(node('span',item.status,'pill'));root.append(row)});
