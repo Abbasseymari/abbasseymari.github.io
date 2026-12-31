@@ -61,7 +61,8 @@ const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
 async function call(path,options={}){const response=await fetch(API+path,{...options,credentials:'include',cache:'no-store',headers:{'Content-Type':'application/json',...(options.headers||{})}});let data={};try{data=await response.json()}catch{}if(!response.ok)throw new Error(data.error||'ارتباط با سامانه برقرار نشد.');return data}
 function message(id,text,type=''){const el=$(id);el.textContent=text;el.className='status '+type}
 function node(tag,text,className){const el=document.createElement(tag);el.textContent=text;if(className)el.className=className;return el}
-function date(ts){return ts?new Date(ts*1000).toLocaleString('fa-IR'):'—'}\nfunction statusLabel(s){return ({active:'فعال',started:'در حال تکمیل',completed:'تکمیل‌شده',expired:'منقضی‌شده',revoked:'لغوشده'})[s]||s}
+function date(ts){return ts?new Date(ts*1000).toLocaleString('fa-IR'):'—'}
+function statusLabel(s){return ({active:'فعال',started:'در حال تکمیل',completed:'تکمیل‌شده',expired:'منقضی‌شده',revoked:'لغوشده'})[s]||s}
 function setLoggedIn(value){$('loginPanel').classList.toggle('hidden',value);$('app').classList.toggle('hidden',!value);$('logout').classList.toggle('hidden',!value)}
 async function load(){
  const [clients,assessments,links,results]=await Promise.all([call('/api/admin/clients'),call('/api/admin/assessments'),call('/api/admin/links'),call('/api/admin/results')]);
