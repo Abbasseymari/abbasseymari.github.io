@@ -156,8 +156,11 @@ async function adminRoute(request, env, url) {
     if (!versionRow || !getAssessment(assessmentId, versionRow.version)) return fail("محتوای خصوصی این آزمون هنوز وارد سامانه نشده است.", 422);
     const content = await decryptJson(versionRow.content_ciphertext, env);
     if (!Array.isArray(content.items) || !content.items.length) return fail("بانک سؤال این آزمون معتبر نیست.", 503);
-    const ttl = Math.min(Math.max(Number(data.linkTtlSeconds || env.CLIENT_LINK_DEFAULT_TTL_SECONDS || 259200), 3600), 2592000);
-    const attemptTtl = Math.min(Math.max(Number(data.attemptTtlSeconds || env.CLIENT_ATTEMPT_TTL_SECONDS || 3600), 900), 86400);
+    const requestedLinkTtl = Number(data.linkTtlSeconds ?? env.CLIENT_LINK_DEFAULT_TTL_SECONDS ?? 259200);
+    const requestedAttemptTtl = Number(data.attemptTtlSeconds ?? env.CLIENT_ATTEMPT_TTL_SECONDS ?? 3600);
+    if (!Number.isFinite(requestedLinkTtl) || !Number.isFinite(requestedAttemptTtl)) return fail("مدت اعتبار لینک یا مهلت آزمون معتبر نیست.", 422);
+    const ttl = Math.min(Math.max(Math.floor(requestedLinkTtl), 3600), 2592000);
+    const attemptTtl = Math.min(Math.max(Math.floor(requestedAttemptTtl), 900), 86400);
     const token = randomToken(32), tokenHash = await sha256(token), linkId = id(), now = nowSeconds();
     const versionId = versionRow.id;
     await env.DB.prepare("INSERT INTO assessment_links (id,client_id,assessment_version_id,token_hash,status,created_at,expires_at,attempt_ttl_seconds) VALUES (?,?,?,?,?,?,?,?)")
