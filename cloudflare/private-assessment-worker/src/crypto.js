@@ -12,26 +12,27 @@ function fromBase64(value) {
 }
 function decodeAdminSecret(value, name, expectedBytes) {
   if (typeof value !== "string" || !/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(value)) {
-    throw new Error(name + "_INVALID_BASE64");
+    throw new Error("ADMIN_AUTH_" + name.replace("ADMIN_PASSWORD_", "") + "_INVALID_BASE64");
   }
   let decoded;
   try { decoded = fromBase64(value); } catch { throw new Error(name + "_INVALID_BASE64"); }
   if (toBase64(decoded) !== value || decoded.byteLength !== expectedBytes) {
-    throw new Error(name + "_INVALID_LENGTH_OR_ENCODING");
+    throw new Error("ADMIN_AUTH_" + name.replace("ADMIN_PASSWORD_", "") + "_INVALID_LENGTH_OR_ENCODING");
   }
   return decoded;
 }
 export function randomToken(bytes = 32) {
   const value = new Uint8Array(bytes);
   crypto.getRandomValues(value);
-  return toBase64(value).split("+").join("-").split("/").join("_").replace(/=+$/g, "");
+  return toBase64(value).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
 }
 export async function sha256(value) {
   const digest = await crypto.subtle.digest("SHA-256", encoder.encode(value));
   return toBase64(new Uint8Array(digest));
 }
 export async function verifyAdminPassword(password, env) {
-  if (!env.ADMIN_PASSWORD_HASH || !env.ADMIN_PASSWORD_SALT) throw new Error("ADMIN_AUTH_SECRET_MISSING");
+  if (!env.ADMIN_PASSWORD_SALT) throw new Error("ADMIN_AUTH_SALT_MISSING");
+  if (!env.ADMIN_PASSWORD_HASH) throw new Error("ADMIN_AUTH_HASH_MISSING");
   const salt = decodeAdminSecret(env.ADMIN_PASSWORD_SALT, "ADMIN_PASSWORD_SALT", 16);
   const expected = decodeAdminSecret(env.ADMIN_PASSWORD_HASH, "ADMIN_PASSWORD_HASH", 32);
   try {
