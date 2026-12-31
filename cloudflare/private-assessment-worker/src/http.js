@@ -56,3 +56,10 @@ export async function checkRateLimit(request, env, prefix) {
   const result = await env.AUTH_LIMITER.limit({ key: prefix + ":" + ip });
   return result.success;
 }
+
+export function setClientCookie(token, maxAge) {
+  return `__Host-seymari_client=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
+}
+export function clearClientCookie() {
+  return "__Host-seymari_client=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0";
+}
