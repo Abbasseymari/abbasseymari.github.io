@@ -8,7 +8,7 @@ binding = "AI"
 [[d1_databases]]
 binding = "DB"
 database_name = "seymari-private-assessments-db"
-database_id = "REPLACE_AFTER_CREATING_D1"
+database_id = "accf61eb-2b47-45b4-8a2b-c9dd1126972d"
 migrations_dir = "migrations"
 
 [[ratelimits]]
