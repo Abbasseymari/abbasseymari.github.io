@@ -117,19 +117,97 @@ async function adminRoute(request, env, url) {
   }
   return fail("مسیر موردنظر پیدا نشد.", 404);
 }
-async function publicRoute(request, env, url) {
-  if (url.pathname !== "/api/public/resolve" || request.method !== "POST") return fail("مسیر موردنظر پیدا نشد.", 404);
-  const data = await body(request, 5000);
-  const token = typeof data.token === "string" ? data.token : "";
-  if (token.length < 40 || token.length > 100) return fail("پیوند معتبر نیست.", 404);
+async function getPublicLink(token, env) {
+  if (typeof token !== "string" || token.length < 40 || token.length > 100) return null;
   const tokenHash = await sha256(token), now = nowSeconds();
-  const row = await env.DB.prepare(`SELECT l.id,l.status,l.expires_at,l.attempt_ttl_seconds,l.started_at,l.completed_at,
-    a.id AS assessment_version_id,a.assessment_id,a.version,a.title,a.config_json
-    FROM assessment_links l JOIN assessment_versions a ON a.id=l.assessment_version_id WHERE l.token_hash=?`).bind(tokenHash).first();
-  if (!row || row.status === "revoked" || row.status === "completed" || row.status === "expired" || row.expires_at <= now) return fail("این پیوند منقضی شده یا دیگر قابل استفاده نیست.", 410);
-  const assessment = getAssessment(row.assessment_id, row.version);
+  return env.DB.prepare(`SELECT l.id,l.client_id,l.status,l.expires_at,l.attempt_ttl_seconds,
+    a.id AS assessment_version_id,a.assessment_id,a.version,a.title
+    FROM assessment_links l JOIN assessment_versions a ON a.id=l.assessment_version_id
+    WHERE l.token_hash=?`).bind(tokenHash).first();
+}
+function publicAssessment(assessment) {
+  return {
+    id: assessment.id, title: assessment.title, description: assessment.description,
+    instructions: assessment.instructions,
+    questions: assessment.items.map(item => ({ id: item.id, prompt: item.prompt, options: item.options }))
+  };
+}
+async function publicRoute(request, env, url) {
+  if (request.method !== "POST") return fail("روش درخواست مجاز نیست.", 405);
+  const data = await body(request, 30000);
+  const link = await getPublicLink(data.token, env), now = nowSeconds();
+  if (!link || link.status === "revoked" || link.status === "completed" || link.status === "expired" || link.expires_at <= now) {
+    return fail("این پیوند منقضی شده یا دیگر قابل استفاده نیست.", 410);
+  }
+  const assessment = getAssessment(link.assessment_id, link.version);
   if (!assessment) return fail("این آزمون موقتاً در دسترس نیست.", 503);
-  return json({ assessment: { id: assessment.id, title: assessment.title, description: assessment.description, itemCount: assessment.items.length, instructions: assessment.instructions }, state: row.status });
+
+  if (url.pathname === "/api/public/resolve") {
+    const attempt = await env.DB.prepare("SELECT id,state,expires_at FROM attempts WHERE link_id=?").bind(link.id).first();
+    return json({
+      assessment: { id: assessment.id, title: assessment.title, description: assessment.description, itemCount: assessment.items.length, instructions: assessment.instructions },
+      state: link.status,
+      attempt: attempt && attempt.state === "in_progress" && attempt.expires_at > now ? { id: attempt.id, expiresAt: attempt.expires_at } : null
+    });
+  }
+
+  if (url.pathname === "/api/public/start") {
+    let attempt = await env.DB.prepare("SELECT id,state,expires_at FROM attempts WHERE link_id=?").bind(link.id).first();
+    if (attempt?.state === "submitted") return fail("این آزمون قبلاً تکمیل شده است.", 409);
+    if (attempt && attempt.expires_at <= now) {
+      await env.DB.prepare("UPDATE attempts SET state='expired' WHERE id=?").bind(attempt.id).run();
+      await env.DB.prepare("UPDATE assessment_links SET status='expired' WHERE id=?").bind(link.id).run();
+      return fail("مهلت تکمیل آزمون به پایان رسیده است.", 410);
+    }
+    if (!attempt) {
+      const attemptId = id(), expiresAt = Math.min(now + link.attempt_ttl_seconds, link.expires_at);
+      await env.DB.prepare("INSERT INTO attempts (id,link_id,state,started_at,expires_at) VALUES (?,?,'in_progress',?,?)")
+        .bind(attemptId, link.id, now, expiresAt).run();
+      await env.DB.prepare("UPDATE assessment_links SET status='started',started_at=? WHERE id=? AND status='active'")
+        .bind(now, link.id).run();
+      attempt = { id: attemptId, state: "in_progress", expires_at: expiresAt };
+      await audit(env, "assessment.started", "link", link.id);
+    }
+    const saved = await env.DB.prepare("SELECT answers_ciphertext FROM responses WHERE attempt_id=?").bind(attempt.id).first();
+    const answers = saved ? await decryptJson(saved.answers_ciphertext, env) : {};
+    return json({ attemptId: attempt.id, expiresAt: attempt.expires_at, assessment: publicAssessment(assessment), answers });
+  }
+
+  if (url.pathname === "/api/public/save") {
+    const attemptId = String(data.attemptId || "");
+    const attempt = await env.DB.prepare("SELECT id,state,expires_at FROM attempts WHERE id=? AND link_id=?")
+      .bind(attemptId, link.id).first();
+    if (!attempt || attempt.state !== "in_progress" || attempt.expires_at <= now) return fail("فرصت پاسخ‌گویی به پایان رسیده است.", 410);
+    if (!assessment.validateAnswers(data.answers, { partial: true })) return fail("ساختار پاسخ‌ها معتبر نیست.", 422);
+    const encrypted = await encryptJson(data.answers, env);
+    await env.DB.prepare(`INSERT INTO responses (attempt_id,answers_ciphertext,updated_at) VALUES (?,?,?)
+      ON CONFLICT(attempt_id) DO UPDATE SET answers_ciphertext=excluded.answers_ciphertext,updated_at=excluded.updated_at`)
+      .bind(attemptId, encrypted, now).run();
+    await env.DB.prepare("UPDATE attempts SET last_saved_at=? WHERE id=?").bind(now, attemptId).run();
+    return json({ saved: true, savedAt: now });
+  }
+
+  if (url.pathname === "/api/public/submit") {
+    const attemptId = String(data.attemptId || "");
+    const attempt = await env.DB.prepare("SELECT id,state,expires_at FROM attempts WHERE id=? AND link_id=?")
+      .bind(attemptId, link.id).first();
+    if (!attempt || attempt.state !== "in_progress" || attempt.expires_at <= now) return fail("فرصت پاسخ‌گویی به پایان رسیده است.", 410);
+    const saved = await env.DB.prepare("SELECT answers_ciphertext FROM responses WHERE attempt_id=?").bind(attemptId).first();
+    if (!saved) return fail("پاسخی برای ثبت نهایی وجود ندارد.", 422);
+    const answers = await decryptJson(saved.answers_ciphertext, env);
+    if (!assessment.validateAnswers(answers, { partial: false })) return fail("همه سؤال‌های الزامی باید پاسخ داده شوند.", 422);
+    const scored = assessment.score(answers);
+    const resultId = id(), encryptedResult = await encryptJson(scored, env);
+    await env.DB.prepare("INSERT INTO results (id,attempt_id,scoring_version,result_ciphertext,created_at) VALUES (?,?,?,?,?)")
+      .bind(resultId, attemptId, assessment.scoringVersion, encryptedResult, now).run();
+    await env.DB.prepare("UPDATE attempts SET state='submitted',submitted_at=? WHERE id=? AND state='in_progress'")
+      .bind(now, attemptId).run();
+    await env.DB.prepare("UPDATE assessment_links SET status='completed',completed_at=? WHERE id=?")
+      .bind(now, link.id).run();
+    await audit(env, "assessment.submitted", "link", link.id, { assessmentId: assessment.id });
+    return json({ submitted: true, message: "پاسخ‌های شما با موفقیت ثبت شد." });
+  }
+  return fail("مسیر موردنظر پیدا نشد.", 404);
 }
 export default {
   async fetch(request, env) {
