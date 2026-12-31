@@ -78,9 +78,11 @@ async function adminRoute(request, env, url) {
       scoringConfig
     };
     const encryptedContent = await encryptJson(content, env);
-    await env.DB.prepare("UPDATE assessment_versions SET enabled=0 WHERE assessment_id=?").bind(assessmentId).run();
-    await env.DB.prepare("INSERT INTO assessment_versions (id,assessment_id,version,title,enabled,config_json,content_ciphertext,created_at) VALUES (?,?,?,?,1,?,?,?)")
-      .bind(versionId, assessmentId, version, title, JSON.stringify({ itemCount: data.items.length }), encryptedContent, now).run();
+    await env.DB.batch([
+      env.DB.prepare("UPDATE assessment_versions SET enabled=0 WHERE assessment_id=?").bind(assessmentId),
+      env.DB.prepare("INSERT INTO assessment_versions (id,assessment_id,version,title,enabled,config_json,content_ciphertext,created_at) VALUES (?,?,?,?,1,?,?,?)")
+        .bind(versionId, assessmentId, version, title, JSON.stringify({ itemCount: data.items.length }), encryptedContent, now)
+    ]);
     await audit(env, "assessment.imported", "assessment", versionId, { itemCount: data.items.length });
     return json({ ok: true, assessment: { id: assessmentId, version, title, itemCount: data.items.length } }, 201);
   }
