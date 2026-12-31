@@ -205,7 +205,8 @@ async function publicRoute(request, env, url) {
   }
 
   if (url.pathname === "/api/public/start") {
-    let attempt = await env.DB.prepare("SELECT id,state,expires_at,ai_consent,ai_consent_at FROM attempts WHERE link_id=?").bind(link.id).first();
+    let attempt = await env.DB.prepare("SELECT id,state,expires_at,ai_consent,ai_consent_at,client_session_hash,client_session_expires_at FROM attempts WHERE link_id=?").bind(link.id).first();
+    let newClientToken = "";
     if (attempt?.state === "submitted") return fail("این آزمون قبلاً تکمیل شده است.", 409);
     if (attempt && attempt.expires_at <= now) {
       await env.DB.prepare("UPDATE attempts SET state='expired' WHERE id=?").bind(attempt.id).run();
@@ -221,13 +222,17 @@ async function publicRoute(request, env, url) {
         .bind(attemptId, link.id, now, expiresAt, data.aiConsent === true ? 1 : 0, data.aiConsent === true ? now : null, clientSessionHash, expiresAt).run();
       await env.DB.prepare("UPDATE assessment_links SET status='started',started_at=? WHERE id=? AND status='active'")
         .bind(now, link.id).run();
-      attempt = await env.DB.prepare("SELECT id,state,expires_at,ai_consent,ai_consent_at FROM attempts WHERE link_id=?").bind(link.id).first();
+      attempt = await env.DB.prepare("SELECT id,state,expires_at,ai_consent,ai_consent_at,client_session_hash,client_session_expires_at FROM attempts WHERE link_id=?").bind(link.id).first();
       if (!attempt) return fail("شروع آزمون انجام نشد. لطفاً دوباره تلاش کنید.", 503);
+      if (attempt.client_session_hash !== clientSessionHash) return fail("این پیوند هم‌زمان در مرورگر دیگری شروع شده است. برای دریافت لینک تازه با درمانگر تماس بگیرید.", 409);
       await audit(env, "assessment.started", "link", link.id);
+    } else {
+      const clientToken = getCookie(request, "__Host-seymari_client");
+      if (!clientToken || attempt.client_session_expires_at <= now || await sha256(clientToken) !== attempt.client_session_hash) return fail("این آزمون قبلاً در مرورگر دیگری شروع شده است یا نشست آن در دسترس نیست. برای دریافت لینک تازه با درمانگر تماس بگیرید.", 403);
     }
     const saved = await env.DB.prepare("SELECT answers_ciphertext FROM responses WHERE attempt_id=?").bind(attempt.id).first();
     const answers = saved ? await decryptJson(saved.answers_ciphertext, env) : {};
-    return json({ attemptId: attempt.id, expiresAt: attempt.expires_at, aiConsent: attempt.ai_consent === 1, assessment: publicAssessment(assessment), answers });
+    return json({ attemptId: attempt.id, expiresAt: attempt.expires_at, aiConsent: attempt.ai_consent === 1, assessment: publicAssessment(assessment), answers }, 200, newClientToken ? { "Set-Cookie": setClientCookie(newClientToken, Math.max(0, attempt.client_session_expires_at - now)) } : {});
   }
 
   if (url.pathname === "/api/public/save") {
