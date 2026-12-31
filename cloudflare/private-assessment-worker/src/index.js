@@ -221,15 +221,15 @@ async function getPublicLink(token, env) {
   if (typeof token !== "string" || token.length < 40 || token.length > 100) return null;
   const tokenHash = await sha256(token), now = nowSeconds();
   return env.DB.prepare(`SELECT l.id,l.client_id,l.status,l.expires_at,l.attempt_ttl_seconds,
-    a.id AS assessment_version_id,a.assessment_id,a.version,a.title
+    a.id AS assessment_version_id,a.assessment_id,a.version,a.title,a.content_ciphertext
     FROM assessment_links l JOIN assessment_versions a ON a.id=l.assessment_version_id
     WHERE l.token_hash=?`).bind(tokenHash).first();
 }
-function publicAssessment(assessment) {
+function publicAssessment(assessment, content, title) {
   return {
-    id: assessment.id, title: assessment.title, description: assessment.description,
-    instructions: assessment.instructions,
-    questions: assessment.items.map(item => ({ id: item.id, prompt: item.prompt, options: item.options.map(option => ({ value: option.key, label: option.label })) }))
+    id: assessment.id, title, description: content.description,
+    instructions: content.instructions,
+    questions: content.items.map(item => ({ id: item.id, prompt: item.prompt, options: item.options.map(option => ({ value: option.key, label: option.label })) }))
   };
 }
 async function publicRoute(request, env, url) {
@@ -241,11 +241,13 @@ async function publicRoute(request, env, url) {
   }
   const assessment = getAssessment(link.assessment_id, link.version);
   if (!assessment) return fail("این آزمون موقتاً در دسترس نیست.", 503);
+  const content = await decryptJson(link.content_ciphertext, env);
+  if (!Array.isArray(content.items) || !content.items.length) return fail("بانک سؤال این آزمون در دسترس نیست.", 503);
 
   if (url.pathname === "/api/public/resolve") {
     const attempt = await env.DB.prepare("SELECT id,state,expires_at,ai_consent,ai_consent_at,client_session_hash,client_session_expires_at FROM attempts WHERE link_id=?").bind(link.id).first();
     return json({
-      assessment: { id: assessment.id, title: assessment.title, description: assessment.description, itemCount: assessment.items.length, instructions: assessment.instructions },
+      assessment: { id: assessment.id, title: link.title, description: content.description, itemCount: content.items.length, instructions: content.instructions },
       state: link.status,
       attempt: attempt && attempt.state === "in_progress" && attempt.expires_at > now ? { id: attempt.id, expiresAt: attempt.expires_at } : null
     });
@@ -279,7 +281,7 @@ async function publicRoute(request, env, url) {
     }
     const saved = await env.DB.prepare("SELECT answers_ciphertext FROM responses WHERE attempt_id=?").bind(attempt.id).first();
     const answers = saved ? await decryptJson(saved.answers_ciphertext, env) : {};
-    return json({ attemptId: attempt.id, expiresAt: attempt.expires_at, aiConsent: attempt.ai_consent === 1, assessment: publicAssessment(assessment), answers }, 200, newClientToken ? { "Set-Cookie": setClientCookie(newClientToken, Math.max(0, attempt.client_session_expires_at - now)) } : {});
+    return json({ attemptId: attempt.id, expiresAt: attempt.expires_at, aiConsent: attempt.ai_consent === 1, assessment: publicAssessment(assessment, content, link.title), answers }, 200, newClientToken ? { "Set-Cookie": setClientCookie(newClientToken, Math.max(0, attempt.client_session_expires_at - now)) } : {});
   }
 
   if (url.pathname === "/api/public/save") {
@@ -289,7 +291,7 @@ async function publicRoute(request, env, url) {
     if (!attempt || attempt.state !== "in_progress" || attempt.expires_at <= now) return fail("فرصت پاسخ‌گویی به پایان رسیده است.", 410);
     const clientToken = getCookie(request, "__Host-seymari_client");
     if (!clientToken || attempt.client_session_expires_at <= now || await sha256(clientToken) !== attempt.client_session_hash) return fail("نشست اجرای آزمون معتبر نیست. از همان مرورگری که آزمون را شروع کرده‌اید ادامه دهید.", 403);
-    if (!assessment.validateAnswers(data.answers, { partial: true })) return fail("ساختار پاسخ‌ها معتبر نیست.", 422);
+    if (!assessment.validateAnswers(data.answers, content.items, { partial: true })) return fail("ساختار پاسخ‌ها معتبر نیست.", 422);
     const encrypted = await encryptJson(data.answers, env);
     await env.DB.prepare(`INSERT INTO responses (attempt_id,answers_ciphertext,updated_at) VALUES (?,?,?)
       ON CONFLICT(attempt_id) DO UPDATE SET answers_ciphertext=excluded.answers_ciphertext,updated_at=excluded.updated_at`)
@@ -308,8 +310,8 @@ async function publicRoute(request, env, url) {
     const saved = await env.DB.prepare("SELECT answers_ciphertext FROM responses WHERE attempt_id=?").bind(attemptId).first();
     if (!saved) return fail("پاسخی برای ثبت نهایی وجود ندارد.", 422);
     const answers = await decryptJson(saved.answers_ciphertext, env);
-    if (!assessment.validateAnswers(answers, { partial: false })) return fail("همه سؤال‌های الزامی باید پاسخ داده شوند.", 422);
-    const scored = assessment.score(answers);
+    if (!assessment.validateAnswers(answers, content.items, { partial: false })) return fail("همه سؤال‌های الزامی باید پاسخ داده شوند.", 422);
+    const scored = assessment.score(answers, content.scoringConfig);
     const resultId = id(), encryptedResult = await encryptJson(scored, env);
     await env.DB.prepare("INSERT INTO results (id,attempt_id,scoring_version,result_ciphertext,created_at) VALUES (?,?,?,?,?)")
       .bind(resultId, attemptId, assessment.scoringVersion, encryptedResult, now).run();
