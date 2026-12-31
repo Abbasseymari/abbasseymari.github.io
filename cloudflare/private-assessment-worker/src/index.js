@@ -186,13 +186,14 @@ async function adminRoute(request, env, url) {
   if (aiMatch && method === "POST") {
     if (!await checkRateLimit(request, env, "ai")) return fail("تعداد درخواست‌های تحلیل بیش از حد مجاز است.", 429);
     if (!env.AI) return fail("سرویس هوش مصنوعی در Cloudflare متصل نشده است.", 503);
-    const row = await env.DB.prepare("SELECT r.id,r.result_ciphertext,a.ai_consent,a.ai_consent_at,av.assessment_id,av.version FROM results r JOIN attempts a ON a.id=r.attempt_id JOIN assessment_links l ON l.id=a.link_id JOIN assessment_versions av ON av.id=l.assessment_version_id WHERE r.id=?").bind(aiMatch[1]).first();
+    const row = await env.DB.prepare("SELECT r.id,r.result_ciphertext,a.ai_consent,a.ai_consent_at,av.assessment_id,av.version,av.content_ciphertext FROM results r JOIN attempts a ON a.id=r.attempt_id JOIN assessment_links l ON l.id=a.link_id JOIN assessment_versions av ON av.id=l.assessment_version_id WHERE r.id=?").bind(aiMatch[1]).first();
     if (!row) return fail("نتیجه پیدا نشد.", 404);
     if (row.ai_consent !== 1 || !row.ai_consent_at) return fail("مراجع برای پردازش هوش مصنوعی رضایت نداده است.", 403);
     const assessment = getAssessment(row.assessment_id, row.version);
     if (!assessment?.buildAiPrompt) return fail("تحلیل هوشمند برای این آزمون آماده نشده است.", 422);
     const result = await decryptJson(row.result_ciphertext, env);
-    const { system, prompt } = assessment.buildAiPrompt(result);
+    const assessmentContent = await decryptJson(row.content_ciphertext, env);
+    const { system, prompt } = assessment.buildAiPrompt(result, assessmentContent.scoringConfig);
     const model = env.MODEL || "@cf/google/gemma-4-26b-a4b-it";
     const generated = await env.AI.run(model, { messages: [{ role: "system", content: system }, { role: "user", content: JSON.stringify(prompt) }], chat_template_kwargs: { enable_thinking: false }, max_completion_tokens: 2200, temperature: 0.2 });
     const report = generated?.response || generated?.choices?.[0]?.message?.content || "";
