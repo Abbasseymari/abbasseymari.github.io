@@ -12,7 +12,7 @@
 @font-face{font-family:Vazir;src:url('/assets/fonts/Vazir.ttf') format('truetype');font-weight:400;font-display:swap}
 @font-face{font-family:Vazir;src:url('/assets/fonts/Vazir-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
 @font-face{font-family:'IP Poster';src:url('/assets/fonts/MRT_poster.ttf') format('truetype');font-weight:400;font-display:swap}
-:root{--bg:#101d1b;--panel:#1a302b;--panel2:#203a33;--cream:#f1eee5;--muted:#b6c2b9;--lime:#d8e6a8;--line:rgba(225,239,225,.13);--danger:#f0b5a9}
+:root{--bg:#101d1b;--panel:#1a302b;--panel2:#203a33;--cream:#f1eee5;--muted:#c6d1c9;--lime:#d8e6a8;--line:rgba(225,239,225,.13);--danger:#f0b5a9}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 0%,rgba(72,119,91,.16),transparent 40%),var(--bg);color:var(--cream);font:16px/2 Vazir,Tahoma,sans-serif}
@@ -27,14 +27,14 @@ main{padding:38px 0 75px}
 .intro{margin-bottom:22px}
 .intro h1{font:400 clamp(34px,5vw,52px)/1.6 'IP Poster',Vazir,sans-serif;margin:7px 0 8px}
 .intro p{color:var(--muted);margin:0;line-height:2.1}
-.notice{border:1px solid rgba(216,230,168,.23);background:rgba(216,230,168,.055);padding:15px 18px;border-radius:15px;margin:18px 0 22px;color:#dce5d8;font-size:13px}
+.notice{border:1px solid rgba(216,230,168,.23);background:rgba(216,230,168,.055);padding:15px 18px;border-radius:15px;margin:18px 0 22px;color:#e5ebe4;font-size:14px;line-height:2}
 .notice strong{color:var(--lime)}
 .quiz,.result{border:1px solid var(--line);background:linear-gradient(145deg,rgba(32,58,51,.9),rgba(25,47,41,.96));border-radius:21px;padding:clamp(18px,4vw,32px);box-shadow:0 22px 65px rgba(0,0,0,.18)}
 .quiz-head{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px}
 .quiz-head strong{color:var(--lime);font-weight:500}
 .progress{height:6px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;margin:12px 0 22px}
 .progress span{display:block;height:100%;width:0;background:var(--lime);transition:width .25s}
-.instruction{font-size:13px;color:var(--muted);margin:0 0 15px}
+.instruction{font-size:14px;color:var(--muted);margin:0 0 15px}
 .question-title{font:400 clamp(21px,3.8vw,28px)/1.85 'IP Poster',Vazir,sans-serif;margin:0 0 19px}
 .choices{display:grid;grid-template-columns:1fr 1fr;gap:13px}
 .choice{min-height:170px;text-align:right;padding:20px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.035);color:var(--cream);cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:12px;transition:border-color .2s,background .2s,transform .2s}
@@ -67,7 +67,7 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:#91a196;font-size:1
 .question-title,.choices,.choices *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .ai-report{margin:24px 0;padding:20px;border:1px solid rgba(216,230,168,.24);border-radius:17px;background:rgba(216,230,168,.045)}
 .ai-report h2{font:400 22px 'IP Poster',Vazir,sans-serif;color:var(--lime);margin:0 0 8px}
-.ai-report>p{font-size:13px;color:var(--muted);margin:0 0 12px}
+.ai-report>p{font-size:14px;color:var(--muted);margin:0 0 12px}
 .ai-consent{display:flex;align-items:flex-start;gap:10px;font-size:12px;line-height:1.9;color:#d0dbd1;margin:14px 0}
 .ai-consent input{accent-color:var(--lime);width:18px;height:18px;flex:0 0 18px;margin:5px 0 0}
 .ai-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -76,30 +76,84 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:#91a196;font-size:1
 .ai-output{margin-top:16px;padding:17px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.025)}
 .ai-output h3{font:500 16px Vazir,sans-serif;color:var(--lime);margin:17px 0 6px}
 .ai-output h3:first-child{margin-top:0}
-.ai-output p{font-size:13px;line-height:2.1;color:#e0e7df;margin:0 0 10px}
-.ai-output ul{padding-right:22px;margin:7px 0 14px;color:#e0e7df;font-size:13px;line-height:2}
+.ai-output p{font-size:13px;line-height:2;color:#e0e7df;margin:0 0 9px}
+.ai-output ul{padding-right:21px;margin:7px 0 13px;color:#e0e7df;font-size:13px;line-height:1.95}
 .ai-output li{padding:2px 0}
+.ai-output strong{color:var(--lime);font-weight:500}
 @media(max-width:600px){.ai-report{padding:14px;margin:18px 0}.ai-report h2{font-size:19px}.ai-actions .btn{width:100%;min-height:46px}.ai-output{padding:13px}.ai-output p,.ai-output li{font-size:12px}}
 
 .value-chart{margin:24px 0;padding:17px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025)}
 .value-chart h3{font:400 20px 'IP Poster',Vazir,sans-serif;color:var(--lime);margin:0 0 5px}
 .chart-caption{margin:0 0 16px;color:var(--muted);font-size:12px;line-height:1.9}
 .chart-legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:0 0 15px}
-.chart-legend span{display:inline-flex;align-items:center;gap:6px;color:#d4ded5;font-size:11px}
+.chart-legend span{display:inline-flex;align-items:center;gap:6px;color:#e0e7df;font-size:12px}
 .legend-dot{width:9px;height:9px;border-radius:3px;display:inline-block}
 .value-chart-list{display:grid;gap:9px}
 .value-chart-row{display:grid;grid-template-columns:28px minmax(0,1fr) 40px;align-items:center;gap:9px}
 .value-chart-rank{font-size:12px;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
-.value-chart-track{height:30px;border-radius:8px;background:rgba(255,255,255,.055);overflow:hidden;position:relative}
-.value-chart-bar{height:100%;min-width:3px;border-radius:8px;display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden;color:#10201a;font-size:12px;font-weight:500;transition:width .35s ease}
+.value-chart-track{height:34px;border-radius:9px;background:rgba(255,255,255,.055);overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
+.value-chart-bar{position:absolute;inset:0 0 0 auto;height:100%;min-width:3px;border-radius:9px;display:block;z-index:1;transition:width .35s ease}
+.value-chart-label{position:relative;z-index:2;display:block;width:100%;padding:0 8px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#f7f5ed;font-size:12px;font-weight:500;text-shadow:0 1px 3px rgba(0,0,0,.8);pointer-events:none}
+.full-list{margin-top:22px;border-top:1px solid var(--line);padding-top:15px}
+.full-list summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--lime);font-size:14px;list-style:none}
+.full-list summary::-webkit-details-marker{display:none}\n.full-list summary:focus-visible{outline:2px solid var(--lime);outline-offset:4px;border-radius:5px}
+.full-list summary span{font-size:11px;color:var(--muted);font-weight:400}
+.full-list ol{list-style:none;padding:12px 0 0;margin:0;columns:2;column-gap:12px}
+.full-list li{break-inside:avoid;display:flex;align-items:flex-start;gap:8px;padding:8px 10px;margin:0 0 7px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.025);font-size:12px;line-height:1.75;color:#e5ebe4}
+.full-list li b{font-weight:500;color:var(--lime);white-space:nowrap}
+.full-list li span{color:var(--muted);font-size:11px}
 .value-chart-bar.top{background:linear-gradient(90deg,#6bd3a5,#a9e8c8)}
 .value-chart-bar.middle{background:linear-gradient(90deg,#e7c56e,#f4dfa0)}
 .value-chart-bar.lower{background:linear-gradient(90deg,#83b8e8,#b8d7f2)}
 .value-chart-row.is-top .value-chart-rank{color:#8fe0b8;font-weight:700}
 .value-chart-row.is-top .value-chart-bar{font-weight:700}
 .value-chart-band{font-size:10px;color:var(--muted);text-align:left;white-space:nowrap}
-@media(max-width:600px){.value-chart{padding:13px 10px}.value-chart-row{grid-template-columns:24px minmax(0,1fr) 34px;gap:6px}.value-chart-track{height:32px}.value-chart-bar{font-size:11px;padding:0 7px}.value-chart-band{font-size:9px}.chart-legend{gap:7px 10px}}
-@media print{.value-chart{background:#fff;border-color:#aaa;break-inside:avoid}.value-chart h3,.chart-caption,.chart-legend span,.value-chart-rank,.value-chart-band{color:#222}.value-chart-track{background:#eee}.value-chart-bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media(max-width:600px){.value-chart{padding:13px 10px}.value-chart-row{grid-template-columns:24px minmax(0,1fr) 34px;gap:6px}.value-chart-track{height:32px}.value-chart-label{font-size:11px}.value-chart-band{font-size:9px}.chart-legend{gap:7px 10px}.full-list ol{columns:1}}
+/* خوانایی بهتر در نمایشگرهای کوچک */
+@media(max-width:600px){
+ body{font-size:16px;line-height:2.05}
+ .brand{font-size:16px}.brand small{font-size:13px}.back{font-size:14px}
+ .eyebrow{font-size:13px}
+ .intro p{font-size:15px;line-height:2.1}
+ .notice{font-size:15px;line-height:2.05;padding:15px}
+ .quiz-head{font-size:13px}
+ .instruction{font-size:15px;line-height:1.9}
+ .question-title{font-size:24px;line-height:1.8}
+ .choice{min-height:132px;padding:17px}
+ .choice-name{font-size:23px}
+ .choice-desc{font-size:15px;line-height:1.9}
+ .choose-hint{font-size:13px}
+ .btn{font-size:15px;min-height:46px}
+ .error{font-size:14px}
+ .result h2{font-size:26px}
+ .result-intro{font-size:15px;line-height:2.05}
+ .rank-row{padding:13px 12px;gap:10px}
+ .rank-name{font-size:15px}
+ .rank-desc{font-size:13px;line-height:1.9}
+ .rank-number{font-size:14px}
+ .value-chart{padding:15px 12px}
+ .value-chart h3{font-size:21px}
+ .chart-caption{font-size:14px;line-height:2}
+ .chart-legend span{font-size:13px}
+ .value-chart-row{grid-template-columns:26px minmax(0,1fr) 36px;gap:7px}
+ .value-chart-rank{font-size:13px}
+ .value-chart-track{height:38px}
+ .value-chart-label{font-size:13px;padding:0 6px}
+ .value-chart-band{font-size:11px}
+ .full-list summary{font-size:15px;line-height:1.8}
+ .full-list summary span{font-size:12px}
+ .full-list li{font-size:14px;line-height:1.9;padding:9px}
+ .full-list li span{font-size:13px}
+ .summary-note{font-size:14px;line-height:2}
+ .ai-report h2{font-size:21px}
+ .ai-report>p{font-size:15px;line-height:2}
+ .ai-consent{font-size:14px;line-height:2}
+ .ai-status{font-size:13px}
+ .ai-output{padding:15px}
+ .ai-output h3{font-size:18px;line-height:1.8}
+ .ai-output p,.ai-output li{font-size:14px;line-height:2.05}
+}
+@media print{.full-list:not([open])>ol{display:block!important}.value-chart{background:#fff;border-color:#aaa;break-inside:avoid}.value-chart h3,.chart-caption,.chart-legend span,.value-chart-rank,.value-chart-band{color:#222}.value-chart-track{background:#eee}.value-chart-bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -108,26 +162,26 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:#91a196;font-size:1
 <section class="intro">
 <span class="eyebrow">خودشناسی و روشن‌کردن اولویت‌ها</span>
 <h1>آزمون ارزش‌های من</h1>
-<p>در این تمرین، ارزش‌های مهم زندگی‌ات را دو به دو مقایسه می‌کنی تا در پایان، تصویری روشن از ترتیب اولویت‌های شخصی‌ات داشته باشی.</p>
+<p>۲۵ ارزش را دو به دو می‌بینی و هر بار فقط یکی را انتخاب می‌کنی. در پایان، می‌بینی کدام ارزش‌ها در انتخاب‌هایت جلوتر بوده‌اند.</p>
 </section>
-<div class="notice"><strong>پیش از شروع:</strong> در هر مرحله فقط یکی از دو ارزش را انتخاب کن؛ همان ارزشی که اگر مجبور باشی بین این دو یکی را در زندگی‌ات مقدم بدانی، برایت مهم‌تر است. به میزان اهمیت واقعی آن‌ها فکر کن، نه اینکه کدام‌یک آسان‌تر یا در دسترس‌تر است. این ابزار یک تمرین خودشناسی است، نه آزمون روان‌سنجی استاندارد یا ابزار تشخیص بالینی.</div>
+<div class="notice"><strong>روش انجام:</strong> در هر مرحله فقط یکی از دو ارزش را انتخاب کن؛ همان که در این مقایسه برایت مهم‌تر است. پاسخ درست یا غلطی وجود ندارد. این تمرین برای شناخت اولویت‌هاست و تشخیص روان‌شناختی نمی‌دهد.</div>
 <section class="quiz" id="quiz" aria-live="polite">
 <div class="quiz-head"><span id="stage">آماده‌سازی مقایسه‌ها</span><strong id="counter">۰ مقایسه</strong></div>
 <div class="progress"><span id="progress"></span></div>
-<p class="instruction">کدام ارزش برایت اولویت بیشتری دارد؟ روی همان گزینه بزن.</p>
+<p class="instruction">فقط یکی را انتخاب کن؛ کدام‌یک برایت مهم‌تر است؟</p>
 <h2 class="question-title" id="question">در حال آماده‌سازی فهرست ارزش‌ها…</h2>
 <div class="choices" id="choices"></div>
 <div class="error" id="error" role="status"></div>
 <div class="controls"><button class="btn secondary" id="restart" type="button">شروع دوباره</button></div>
 </section>
 <section class="result" id="result" aria-live="polite">
-<h2>ترتیب اولویت‌های تو</h2>
-<p class="result-intro">این فهرست از انتخاب‌های دوتایی خودت ساخته شده است. ارزش‌های بالاتر در مقایسه‌های انجام‌شده بر ارزش‌های پایین‌تر اولویت گرفته‌اند؛ این ترتیب، گزارش ترجیحات تو در همین نوبت است و نمره یا تشخیص روان‌شناختی محسوب نمی‌شود.</p>
+<h2>نتیجه انتخاب‌های تو</h2>
+<p class="result-intro">این ترتیب نشان می‌دهد در مقایسه‌های این تمرین، کدام ارزش‌ها را بیشتر انتخاب کرده‌ای. این نتیجه حکم قطعی درباره شخصیتت نیست؛ فرصتی است برای فکرکردن به چیزهایی که در زندگی برایت مهم‌اند.</p>
 <h3 style="font:400 19px 'IP Poster',Vazir,sans-serif;margin:20px 0 10px">پنج اولویت نخست</h3>
 <div class="top-five" id="topFive"></div>
 <section class="value-chart" aria-labelledby="valueChartTitle">
-<h3 id="valueChartTitle">نقشه اولویت‌های شما</h3>
-<p class="chart-caption">هر ردیف یک ارزش است. هرچه نوار بلندتر باشد، آن ارزش در انتخاب‌های شما جایگاه بالاتری دارد. رنگ‌ها فقط سه بخش از ترتیب را نشان می‌دهند؛ این نوارها نمره روان‌شناختی یا فاصله واقعی بین ارزش‌ها نیستند.</p>
+<h3 id="valueChartTitle">نگاهی به اولویت‌های تو</h3>
+<p class="chart-caption">نوار بلندتر یعنی آن ارزش را در مقایسه‌های بیشتری جلوتر انتخاب کرده‌ای. رنگ‌ها فقط جایگاه کلی را نشان می‌دهند؛ اختلاف طول نوارها نمره یا اندازه‌گیری دقیق نیست.</p>
 <div class="chart-legend" aria-label="راهنمای رنگ‌ها">
 <span><i class="legend-dot" style="background:#6bd3a5"></i> اولویت‌های بالاتر</span>
 <span><i class="legend-dot" style="background:#e7c56e"></i> اولویت‌های میانی</span>
@@ -135,14 +189,14 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:#91a196;font-size:1
 </div>
 <div class="value-chart-list" id="valueChartList" role="list" aria-label="نمودار رتبه‌بندی ۲۵ ارزش"></div>
 </section>
-<div class="full-list"><h3>معنای هر ارزش</h3><ol id="fullList"></ol></div>
+<details class="full-list"><summary><strong>معنی کوتاه هر ارزش</strong><span>برای دیدن توضیح ۲۵ مورد، این بخش را باز کن.</span></summary><ol id="fullList"></ol></details>
 <div class="summary-note">این نتیجه نشان می‌دهد هنگام انتخاب اجباری میان دو ارزش، کدام‌یک را مقدم دانسته‌ای. پایین‌تر قرارگرفتن یک ارزش به معنای بی‌اهمیت‌بودن آن نیست. ارزش‌ها ممکن است در موقعیت‌های مختلف زندگی تغییر اولویت دهند؛ بنابراین نتیجه را نقطه شروعی برای فکرکردن درباره انتخاب‌هایت بدان.</div>
 <section class="ai-report" id="aiReport" aria-labelledby="aiTitle">
-<h2 id="aiTitle">تحلیل عمیق اولویت‌های شما با هوش مصنوعی</h2>
-<p>در این بخش، هوش مصنوعی ترتیب کامل انتخاب‌های شما را در کنار تعریف هر ارزش بررسی می‌کند تا به‌جای تکرار فهرست، توضیح دهد این اولویت‌ها چه تصویری از خواسته‌های شما می‌سازند؛ از احساس ارزشمندی و شیوه هدف‌گزینی تا تعارض‌های احتمالی و قدم‌های عملی زندگی روزمره.</p>
-<p>گزارش فقط پس از رضایت و فشردن دکمه زیر تولید می‌شود. برای تحلیل، ترتیب و شناسه ارزش‌ها ارسال می‌شود؛ پاسخ‌های خام مقایسه‌ها، نام و اطلاعات هویتی شما ارسال نمی‌شوند. این داده‌ها در کد سایت ذخیره نمی‌شوند، اما برای تولید گزارش توسط سرویس هوش مصنوعی Cloudflare پردازش خواهند شد.</p>
-<label class="ai-consent"><input id="aiConsent" type="checkbox"><span>با ارسال ترتیب اولویت‌های ارزش‌ها به سرویس هوش مصنوعی برای تهیه تحلیل شخصی موافقم.</span></label>
-<div class="ai-actions"><button class="btn primary" id="aiButton" type="button" disabled>تهیه تحلیل اختصاصی من</button></div>
+<h2 id="aiTitle">این نتیجه در زندگی روزمره چه کمکی می‌کند؟</h2>
+<p>در صورت تمایل، یک راهنمای ساده دریافت می‌کنی: چه چیزهایی در انتخاب‌هایت پررنگ‌اند، کجا ممکن است بین دو خواسته گیر کنی و از همین هفته چه قدم کوچکی می‌توانی برداری.</p>
+<p>برای تهیه گزارش، فقط ترتیب ارزش‌ها ارسال می‌شود؛ نام و پاسخ‌های خام تو ارسال نمی‌شوند. این داده‌ها برای ساخت گزارش توسط سرویس هوش مصنوعی پردازش می‌شوند.</p>
+<label class="ai-consent"><input id="aiConsent" type="checkbox"><span>موافقم ترتیب ارزش‌های انتخاب‌شده‌ام برای تهیه این راهنما به سرویس هوش مصنوعی ارسال شود.</span></label>
+<div class="ai-actions"><button class="btn primary" id="aiButton" type="button" disabled>تهیه راهنمای عملی من</button></div>
 <p class="ai-status" id="aiStatus" aria-live="polite">این مرحله اختیاری است و بدون رضایت شما هیچ داده‌ای ارسال نمی‌شود.</p>
 <div class="ai-output" id="aiOutput" hidden></div>
 </section>
@@ -154,31 +208,31 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:#91a196;font-size:1
 (() => {
 'use strict';
 const VALUES = [
-{id:'love',name:'عشق',desc:'داشتن رابطه‌ای عاطفی، همراه با محبت، صمیمیت و توجه متقابل.'},
-{id:'forgiveness',name:'عفو و بخشش',desc:'توانایی بخشیدن آسیب‌ها و رهاکردن کینه، بدون نادیده‌گرفتن حق و مرزهای خود.'},
-{id:'family',name:'روابط صمیمی و خانوادگی',desc:'داشتن رابطه‌ای نزدیک، حمایتگر و معنادار با اعضای خانواده و افراد بسیار نزدیک.'},
-{id:'career',name:'پیشرفت شغلی',desc:'رشد در کار، بهترشدن مهارت‌ها و رسیدن به جایگاه حرفه‌ای دلخواه.'},
-{id:'friends',name:'دوستان',desc:'داشتن دوستی‌های واقعی، قابل‌اعتماد و ماندگار.'},
-{id:'financial',name:'موفقیت مالی',desc:'داشتن درآمد، پس‌انداز و امکانات مالی برای ساختن زندگی دلخواه.'},
-{id:'self-worth',name:'احساس ارزشمندی',desc:'ارزش قائل‌شدن برای خود، حتی وقتی دیگران تأیید یا تحسینت نمی‌کنند.'},
-{id:'growth',name:'پیشرفت شخصی',desc:'شناخت بهتر خود و تلاش برای رشد در نگرش، رفتار و توانایی‌های فردی.'},
-{id:'appearance',name:'زیبایی یا جذابیت جسمانی',desc:'اهمیت‌دادن به ظاهر، آراستگی و احساس رضایت از چهره و بدن.'},
-{id:'health',name:'سلامت جسمانی',desc:'حفظ سلامت بدن، توان جسمی و مراقبت از وضعیت جسمانی.'},
-{id:'approval',name:'تأییدطلبی',desc:'دریافت پذیرش، تحسین و تأیید دیگران و مهم‌بودن نظر مثبت آن‌ها.'},
-{id:'kindness',name:'مهربانی',desc:'با ملاحظه و شفقت رفتارکردن و در برخورد با دیگران آزارگر نبودن.'},
-{id:'recreation',name:'تفریح',desc:'لذت‌بردن از زندگی، سرگرمی، استراحت و تجربه لحظه‌های خوشایند.'},
-{id:'learning',name:'یادگیری',desc:'کسب دانش و مهارت تازه و کنجکاوی برای فهمیدن موضوعات جدید.'},
-{id:'religion',name:'مذهب',desc:'پایبندی به باورها و اعمال دینی و داشتن ارتباط معنوی بر پایه مذهب.'},
-{id:'culture',name:'کارهای فرهنگی',desc:'مشارکت در فعالیت‌های فرهنگی، هنری و اجتماعی و ارتباط با میراث و فرهنگ.'},
-{id:'freedom',name:'آزادی شخصی',desc:'حق انتخاب شیوه زندگی و تصمیم‌گیری درباره مسیر خود، بدون محدودیت تحمیلی.'},
-{id:'independence',name:'استقلال و خوداتکایی',desc:'توانایی اداره زندگی و حل مسائل تا حد امکان با تکیه بر توان و منابع خود.'},
-{id:'security',name:'امنیت و آرامش',desc:'داشتن ثبات و احساس اطمینان در زندگی و دوربودن از تهدید و بی‌ثباتی.'},
-{id:'dignity',name:'احترام و شأن شخصی',desc:'حفظ کرامت و مرزهای شخصی و برخورداری از رفتار محترمانه، بدون تحقیر.'},
-{id:'justice',name:'عدالت و برابری',desc:'منصفانه‌بودن فرصت‌ها و رفتار با انسان‌ها و پایمال‌نشدن حق افراد.'},
-{id:'impact',name:'کمک به دیگران و اثرگذاری',desc:'انجام کارهایی که به بهترشدن زندگی دیگران یا جامعه کمک می‌کند.'},
-{id:'creativity',name:'خلاقیت و آفرینندگی',desc:'ساختن ایده‌ها، راه‌حل‌ها یا آثار تازه با فکر و سلیقه خود.'},
-{id:'meaning',name:'معنای زندگی و هدفمندی',desc:'داشتن جهت و هدفی معنادار و تلاش برای چیزی که آن را ارزشمند می‌دانی.'},
-{id:'belonging',name:'تعلق و پذیرفته‌شدن',desc:'احساس عضویت در یک جمع و پذیرفته‌شدن در آن، بدون نیاز به شبیه‌شدن به دیگران.'}
+{id:'love',name:'عشق',desc:'دوست‌داشتن و داشتن رابطه‌ای عاطفی که در آن محبت و توجه دوطرفه باشد.'},
+{id:'forgiveness',name:'عفو و بخشش',desc:'بخشیدن کسی که به تو آسیب زده، بدون اینکه اجازه بدهی دوباره از حق و مرزهایت عبور کند.'},
+{id:'family',name:'روابط صمیمی و خانوادگی',desc:'داشتن رابطه‌ای نزدیک و حمایتگر با خانواده و آدم‌های مهم زندگی.'},
+{id:'career',name:'پیشرفت شغلی',desc:'بهترشدن در کار، یادگرفتن مهارت‌های تازه و رسیدن به موقعیت شغلی دلخواه.'},
+{id:'friends',name:'دوستان',desc:'داشتن دوست‌هایی که بتوانی به آن‌ها اعتماد کنی و رابطه‌ای ماندگار با آن‌ها داشته باشی.'},
+{id:'financial',name:'موفقیت مالی',desc:'داشتن درآمد و پس‌انداز کافی برای نیازها و برنامه‌های زندگی.'},
+{id:'self-worth',name:'احساس ارزشمندی',desc:'خودت را باارزش بدانی، حتی وقتی دیگران از تو تعریف یا تأییدت نمی‌کنند.'},
+{id:'growth',name:'پیشرفت شخصی',desc:'شناخت بهتر خود و بهترکردن رفتارها و توانایی‌هایت.'},
+{id:'appearance',name:'زیبایی یا جذابیت جسمانی',desc:'اهمیت‌دادن به ظاهر و احساس رضایت از چهره و بدنت.'},
+{id:'health',name:'سلامت جسمانی',desc:'مراقبت از بدن و حفظ سلامتی و توان جسمی.'},
+{id:'approval',name:'تأیید و پذیرش دیگران',desc:'مهم‌بودن نظر مثبت دیگران و دوست‌داشتنِ تأیید و پذیرفته‌شدن از سوی آن‌ها.'},
+{id:'kindness',name:'مهربانی',desc:'با دیگران با ملاحظه و دلسوزی رفتارکردن.'},
+{id:'recreation',name:'تفریح',desc:'وقت‌گذاشتن برای سرگرمی، استراحت و کارهایی که از آن‌ها لذت می‌بری.'},
+{id:'learning',name:'یادگیری',desc:'یادگرفتن چیزهای تازه و فهمیدن موضوعاتی که برایت جالب‌اند.'},
+{id:'religion',name:'مذهب',desc:'باورها و کارهای دینی‌ای که در زندگی برایت مهم‌اند و دنبال می‌کنی.'},
+{id:'culture',name:'کارهای فرهنگی',desc:'شرکت در فعالیت‌های هنری، فرهنگی و اجتماعی.'},
+{id:'freedom',name:'آزادی شخصی',desc:'حق انتخاب برای شیوه زندگی و تصمیم‌گیری درباره مسیر خودت.'},
+{id:'independence',name:'استقلال و خوداتکایی',desc:'بتوانی کارها و مشکلات زندگی را تا حد امکان با تکیه بر توان خودت مدیریت کنی.'},
+{id:'security',name:'امنیت و آرامش',desc:'داشتن ثبات و احساس آسودگی و اطمینان در زندگی.'},
+{id:'dignity',name:'احترام و شأن شخصی',desc:'با تو محترمانه رفتار شود و بتوانی از حق و مرزهای خودت دفاع کنی.'},
+{id:'justice',name:'عدالت و برابری',desc:'با همه منصفانه رفتار شود و حق و فرصت عادلانه داشته باشند.'},
+{id:'impact',name:'کمک به دیگران و اثرگذاری',desc:'کمک‌کردن به بهترشدن زندگی دیگران یا جامعه.'},
+{id:'creativity',name:'خلاقیت و آفرینندگی',desc:'ساختن ایده‌ها و پیدا‌کردن راه‌های تازه با فکر و سلیقه خودت.'},
+{id:'meaning',name:'معنای زندگی و هدفمندی',desc:'داشتن هدفی که برایت مهم است و به زندگی‌ات جهت می‌دهد.'},
+{id:'belonging',name:'تعلق و پذیرفته‌شدن',desc:'احساس کنی به یک جمع تعلق داری و تو را همان‌طور که هستی می‌پذیرند.'}
 ];
 const $ = id => document.getElementById(id);
 const fa = n => new Intl.NumberFormat('fa-IR').format(n);
@@ -211,7 +265,7 @@ function render(){
  $('stage').textContent='در حال مرتب‌کردن ارزش '+fa(nextIndex+1)+' از '+fa(VALUES.length);
  $('counter').textContent=fa(comparisons)+' مقایسه انجام‌شده';
  $('progress').style.width=((nextIndex/VALUES.length)*100)+'%';
- $('question').textContent='بین این دو ارزش، کدام‌یک برایت مهم‌تر است؟';
+ $('question').textContent='اگر مجبور باشی فقط یکی را انتخاب کنی، کدام را در اولویت می‌گذاری؟';
  $('choices').replaceChildren();
  [candidate,pivot].forEach((value,index)=>{
   const button=document.createElement('button');button.type='button';button.className='choice';
@@ -252,13 +306,14 @@ function finish(){
   const row=document.createElement('div');row.className='value-chart-row'+(rank<=5?' is-top':'');row.setAttribute('role','listitem');
   const number=document.createElement('span');number.className='value-chart-rank';number.textContent=fa(rank);
   const track=document.createElement('div');track.className='value-chart-track';
-  const bar=document.createElement('div');bar.className='value-chart-bar '+band;bar.style.width=((VALUES.length-rank+1)/VALUES.length*100)+'%';bar.textContent=value.name;bar.setAttribute('aria-label',value.name+'، جایگاه '+fa(rank)+' از ۲۵');
-  track.append(bar);
+  const bar=document.createElement('div');bar.className='value-chart-bar '+band;bar.style.width=((VALUES.length-rank+1)/VALUES.length*100)+'%';bar.setAttribute('aria-hidden','true');
+  const label=document.createElement('span');label.className='value-chart-label';label.textContent=value.name;
+  track.append(bar,label);
   const bandLabel=document.createElement('span');bandLabel.className='value-chart-band';bandLabel.textContent=rank<=8?'بالاتر':rank<=17?'میانی':'پایین‌تر';
   row.append(number,track,bandLabel);chart.append(row);
  });
  const list=$('fullList');list.replaceChildren();
- ranked.forEach(value=>{const li=document.createElement('li');li.textContent=value.name+' — ';const span=document.createElement('span');span.textContent=value.desc;li.append(span);list.append(li);});
+ ranked.forEach(value=>{const li=document.createElement('li');const name=document.createElement('b');name.textContent=value.name;const span=document.createElement('span');span.textContent=value.desc.length>72?value.desc.slice(0,69).replace(/[ ،؛]+$/,'')+'…':value.desc;li.append(name,span);list.append(li);});
  $('aiConsent').checked=false;$('aiButton').disabled=true;$('aiButton').hidden=false;$('aiButton').textContent='تهیه تحلیل اختصاصی من';
  $('aiStatus').textContent='این مرحله اختیاری است و بدون رضایت شما هیچ داده‌ای ارسال نمی‌شود.';
  $('aiOutput').replaceChildren();$('aiOutput').hidden=true;
@@ -270,15 +325,22 @@ $('print').addEventListener('click',()=>window.print());
 const AI_ENDPOINT="https://seymari-assessment-ai.seymari1994.workers.dev/";
 function renderAIReport(report){
  const out=$('aiOutput');out.replaceChildren();out.hidden=false;
- let section=null;
+ let section=null,list=null;
+ const headings=/^(تصویر کلی از اولویت‌های شما|احساس ارزشمندی؛ چه چیزی به شما حس ارزش می‌دهد؟|چطور هدف‌هایی انتخاب کنید که واقعاً برایتان معنا دارند؟|تعارض‌های احتمالی و راه تصمیم‌گیری|برنامه عملی برای هفت روز آینده|یک نکته مهم برای ادامه مسیر)$/;
  String(report||'').split(/\r?\n/).map(line=>line.trim()).filter(Boolean).forEach(line=>{
   const heading=line.replace(/^#{1,4}\s*/,'').replace(/^\*\*(.*?)\*\*:?$/,'$1').replace(/:$/,'').trim();
-  if(/^(تصویر کلی از اولویت‌های شما|احساس ارزشمندی؛ چه چیزی به شما حس ارزش می‌دهد؟|چطور هدف‌هایی انتخاب کنید که واقعاً برایتان معنا دارند؟|تعارض‌های احتمالی و راه تصمیم‌گیری|برنامه عملی برای هفت روز آینده|یک نکته مهم برای ادامه مسیر)$/.test(heading)){
-   section=document.createElement('section');const h=document.createElement('h3');h.textContent=heading;section.append(h);out.append(section);
+  if(headings.test(heading)){
+   section=document.createElement('section');list=null;
+   const h=document.createElement('h3');h.textContent=heading;section.append(h);out.append(section);
   }else{
    if(!section){section=document.createElement('section');out.append(section);}
-   const clean=line.replace(/^[-•]\s*/,'').replace(/^\*\s*/,'');
-   const p=document.createElement('p');p.textContent=clean;section.append(p);
+   const bullet=/^[-•*]\s+/.test(line);
+   if(bullet){
+    if(!list){list=document.createElement('ul');section.append(list);}
+    const li=document.createElement('li');li.textContent=line.replace(/^[-•*]\s+/,'');list.append(li);
+   }else{
+    list=null;const p=document.createElement('p');p.textContent=line.replace(/^\*\*(.*?)\*\*$/,'$1');section.append(p);
+   }
   }
  });
 }
