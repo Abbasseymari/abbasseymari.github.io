@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f7f8fa">
+<title>بازرس Cloudflare | سیمری</title><link rel="stylesheet" href="./style.css">
+</head>
+<body><main class="shell">
+<header class="top"><div><p class="eyebrow">SEYMARI / TOOLS</p><h1>بازرس Cloudflare</h1><p class="muted">گزارش وضعیت سرویس‌ها و بررسی اتصال‌ها</p></div><span class="status" id="connectionState">آفلاین</span></header>
+<section class="panel login" id="loginPanel"><h2>ورود امن</h2><p class="muted">رمز پنل را وارد کنید. کلید API کلادفلر در این صفحه دریافت یا ذخیره نمی‌شود.</p>
+<form id="loginForm"><label for="password">رمز دسترسی پنل</label><input id="password" type="password" autocomplete="current-password" required><button type="submit">ورود</button></form><p class="error" id="loginError" role="alert"></p></section>
+<section id="dashboard" hidden>
+<div class="toolbar"><div><strong id="lastUpdated">هنوز گزارشی دریافت نشده</strong><p class="muted">این ابزار فقط اطلاعات را می‌خواند و تغییری در حساب ایجاد نمی‌کند.</p></div><div class="actions"><button id="refreshButton">بررسی مجدد</button><button class="secondary" id="logoutButton">خروج</button></div></div>
+<div class="grid" id="summary"></div>
+<section class="panel"><div class="section-head"><h2>بررسی سرویس‌ها</h2><span class="muted" id="testCount"></span></div><div id="tests" class="rows"></div></section>
+<section class="panel"><div class="section-head"><h2>منابع حساب</h2><span class="muted">اطلاعات خلاصه</span></div><div id="resources" class="resource-grid"></div></section>
+<section class="panel"><div class="section-head"><h2>جزئیات و خطاها</h2><button class="secondary small" id="downloadButton">دریافت گزارش متنی</button></div><pre id="details">پس از اجرای بررسی، جزئیات اینجا نمایش داده می‌شود.</pre></section>
+</section><footer>نسخه اولیه · فقط خواندنی · هیچ Token یا Secret در مرورگر نگهداری نمی‌شود</footer>
+</main><script src="./app.js" defer></script></body></html>
