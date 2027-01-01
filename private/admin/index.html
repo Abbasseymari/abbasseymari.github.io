@@ -57,7 +57,7 @@ a{color:var(--accent)}.empty{color:var(--muted);font-size:13px;padding:12px 0}#c
 <script>
 (()=>{
 'use strict';
-const API='https://private-api.seymari.ir';
+const API=window.location.origin;
 const $=id=>document.getElementById(id);
 const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
 async function call(path,options={}){const target=API+path;let response;try{response=await fetch(target,{...options,signal:options.signal||AbortSignal.timeout(15000),credentials:'include',cache:'no-store',headers:{'Content-Type':'application/json',...(options.headers||{})}})}catch(error){const detail=['ارتباط مرورگر با API برقرار نشد.','نشانی: '+target,'مبدأ صفحه: '+location.origin,'نوع خطا: '+(error?.name||'نامشخص'),'جزئیات مرورگر: '+(error?.message||String(error)),'احتمال‌ها: CORS، DNS/TLS، مسیر Worker یا مسدودشدن درخواست.','زمان: '+new Date().toLocaleString('fa-IR')].join('\\n');console.error('[Private Admin Network Diagnostic]',detail,error);throw new Error(detail)}const raw=await response.text();let data={};try{data=raw?JSON.parse(raw):{}}catch{data={raw:raw.slice(0,500)}}if(!response.ok){const detail=['سرور پاسخ خطا برگرداند.','HTTP: '+response.status+' '+response.statusText,'نشانی: '+target,'پیام سرور: '+(data.error||data.message||data.raw||'بدون متن پاسخ'),'زمان: '+new Date().toLocaleString('fa-IR')].join('\\n');console.error('[Private Admin API Diagnostic]',detail);const apiError=new Error(detail);apiError.status=response.status;apiError.path=path;throw apiError}return data}
