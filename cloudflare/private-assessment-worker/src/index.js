@@ -35,17 +35,30 @@ async function loadAssessmentBank(env, assessmentId, version, expectedSha = null
   const endpoint = expectedSha
     ? `https://api.github.com/repos/${repo}/git/blobs/${encodeURIComponent(expectedSha)}`
     : `https://api.github.com/repos/${repo}/contents/${path}?ref=main`;
-  const response = await fetch(endpoint, {
-    headers: {
-      Authorization: "Bearer " + token,
-      Accept: "application/vnd.github+json",
-      "X-GitHub-Api-Version": "2022-11-28"
-    }
-  });
+  let response;
+  try {
+    response = await fetch(endpoint, {
+      headers: {
+        Authorization: "Bearer " + token,
+        Accept: "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28"
+      },
+      signal: AbortSignal.timeout(12000)
+    });
+  } catch (error) {
+    console.error("ASSESSMENT_BANK_NETWORK_ERROR", error?.name || "UNKNOWN");
+    throw new Error("ASSESSMENT_BANK_UPSTREAM_UNAVAILABLE");
+  }
   if (!response.ok) {
-    if (response.status === 404) return null;
-    console.error("ASSESSMENT_BANK_FETCH_FAILED", response.status);
-    throw new Error("ASSESSMENT_BANK_FETCH_FAILED");
+    const remaining = response.headers.get("X-RateLimit-Remaining") || "unknown";
+    console.error("ASSESSMENT_BANK_HTTP_ERROR", response.status, "rateLimitRemaining=" + remaining);
+    if (response.status === 401 || response.status === 403) {
+      throw new Error("ASSESSMENT_BANK_GITHUB_ACCESS_DENIED");
+    }
+    if (response.status === 404) {
+      throw new Error("ASSESSMENT_BANK_GITHUB_RESOURCE_NOT_FOUND");
+    }
+    throw new Error("ASSESSMENT_BANK_UPSTREAM_UNAVAILABLE");
   }
   const payload = await response.json();
   if (payload.encoding !== "base64" || typeof payload.content !== "string") {
@@ -118,17 +131,13 @@ async function adminRoute(request, env, url) {
     return fail("بانک سؤال از مخزن خصوصی GitHub خوانده می‌شود و در D1 وارد نمی‌شود.", 410);
   }
   if (path === "/api/admin/assessments" && method === "GET") {
-    const assessments = [];
-    for (const item of listAssessments()) {
-      const loaded = await loadAssessmentBank(env, item.id, item.version);
-      if (!loaded) continue;
-      assessments.push({
-        id: item.id, version: item.version, title: loaded.bank.title || item.title,
-        description: loaded.bank.description || item.description,
-        itemCount: loaded.bank.items.length, category: item.id === "bdi-ii-fa" ? "depression" : "anxiety"
-      });
-    }
-    return json({ assessments });
+    // فهرست آزمون‌ها از کاتالوگ محلی خوانده می‌شود؛ نمایش پنل نباید به GitHub وابسته باشد.
+    // سلامت بانک خصوصی فقط هنگام ساخت لینک بررسی می‌شود.
+    const assessments = listAssessments().map(item => ({
+      ...item,
+      category: item.id === "bdi-ii-fa" ? "depression" : "anxiety"
+    }));
+    return json({ assessments, bankCheck: "deferred_until_link_creation" });
   }
 
   if (path === "/api/admin/clients" && method === "GET") {
@@ -396,13 +405,29 @@ export default {
           : fail("مسیر موردنظر پیدا نشد.", 404);
       return withCors(response, origin);
     } catch (error) {
-      const bankTokenMissing = error?.message === "ASSESSMENT_BANK_TOKEN_NOT_CONFIGURED";
-      const message = bankTokenMissing
-        ? "اتصال مخزن خصوصی بانک آزمون در تنظیمات Worker کامل نشده است."
-        : error?.message === "ADMIN_AUTH_NOT_CONFIGURED" || error?.message === "DATA_ENCRYPTION_KEY_NOT_CONFIGURED"
+      const code = typeof error?.message === "string" && /^[A-Z0-9_]{3,80}$/.test(error.message)
+        ? error.message
+        : "UNEXPECTED_ERROR";
+      console.error("PRIVATE_API_REQUEST_FAILED", {
+        path: url.pathname,
+        method: request.method,
+        code
+      });
+      const bankMessages = {
+        ASSESSMENT_BANK_TOKEN_NOT_CONFIGURED: "اتصال مخزن خصوصی بانک آزمون در تنظیمات Worker کامل نشده است.",
+        ASSESSMENT_BANK_GITHUB_ACCESS_DENIED: "Worker به مخزن خصوصی بانک آزمون دسترسی ندارد. توکن GitHub یا مجوز خواندن مخزن را بررسی کنید.",
+        ASSESSMENT_BANK_GITHUB_RESOURCE_NOT_FOUND: "فایل نسخه آزمون در مخزن خصوصی پیدا نشد یا دسترسی مخزن محدود است.",
+        ASSESSMENT_BANK_UPSTREAM_UNAVAILABLE: "ارتباط Worker با GitHub برقرار نشد. چند دقیقه دیگر دوباره تلاش کنید."
+      };
+      const message = bankMessages[code] ||
+        code === "ADMIN_AUTH_NOT_CONFIGURED" || code === "DATA_ENCRYPTION_KEY_NOT_CONFIGURED"
           ? "تنظیمات امنیتی Worker کامل نیست."
           : "در پردازش درخواست خطایی رخ داد.";
-      return withCors(fail(message, bankTokenMissing ? 503 : 500), origin);
+      const bankFailure = Object.hasOwn(bankMessages, code);
+      const status = bankFailure || code.startsWith("ADMIN_AUTH_") || code === "DATA_ENCRYPTION_KEY_NOT_CONFIGURED"
+        ? 503
+        : 500;
+      return withCors(fail(bankFailure ? bankMessages[code] : message, status), origin);
     }
   }
 };
