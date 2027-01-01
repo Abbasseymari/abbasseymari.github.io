@@ -37,5 +37,5 @@ Repository secrets:
 ## نکات انتشار
 - مخزن اصلی عمومی است؛ کد پروژه نباید شامل هیچ Secret یا داده حساس باشد.
 - بعد از ادغام PR، GitHub Pages پنل را از مسیر بالا منتشر می‌کند.
-- Worker روی نشانی seymari-cloudflare-inspector.seymari1994.workers.dev در نظر گرفته شده است.
+- Worker روی نشانی cloudflare-inspector-api.seymari.ir در نظر گرفته شده است.
 - مسیر /api/admin/login فقط به‌عنوان تست OPTIONS بررسی می‌شود؛ اطلاعات ورود یا پاسخ حساس آن ذخیره نمی‌شود.
