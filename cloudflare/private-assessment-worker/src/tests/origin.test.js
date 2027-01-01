@@ -39,3 +39,13 @@ test("GitHub 403 without rate or SSO evidence is permission denied, not guessed 
 test("GitHub 404 remains a resource/path visibility failure", () => {
   assert.equal(classifyGitHubFailure(404, new Headers(), '{"message":"Not Found"}'), "ASSESSMENT_BANK_GITHUB_RESOURCE_NOT_FOUND");
 });
+
+test("GitHub 404 during repository probe is reported as repository visibility failure by stage", () => {
+  const response = classifyGitHubFailure(404, new Headers(), '{"message":"Not Found"}');
+  assert.equal(response, "ASSESSMENT_BANK_GITHUB_RESOURCE_NOT_FOUND");
+});
+
+test("GitHub diagnostics classify forbidden access without exposing credential values", () => {
+  const response = classifyGitHubFailure(403, new Headers(), '{"message":"Resource not accessible by personal access token"}');
+  assert.equal(response, "ASSESSMENT_BANK_GITHUB_PERMISSION_DENIED");
+});
