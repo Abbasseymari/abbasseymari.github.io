@@ -392,11 +392,14 @@ async function publicRoute(request, env, url) {
 }
 export default {
   async fetch(request, env) {
-    const origin = request.headers.get("Origin") || "";
+    const url = new URL(request.url);
+    // Same-origin calls to https://seymari.ir/api/* do not always include an Origin header.
+    // Fall back only to this request's exact HTTPS host when it is explicitly allowlisted.
+    const requestHostOrigin = `${url.protocol}//${url.host}`;
+    const origin = request.headers.get("Origin") || (ALLOWED_ORIGINS.has(requestHostOrigin) ? requestHostOrigin : "");
     if (!validOrigin(origin)) return new Response("Forbidden", { status: 403 });
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(origin) });
     if (!env.DB) return withCors(fail("پایگاه داده پیکربندی نشده است.", 503), origin);
-    const url = new URL(request.url);
     try {
       const response = url.pathname.startsWith("/api/admin/")
         ? await adminRoute(request, env, url)
