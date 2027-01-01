@@ -21,6 +21,22 @@ function decodeBase64Utf8(value) {
   return new TextDecoder().decode(bytes);
 }
 
+export function classifyGitHubFailure(status, headers, responseBody = "") {
+  const text = String(responseBody || "").toLowerCase();
+  const remaining = headers?.get?.("X-RateLimit-Remaining");
+  const retryAfter = headers?.get?.("Retry-After");
+  if (status === 401) return "ASSESSMENT_BANK_GITHUB_TOKEN_INVALID";
+  if (status === 403 && (remaining === "0" || retryAfter || /rate limit|secondary rate limit|abuse detection/.test(text))) {
+    return "ASSESSMENT_BANK_GITHUB_RATE_LIMITED";
+  }
+  if (status === 403 && /saml|single sign-on|sso authorization/.test(text)) {
+    return "ASSESSMENT_BANK_GITHUB_SSO_REQUIRED";
+  }
+  if (status === 403) return "ASSESSMENT_BANK_GITHUB_PERMISSION_DENIED";
+  if (status === 404) return "ASSESSMENT_BANK_GITHUB_RESOURCE_NOT_FOUND";
+  return "ASSESSMENT_BANK_UPSTREAM_UNAVAILABLE";
+}
+
 async function loadAssessmentBank(env, assessmentId, version, expectedSha = null) {
   const module = getAssessment(assessmentId, version);
   const path = BANK_FILES[assessmentId]?.[version];
@@ -50,15 +66,19 @@ async function loadAssessmentBank(env, assessmentId, version, expectedSha = null
     throw new Error("ASSESSMENT_BANK_UPSTREAM_UNAVAILABLE");
   }
   if (!response.ok) {
-    const remaining = response.headers.get("X-RateLimit-Remaining") || "unknown";
-    console.error("ASSESSMENT_BANK_HTTP_ERROR", response.status, "rateLimitRemaining=" + remaining);
-    if (response.status === 401 || response.status === 403) {
-      throw new Error("ASSESSMENT_BANK_GITHUB_ACCESS_DENIED");
-    }
-    if (response.status === 404) {
-      throw new Error("ASSESSMENT_BANK_GITHUB_RESOURCE_NOT_FOUND");
-    }
-    throw new Error("ASSESSMENT_BANK_UPSTREAM_UNAVAILABLE");
+    let diagnosticBody = "";
+    try { diagnosticBody = await response.text(); } catch {}
+    const code = classifyGitHubFailure(response.status, response.headers, diagnosticBody);
+    // Log only bounded, non-secret diagnostics. Never log token, full response body or client data.
+    console.error("ASSESSMENT_BANK_GITHUB_FAILURE", {
+      status: response.status,
+      code,
+      requestId: response.headers.get("X-GitHub-Request-Id") || "unavailable",
+      rateLimitRemaining: response.headers.get("X-RateLimit-Remaining") || "unavailable",
+      rateLimitReset: response.headers.get("X-RateLimit-Reset") || "unavailable",
+      retryAfter: response.headers.get("Retry-After") || "unavailable"
+    });
+    throw new Error(code);
   }
   const payload = await response.json();
   if (payload.encoding !== "base64" || typeof payload.content !== "string") {
@@ -418,7 +438,12 @@ export default {
       });
       const bankMessages = {
         ASSESSMENT_BANK_TOKEN_NOT_CONFIGURED: "اتصال مخزن خصوصی بانک آزمون در تنظیمات Worker کامل نشده است.",
-        ASSESSMENT_BANK_GITHUB_ACCESS_DENIED: "Worker به مخزن خصوصی بانک آزمون دسترسی ندارد. توکن GitHub یا مجوز خواندن مخزن را بررسی کنید.",
+        ASSESSMENT_BANK_GITHUB_ACCESS_DENIED: "دسترسی GitHub رد شد؛ علت دقیق در گزارش Worker ثبت شده است.",
+        ASSESSMENT_BANK_GITHUB_TOKEN_INVALID: "توکن GitHub نامعتبر یا منقضی شده است؛ Secret مربوط به بانک آزمون باید جایگزین شود.",
+        ASSESSMENT_BANK_GITHUB_RATE_LIMITED: "GitHub درخواست‌ها را به‌دلیل محدودیت نرخ رد کرده است؛ پس از زمان اعلام‌شده دوباره تلاش کنید.",
+        ASSESSMENT_BANK_GITHUB_PERMISSION_DENIED: "توکن معتبر است اما مجوز خواندن مخزن خصوصی یا Contents را ندارد.",
+        ASSESSMENT_BANK_GITHUB_SSO_REQUIRED: "برای این توکن، مجوز SSO سازمان/حساب GitHub لازم است.",
+
         ASSESSMENT_BANK_GITHUB_RESOURCE_NOT_FOUND: "فایل نسخه آزمون در مخزن خصوصی پیدا نشد یا دسترسی مخزن محدود است.",
         ASSESSMENT_BANK_UPSTREAM_UNAVAILABLE: "ارتباط Worker با GitHub برقرار نشد. چند دقیقه دیگر دوباره تلاش کنید."
       };
