@@ -52,6 +52,7 @@ export const BDI_II = Object.freeze({
   scoringVersion: "bdi-ii-scoring-1.0",
   title: "آزمون افسردگی بک (BDI-II)",
   category: "depression",
+  category: "depression",
   description: "پرسشنامه خودسنجی نشانه‌های افسردگی در دو هفته اخیر.",
   itemCount: 21,
   validateDefinition(items) {
@@ -105,6 +106,7 @@ export const BAI = Object.freeze({
   version: "1.0",
   scoringVersion: "bai-scoring-1.0",
   title: "پرسشنامه اضطراب بک (BAI)",
+  category: "anxiety",
   category: "anxiety",
   description: "پرسشنامه خودسنجی شدت نشانه‌های اضطراب در هفته گذشته، از جمله امروز.",
   itemCount: 21,
