@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { randomToken, sha256, encryptJson, decryptJson } from "../crypto.js";
+import { randomToken, sha256, encryptJson, decryptJson, classifyAdminCryptoError } from "../crypto.js";
 
 const key = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32))));
 const env = { DATA_ENCRYPTION_KEY: key };
@@ -58,4 +58,11 @@ test("admin password verification identifies malformed salt and hash configurati
     () => verifyAdminPassword("sample-password", { ADMIN_PASSWORD_SALT: btoa(String.fromCharCode(...new Uint8Array(16))), ADMIN_PASSWORD_HASH: btoa("short") }),
     { message: "ADMIN_AUTH_HASH_INVALID_LENGTH_OR_ENCODING" }
   );
+});
+
+
+test("admin crypto diagnostics expose only a safe WebCrypto error class", () => {
+  assert.equal(classifyAdminCryptoError({ name: "NotSupportedError", message: "contains sensitive detail" }), "ADMIN_AUTH_CRYPTO_FAILED_NOT_SUPPORTED");
+  assert.equal(classifyAdminCryptoError({ name: "OperationError" }), "ADMIN_AUTH_CRYPTO_FAILED_OPERATION");
+  assert.equal(classifyAdminCryptoError({ name: "UnexpectedSecretBearingName", message: "must not escape" }), "ADMIN_AUTH_CRYPTO_FAILED_UNCLASSIFIED");
 });

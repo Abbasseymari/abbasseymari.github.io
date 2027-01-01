@@ -33,6 +33,21 @@ export async function sha256(value) {
   const digest = await crypto.subtle.digest("SHA-256", encoder.encode(value));
   return toBase64(new Uint8Array(digest));
 }
+export function classifyAdminCryptoError(error) {
+  const allowed = {
+    NotSupportedError: "NOT_SUPPORTED",
+    OperationError: "OPERATION",
+    InvalidAccessError: "INVALID_ACCESS",
+    DataError: "DATA",
+    TypeError: "TYPE",
+    QuotaExceededError: "QUOTA",
+    AbortError: "ABORT",
+    UnknownError: "UNKNOWN"
+  };
+  const name = typeof error?.name === "string" ? error.name : "";
+  return "ADMIN_AUTH_CRYPTO_FAILED_" + (allowed[name] || "UNCLASSIFIED");
+}
+
 export async function verifyAdminPassword(password, env) {
   if (!env.ADMIN_PASSWORD_SALT) throw new Error("ADMIN_AUTH_SALT_MISSING");
   if (!env.ADMIN_PASSWORD_HASH) throw new Error("ADMIN_AUTH_HASH_MISSING");
@@ -50,8 +65,9 @@ export async function verifyAdminPassword(password, env) {
     let diff = 0;
     for (let i = 0; i < actual.length; i++) diff |= actual[i] ^ expected[i];
     return diff === 0;
-  } catch {
-    throw new Error("ADMIN_AUTH_CRYPTO_FAILED");
+  } catch (error) {
+    // Keep diagnostics useful without logging the password, secret bytes, or engine error message.
+    throw new Error(classifyAdminCryptoError(error));
   }
 }
 async function encryptionKey(env) {
