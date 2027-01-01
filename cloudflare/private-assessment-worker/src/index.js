@@ -2,8 +2,10 @@ import { verifyAdminPassword, randomToken, sha256, encryptJson, decryptJson } fr
 import { json, fail, nowSeconds, id, corsHeaders, readJson, setCookie, clearCookie, setClientCookie, clearClientCookie, getCookie, createSession, requireAdmin, checkRateLimit } from "./http.js";
 import { getAssessment, listAssessments } from "./assessments/catalog.js";
 
-const ADMIN_ORIGIN = "https://seymari.ir";
-const CLIENT_ORIGIN = "https://seymari.ir";
+const ALLOWED_ORIGINS = new Set([
+  "https://seymari.ir",
+  "https://www.seymari.ir"
+]);
 const COOKIE = "__Host-seymari_admin";
 const LINK_BASE = "https://seymari.ir/private/assessment/#";
 const BANK_CACHE = new Map();
@@ -63,8 +65,8 @@ async function loadAssessmentBank(env, assessmentId, version, expectedSha = null
 }
 
 
-function validOrigin(origin) {
-  return origin === ADMIN_ORIGIN || origin === CLIENT_ORIGIN;
+export function validOrigin(origin) {
+  return ALLOWED_ORIGINS.has(origin);
 }
 function withCors(response, origin) {
   const headers = new Headers(response.headers);
