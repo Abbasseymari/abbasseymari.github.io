@@ -5,33 +5,34 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#f6f7f4">
+<meta name="theme-color" content="#080e19">
 <title>پنل آزمون‌های خصوصی | سیمری</title>
 <link rel="stylesheet" href="/assets/css/design-system.css">
-<style>
-@font-face{font-family:Vazir;src:url('/assets/fonts/Vazir.ttf') format('truetype');font-display:swap}
-@font-face{font-family:IPPoster;src:url('/assets/fonts/MRT_poster.ttf') format('truetype');font-display:swap}
-:root{color-scheme:light;--ink:#24352d;--muted:#6d7b72;--line:#e1e7e1;--paper:#f6f7f4;--green:#315d49;--pale:#eaf1e9}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.9 Vazir,Tahoma,sans-serif}
-button,input,select{font:inherit}button{cursor:pointer}.shell{width:min(1100px,calc(100% - 32px));margin:auto;padding:28px 0 70px}
-header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:26px}.brand{font:24px IPPoster,Vazir,sans-serif}.sub{color:var(--muted);font-size:12px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 8px 28px #20352b08}
-h1,h2,h3{font-family:IPPoster,Vazir,sans-serif;font-weight:400;margin:0 0 12px}h1{font-size:30px}h2{font-size:21px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:grid;gap:5px;margin:10px 0}.field label{font-size:13px;color:var(--muted)}
-input,select{width:100%;border:1px solid #dce4dc;border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink);min-height:45px}
-.btn{border:0;border-radius:10px;background:var(--green);color:white;padding:11px 17px}.btn.secondary{background:#edf2ed;color:var(--ink);border:1px solid var(--line)}.btn.danger{background:#fff0ed;color:#9a3e31;border:1px solid #f0d2cc}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.hidden{display:none!important}.status{margin:10px 0;color:var(--muted);font-size:13px}.error{color:#a33d32}.success{color:#276344}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.stat{background:var(--pale);border-radius:13px;padding:14px}.stat strong{display:block;font:25px IPPoster,Vazir,sans-serif}.stat span{font-size:12px;color:var(--muted)}
-.list{display:grid;gap:9px}.item{border:1px solid var(--line);border-radius:12px;padding:13px;display:flex;align-items:center;justify-content:space-between;gap:12px}.item-main{min-width:0}.item-title{font-weight:600}.item-meta{font-size:12px;color:var(--muted)}.pill{display:inline-block;background:#edf3ed;border-radius:30px;padding:2px 9px;font-size:11px}
-a{color:var(--green)}.empty{color:var(--muted);font-size:13px;padding:12px 0}
-@media(max-width:680px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:16px}.item{align-items:flex-start;flex-direction:column}.shell{padding-top:18px}}
-</style>
+<style>@font-face{font-family:Vazir;src:url('/assets/fonts/Vazir.ttf');font-display:swap}@font-face{font-family:IPPoster;src:url('/assets/fonts/MRT_poster.ttf');font-display:swap}
+:root{color-scheme:dark;--bg:#080e19;--surface:#101a2a;--line:#293b53;--ink:#e8eef8;--muted:#91a2ba;--accent:#70d6bd;--blue:#8ca9ff;--gold:#eacb86}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.9 Vazir,Tahoma,sans-serif;background:radial-gradient(ellipse at 12% 0%,#183b4b66,transparent 34%),radial-gradient(ellipse at 92% 16%,#26345d66,transparent 30%),linear-gradient(145deg,#080e19,#0b1422 55%,#0a1220);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(#8ca9ff12 1px,transparent 1px),linear-gradient(90deg,#8ca9ff12 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(#000,transparent 82%)}
+button,input,select{font:inherit}button{cursor:pointer}.shell{position:relative;width:min(1120px,calc(100% - 36px));margin:auto;padding:34px 0 76px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px;padding:17px 20px;border:1px solid #ffffff12;border-radius:20px;background:#101a2abf;backdrop-filter:blur(18px);box-shadow:0 16px 50px #0003}
+.brand{font:25px IPPoster,Vazir,sans-serif}.sub{color:var(--muted);font-size:12px}header>div:first-child:before{content:"";display:inline-block;width:8px;height:8px;margin-left:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 16px var(--accent);vertical-align:middle}
+.panel{position:relative;overflow:hidden;background:linear-gradient(145deg,#121e30f2,#0e1828f2);border:1px solid var(--line);border-radius:20px;padding:24px;margin:17px 0;box-shadow:0 18px 55px #0003}.panel:after{content:"";position:absolute;inset:0 auto auto 0;width:130px;height:2px;background:linear-gradient(90deg,transparent,var(--blue),transparent);opacity:.65}
+#loginPanel{max-width:540px;margin:9vh auto 0;padding:34px;background:radial-gradient(ellipse at 100% 0%,#2b627244,transparent 48%),linear-gradient(145deg,#142238,#0e1726)}
+h1,h2,h3{font-family:IPPoster,Vazir,sans-serif;font-weight:400;margin:0 0 12px}h1{font-size:34px;line-height:1.5}h2{font-size:22px;display:flex;align-items:center;gap:10px}h2:before{content:"";width:4px;height:22px;border-radius:5px;background:var(--accent)}
+#loginPanel>p.sub{margin:0 0 20px}#loginForm{margin-top:20px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:13px;color:#a9bad0}
+input,select{width:100%;border:1px solid #34445d;border-radius:12px;padding:12px 14px;background:#0a1422;color:var(--ink);min-height:47px;outline:none;transition:border-color .2s,box-shadow .2s}input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #70d6bd20}
+.btn{border:1px solid transparent;border-radius:12px;background:linear-gradient(135deg,#63cdb4,#4caeaa);color:#071a1b;padding:11px 19px;font-weight:700;box-shadow:0 7px 22px #4bbba32b;transition:transform .18s,filter .18s}.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.btn.secondary{background:#1b2b42;color:#dce8f8;border-color:#354761;box-shadow:none}.btn.danger{background:#38212b;color:#ffb0b2;border-color:#633744;box-shadow:none}#loginForm .btn{width:100%;margin-top:10px;min-height:49px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.hidden{display:none!important}.status{margin:10px 0;color:var(--muted);font-size:13px;white-space:pre-line}.error{color:#ff9b9f}.success{color:#83dfb7}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:18px 0 22px}.stat{position:relative;overflow:hidden;background:linear-gradient(135deg,#14263a,#111d30);border:1px solid #2b4058;border-radius:17px;padding:18px 20px;min-height:112px}.stat:after{content:"";position:absolute;width:100px;height:100px;border-radius:50%;left:-25px;bottom:-55px;background:#70d6bd13}.stat strong{display:block;font:31px IPPoster,Vazir,sans-serif;color:var(--accent);line-height:1.5}.stat span{font-size:12px;color:var(--muted)}#app>.cards .stat:nth-child(2) strong{color:var(--blue)}#app>.cards .stat:nth-child(3) strong{color:var(--gold)}
+.list{display:grid;gap:10px}.item{border:1px solid #293b53;border-radius:14px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#0c1726a8;transition:border-color .2s,background .2s}.item:hover{border-color:#49627f;background:#132239}.item-main{min-width:0}.item-title{font-weight:600;color:#e7eef9}.item-meta{font-size:12px;color:var(--muted)}.pill{display:inline-block;background:#193d3b;color:#9ce6d1;border:1px solid #2c635b;border-radius:30px;padding:2px 10px;font-size:11px}
+a{color:var(--accent)}.empty{color:var(--muted);font-size:13px;padding:12px 0}#createdLink{display:flex;gap:10px;align-items:center;margin-top:14px}#createdLink input{flex:1;direction:ltr;text-align:left}
+@media(max-width:680px){.shell{width:calc(100% - 22px);padding-top:14px}.grid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:13px;min-height:96px}.panel{padding:17px;border-radius:16px}.item{align-items:flex-start;flex-direction:column}.brand{font-size:21px}header{padding:13px 14px;margin-bottom:18px}h1{font-size:29px}#loginPanel{margin-top:7vh;padding:24px}#createdLink{align-items:stretch;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}</style>
 </head>
 <body>
 <main class="shell">
-<header><div><div class="brand">سامانه آزمون‌های خصوصی سیمری</div><div class="sub">پنل محرمانه مدیریت ارزیابی‌ها</div></div><button id="logout" class="btn secondary hidden">خروج امن</button></header>
+<header><div><div class="brand">سامانه آزمون‌های خصوصی سیمری</div><div class="sub">فضای امن مدیریت ارزیابی‌ها</div></div><button id="logout" class="btn secondary hidden">خروج امن</button></header>
 <section id="loginPanel" class="panel">
-<h1>ورود مدیر</h1><p class="sub">این بخش فقط برای مدیر سامانه در دسترس است.</p>
+<div style="font-size:11px;color:var(--accent);letter-spacing:1px;margin-bottom:8px">PRIVATE ASSESSMENT · SECURE ACCESS</div><h1>ورود به فضای مدیریت</h1><p class="sub">این بخش محرمانه و فقط در دسترس مدیر سامانه است.</p>
 <form id="loginForm"><div class="field"><label for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password" required maxlength="256"></div><button class="btn" type="submit">ورود به پنل</button></form><p id="loginStatus" class="status" role="status"></p>
 </section>
 <section id="app" class="hidden">
