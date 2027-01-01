@@ -4,13 +4,15 @@
 
 ## وضعیت
 - هسته API، رابط‌های مدیر و مراجع، طرح D1 و ماژول‌های نمره‌گذاری BDI-II و BAI پیاده‌سازی شده‌اند.
+- رابط مدیر از API هم‌دامنه استفاده می‌کند تا به Custom Domain جداگانه وابسته نباشد.
+- خطاهای GitHub بانک سؤال بین توکن نامعتبر، مجوز ناکافی، SSO و محدودیت نرخ تفکیک می‌شوند؛ شناسه درخواست و متادیتای Rate Limit بدون ثبت Secret در لاگ ثبت می‌شود.
 - پایگاه داده مستقل `seymari-private-assessments-db` در Cloudflare D1 ساخته شده و شناسه آن در `wrangler.toml` ثبت شده است.
 - بانک‌های نسخه ۱.۰ آزمون BDI-II و BAI در مخزن خصوصی `Abbasseymari/seymari-assessment-bank` ثبت شده‌اند.
 - استقرار Worker و اجرای migration از طریق Cloudflare Workers Builds در انتظار اتصال مخزن به حساب Cloudflare است.
 
 ## معماری
 - رابط کاربری: `/private/admin/` و `/private/assessment/` در سایت
-- API: دامنه `private-api.seymari.ir`
+- API: مسیر هم‌دامنه `https://seymari.ir/api/*` (Route ثبت‌شده در `wrangler.toml`؛ دامنه قدیمی `private-api.seymari.ir` دیگر در رابط پنل استفاده نمی‌شود)
 - Worker: `seymari-private-assessments`
 - D1: دیتابیس مستقل با محدوده جغرافیایی EU
 - لینک مراجع: توکن ۲۵۶ بیتی در fragment آدرس؛ توکن در URL ارسالی به سرور یا Referer قرار نمی‌گیرد.
@@ -34,7 +36,7 @@
 2. خروجی را فقط در بخش Settings > Variables and Secrets مربوط به Worker، به‌عنوان Secret با نام‌های `ADMIN_PASSWORD_SALT`، `ADMIN_PASSWORD_HASH` و `DATA_ENCRYPTION_KEY` ثبت کنید. این مقادیر را در GitHub، کد یا پیام‌رسان قرار ندهید.
 3. یک Fine-grained Personal Access Token فقط‌خواندنی بسازید که دسترسی آن فقط به مخزن `seymari-assessment-bank` و مجوز Contents: Read-only محدود باشد؛ آن را با نام Secret برابر `ASSESSMENT_BANK_GITHUB_TOKEN` در همین Worker ثبت کنید. هرگز مقدار Token را در گفتگو یا مخزن قرار ندهید.
 4. از کلید `DATA_ENCRYPTION_KEY` یک نسخه پشتیبان آفلاین و امن نگه دارید؛ گم‌شدن آن باعث غیرقابل‌خواندن‌شدن اطلاعات رمزنگاری‌شده می‌شود.
-5. پس از استقرار، Custom Domain را روی `private-api.seymari.ir` تنظیم کنید.
+5. پس از استقرار، Route موجود `seymari.ir/api/*` باید به همین Worker متصل باشد. رابط مدیر از همین مبدأ استفاده می‌کند؛ نیازی به Custom Domain جداگانه `private-api.seymari.ir` نیست.
 
 ## مجوز و بانک سؤال
 طبق اعلام مالک پروژه، مجوز کتبی لازم برای استفاده الکترونیکی از BDI-II و BAI اخذ شده است. نسخه‌های فارسی ۱.۰ در مخزن خصوصی GitHub نگهداری می‌شوند. هر نسخه با SHA ثابت Git ذخیره می‌شود تا لینک‌های صادرشده به همان محتوای آزمون متصل بمانند. متن سؤال‌ها و گزینه‌ها در D1 ذخیره نمی‌شوند.
