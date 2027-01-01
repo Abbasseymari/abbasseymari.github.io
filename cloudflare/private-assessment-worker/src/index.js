@@ -419,11 +419,12 @@ export default {
         ASSESSMENT_BANK_GITHUB_RESOURCE_NOT_FOUND: "فایل نسخه آزمون در مخزن خصوصی پیدا نشد یا دسترسی مخزن محدود است.",
         ASSESSMENT_BANK_UPSTREAM_UNAVAILABLE: "ارتباط Worker با GitHub برقرار نشد. چند دقیقه دیگر دوباره تلاش کنید."
       };
-      const message = bankMessages[code] ||
-        code === "ADMIN_AUTH_NOT_CONFIGURED" || code === "DATA_ENCRYPTION_KEY_NOT_CONFIGURED"
+      const bankFailure = Object.hasOwn(bankMessages, code);
+      const message = bankFailure
+        ? bankMessages[code]
+        : code.startsWith("ADMIN_AUTH_") || code === "DATA_ENCRYPTION_KEY_NOT_CONFIGURED"
           ? "تنظیمات امنیتی Worker کامل نیست."
           : "در پردازش درخواست خطایی رخ داد.";
-      const bankFailure = Object.hasOwn(bankMessages, code);
       const status = bankFailure || code.startsWith("ADMIN_AUTH_") || code === "DATA_ENCRYPTION_KEY_NOT_CONFIGURED"
         ? 503
         : 500;
