@@ -1,11 +1,67 @@
 import { verifyAdminPassword, randomToken, sha256, encryptJson, decryptJson } from "./crypto.js";
 import { json, fail, nowSeconds, id, corsHeaders, readJson, setCookie, clearCookie, setClientCookie, clearClientCookie, getCookie, createSession, requireAdmin, checkRateLimit } from "./http.js";
-import { getAssessment } from "./assessments/catalog.js";
+import { getAssessment, listAssessments } from "./assessments/catalog.js";
 
 const ADMIN_ORIGIN = "https://seymari.ir";
 const CLIENT_ORIGIN = "https://seymari.ir";
 const COOKIE = "__Host-seymari_admin";
 const LINK_BASE = "https://seymari.ir/private/assessment/#";
+const BANK_CACHE = new Map();
+const BANK_FILES = Object.freeze({
+  "bdi-ii-fa": { "1.0": "banks/bdi-ii-fa/1.0.json" },
+  "bai-21-fa": { "1.0": "banks/bai-21-fa/1.0.json" }
+});
+const BANK_CACHE_TTL_MS = 5 * 60 * 1000;
+
+function decodeBase64Utf8(value) {
+  const binary = atob(String(value || "").replace(/\s/g, ""));
+  const bytes = Uint8Array.from(binary, character => character.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
+async function loadAssessmentBank(env, assessmentId, version, expectedSha = null) {
+  const module = getAssessment(assessmentId, version);
+  const path = BANK_FILES[assessmentId]?.[version];
+  if (!module || !path) return null;
+  const token = env.ASSESSMENT_BANK_GITHUB_TOKEN;
+  if (!token) throw new Error("ASSESSMENT_BANK_TOKEN_NOT_CONFIGURED");
+  const repo = env.ASSESSMENT_BANK_REPO || "Abbasseymari/seymari-assessment-bank";
+  const cacheKey = expectedSha || (assessmentId + ":" + version);
+  const cached = BANK_CACHE.get(cacheKey);
+  if (cached && cached.expiresAt > Date.now()) return cached.value;
+
+  const endpoint = expectedSha
+    ? `https://api.github.com/repos/${repo}/git/blobs/${encodeURIComponent(expectedSha)}`
+    : `https://api.github.com/repos/${repo}/contents/${path}?ref=main`;
+  const response = await fetch(endpoint, {
+    headers: {
+      Authorization: "Bearer " + token,
+      Accept: "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28"
+    }
+  });
+  if (!response.ok) {
+    if (response.status === 404) return null;
+    console.error("ASSESSMENT_BANK_FETCH_FAILED", response.status);
+    throw new Error("ASSESSMENT_BANK_FETCH_FAILED");
+  }
+  const payload = await response.json();
+  if (payload.encoding !== "base64" || typeof payload.content !== "string") {
+    throw new Error("ASSESSMENT_BANK_FORMAT_INVALID");
+  }
+  const bank = JSON.parse(decodeBase64Utf8(payload.content));
+  const sha = payload.sha;
+  if (expectedSha && sha !== expectedSha) throw new Error("ASSESSMENT_BANK_VERSION_MISMATCH");
+  if (bank.assessmentId !== assessmentId || bank.version !== version ||
+      !Array.isArray(bank.items) || bank.itemCount !== bank.items.length ||
+      module.validateDefinition(bank.items, {}) !== true) {
+    throw new Error("ASSESSMENT_BANK_VALIDATION_FAILED");
+  }
+  const value = { bank, sha, path };
+  BANK_CACHE.set(cacheKey, { value, expiresAt: Date.now() + BANK_CACHE_TTL_MS });
+  return value;
+}
+
 
 function validOrigin(origin) {
   return origin === ADMIN_ORIGIN || origin === CLIENT_ORIGIN;
@@ -57,52 +113,18 @@ async function adminRoute(request, env, url) {
 
   if (path === "/api/admin/me" && method === "GET") return json({ authenticated: true });
   if (path === "/api/admin/assessments/import" && method === "POST") {
-    const data = await body(request, 180000);
-    const assessmentId = String(data.assessmentId || "");
-    if (data.templateOnly === true) return fail("این فایل فقط قالب ساختاری است و قابل واردکردن نیست. متن و گزینه‌های مجاز را جایگزین کنید و پرچم templateOnly را حذف کنید.", 422);
-    const version = String(data.version || "");
-    const title = typeof data.title === "string" ? data.title.trim() : "";
-    const scoringConfig = data.scoringConfig === undefined ? {} : data.scoringConfig;
-    const module = getAssessment(assessmentId, version);
-    if (!module) return fail("ماژول نمره‌گذاری این آزمون یا نسخه آن ثبت نشده است.", 422);
-    if (title.length < 3 || title.length > 160 || !scoringConfig || typeof scoringConfig !== "object" || Array.isArray(scoringConfig) || !Array.isArray(data.items) || data.items.length < 1 || data.items.length > 300) return fail("مشخصات آزمون یا فهرست سؤال‌ها معتبر نیست.", 422);
-    const seen = new Set();
-    for (const item of data.items) {
-      if (!item || typeof item.id !== "string" || !item.id || item.id.length > 80 || seen.has(item.id) || typeof item.prompt !== "string" || !item.prompt.trim() || item.prompt.length > 2000 || !Array.isArray(item.options) || item.options.length < 2 || item.options.length > 10) return fail("ساختار یکی از سؤال‌ها معتبر نیست.", 422);
-      seen.add(item.id);
-      const keys = new Set();
-      for (const option of item.options) {
-        if (!option || typeof option.key !== "string" || !option.key || option.key.length > 80 || keys.has(option.key) || typeof option.label !== "string" || !option.label.trim() || option.label.length > 500) return fail("ساختار گزینه‌های یکی از سؤال‌ها معتبر نیست.", 422);
-        keys.add(option.key);
-      }
-    }
-    if (module.validateDefinition && module.validateDefinition(data.items, scoringConfig) !== true) return fail("ساختار سؤال‌ها با ماژول نمره‌گذاری این آزمون سازگار نیست.", 422);
-    const versionId = assessmentId + ":" + version;
-    const existing = await env.DB.prepare("SELECT id FROM assessment_versions WHERE id=?").bind(versionId).first();
-    if (existing) return fail("این نسخه قبلاً ثبت شده است؛ برای تغییر سؤال‌ها نسخه جدید تعریف کنید.", 409);
-    const now = nowSeconds();
-    const content = {
-      description: typeof data.description === "string" ? data.description.slice(0, 1000) : "",
-      instructions: typeof data.instructions === "string" ? data.instructions.slice(0, 2000) : "",
-      items: data.items,
-      scoringConfig
-    };
-    const encryptedContent = await encryptJson(content, env);
-    await env.DB.batch([
-      env.DB.prepare("UPDATE assessment_versions SET enabled=0 WHERE assessment_id=?").bind(assessmentId),
-      env.DB.prepare("INSERT INTO assessment_versions (id,assessment_id,version,title,enabled,config_json,content_ciphertext,created_at) VALUES (?,?,?,?,1,?,?,?)")
-        .bind(versionId, assessmentId, version, title, JSON.stringify({ itemCount: data.items.length }), encryptedContent, now)
-    ]);
-    await audit(env, "assessment.imported", "assessment", versionId, { itemCount: data.items.length });
-    return json({ ok: true, assessment: { id: assessmentId, version, title, itemCount: data.items.length } }, 201);
+    return fail("بانک سؤال از مخزن خصوصی GitHub خوانده می‌شود و در D1 وارد نمی‌شود.", 410);
   }
   if (path === "/api/admin/assessments" && method === "GET") {
-    const rows = await env.DB.prepare("SELECT id,assessment_id,version,title,content_ciphertext,created_at FROM assessment_versions WHERE enabled=1 ORDER BY title").all();
     const assessments = [];
-    for (const row of rows.results) {
-      if (!getAssessment(row.assessment_id, row.version)) continue;
-      const content = await decryptJson(row.content_ciphertext, env);
-      assessments.push({ id: row.assessment_id, version: row.version, title: row.title, itemCount: content.items.length, createdAt: row.created_at });
+    for (const item of listAssessments()) {
+      const loaded = await loadAssessmentBank(env, item.id, item.version);
+      if (!loaded) continue;
+      assessments.push({
+        id: item.id, version: item.version, title: loaded.bank.title || item.title,
+        description: loaded.bank.description || item.description,
+        itemCount: loaded.bank.items.length, category: item.id === "bdi-ii-fa" ? "depression" : "anxiety"
+      });
     }
     return json({ assessments });
   }
@@ -162,17 +184,33 @@ async function adminRoute(request, env, url) {
     if (!client) return fail("پرونده مراجع پیدا نشد.", 404);
     const assessment = getAssessment(assessmentId);
     if (!assessment) return fail("ماژول نمره‌گذاری این آزمون فعال نیست.", 422);
-    const versionRow = await env.DB.prepare("SELECT id,version,title,content_ciphertext FROM assessment_versions WHERE assessment_id=? AND enabled=1 ORDER BY created_at DESC LIMIT 1").bind(assessmentId).first();
-    if (!versionRow || !getAssessment(assessmentId, versionRow.version)) return fail("محتوای خصوصی این آزمون هنوز وارد سامانه نشده است.", 422);
-    const content = await decryptJson(versionRow.content_ciphertext, env);
-    if (!Array.isArray(content.items) || !content.items.length) return fail("بانک سؤال این آزمون معتبر نیست.", 503);
+    const loadedBank = await loadAssessmentBank(env, assessmentId, assessment.version);
+    if (!loadedBank) return fail("بانک سؤال این آزمون در مخزن خصوصی پیدا نشد.", 503);
+    const versionId = assessmentId + ":" + assessment.version;
+    const versionRow = await env.DB.prepare("SELECT id,bank_sha FROM assessment_versions WHERE id=?").bind(versionId).first();
+    const nowForVersion = nowSeconds();
+    if (versionRow) {
+      if (versionRow.bank_sha && versionRow.bank_sha !== loadedBank.sha) {
+        return fail("محتوای نسخه ثبت‌شده تغییر کرده است. برای حفظ اعتبار لینک‌های قبلی، نسخه جدیدی از آزمون تعریف کنید.", 409);
+      }
+      await env.DB.batch([
+        env.DB.prepare("UPDATE assessment_versions SET enabled=0 WHERE assessment_id=?").bind(assessmentId),
+        env.DB.prepare("UPDATE assessment_versions SET title=?,enabled=1,config_json=?,content_ciphertext='',bank_path=?,bank_sha=? WHERE id=?")
+          .bind(loadedBank.bank.title || assessment.title, JSON.stringify({ itemCount: loadedBank.bank.items.length }), loadedBank.path, loadedBank.sha, versionId)
+      ]);
+    } else {
+      await env.DB.batch([
+        env.DB.prepare("UPDATE assessment_versions SET enabled=0 WHERE assessment_id=?").bind(assessmentId),
+        env.DB.prepare("INSERT INTO assessment_versions (id,assessment_id,version,title,enabled,config_json,content_ciphertext,created_at,bank_path,bank_sha) VALUES (?,?,?,?,1,?,'',?,?,?)")
+          .bind(versionId, assessmentId, assessment.version, loadedBank.bank.title || assessment.title, JSON.stringify({ itemCount: loadedBank.bank.items.length }), nowForVersion, loadedBank.path, loadedBank.sha)
+      ]);
+    }
     const requestedLinkTtl = Number(data.linkTtlSeconds ?? env.CLIENT_LINK_DEFAULT_TTL_SECONDS ?? 259200);
     const requestedAttemptTtl = Number(data.attemptTtlSeconds ?? env.CLIENT_ATTEMPT_TTL_SECONDS ?? 3600);
     if (!Number.isFinite(requestedLinkTtl) || !Number.isFinite(requestedAttemptTtl)) return fail("مدت اعتبار لینک یا مهلت آزمون معتبر نیست.", 422);
     const ttl = Math.min(Math.max(Math.floor(requestedLinkTtl), 3600), 2592000);
     const attemptTtl = Math.min(Math.max(Math.floor(requestedAttemptTtl), 900), 86400);
     const token = randomToken(32), tokenHash = await sha256(token), linkId = id(), now = nowSeconds();
-    const versionId = versionRow.id;
     await env.DB.prepare("INSERT INTO assessment_links (id,client_id,assessment_version_id,token_hash,status,created_at,expires_at,attempt_ttl_seconds) VALUES (?,?,?,?,?,?,?,?)")
       .bind(linkId, clientId, versionId, tokenHash, "active", now, now + ttl, attemptTtl).run();
     await audit(env, "link.created", "link", linkId, { assessmentId });
@@ -202,14 +240,13 @@ async function adminRoute(request, env, url) {
   if (aiMatch && method === "POST") {
     if (!await checkRateLimit(request, env, "ai")) return fail("تعداد درخواست‌های تحلیل بیش از حد مجاز است.", 429);
     if (!env.AI) return fail("سرویس هوش مصنوعی در Cloudflare متصل نشده است.", 503);
-    const row = await env.DB.prepare("SELECT r.id,r.result_ciphertext,a.ai_consent,a.ai_consent_at,av.assessment_id,av.version,av.content_ciphertext FROM results r JOIN attempts a ON a.id=r.attempt_id JOIN assessment_links l ON l.id=a.link_id JOIN assessment_versions av ON av.id=l.assessment_version_id WHERE r.id=?").bind(aiMatch[1]).first();
+    const row = await env.DB.prepare("SELECT r.id,r.result_ciphertext,a.ai_consent,a.ai_consent_at,av.assessment_id,av.version FROM results r JOIN attempts a ON a.id=r.attempt_id JOIN assessment_links l ON l.id=a.link_id JOIN assessment_versions av ON av.id=l.assessment_version_id WHERE r.id=?").bind(aiMatch[1]).first();
     if (!row) return fail("نتیجه پیدا نشد.", 404);
     if (row.ai_consent !== 1 || !row.ai_consent_at) return fail("مراجع برای پردازش هوش مصنوعی رضایت نداده است.", 403);
     const assessment = getAssessment(row.assessment_id, row.version);
     if (!assessment?.buildAiPrompt) return fail("تحلیل هوشمند برای این آزمون آماده نشده است.", 422);
     const result = await decryptJson(row.result_ciphertext, env);
-    const assessmentContent = await decryptJson(row.content_ciphertext, env);
-    const { system, prompt } = assessment.buildAiPrompt(result, assessmentContent.scoringConfig);
+    const { system, prompt } = assessment.buildAiPrompt(result, {});
     const model = env.MODEL || "@cf/google/gemma-4-26b-a4b-it";
     const generated = await env.AI.run(model, { messages: [{ role: "system", content: system }, { role: "user", content: JSON.stringify(prompt) }], chat_template_kwargs: { enable_thinking: false }, max_completion_tokens: 2200, temperature: 0.2 });
     const report = generated?.response || generated?.choices?.[0]?.message?.content || "";
@@ -238,7 +275,7 @@ async function getPublicLink(token, env) {
   if (typeof token !== "string" || token.length < 40 || token.length > 100) return null;
   const tokenHash = await sha256(token), now = nowSeconds();
   return env.DB.prepare(`SELECT l.id,l.client_id,l.status,l.expires_at,l.attempt_ttl_seconds,
-    a.id AS assessment_version_id,a.assessment_id,a.version,a.title,a.content_ciphertext
+    a.id AS assessment_version_id,a.assessment_id,a.version,a.title,a.bank_path,a.bank_sha
     FROM assessment_links l JOIN assessment_versions a ON a.id=l.assessment_version_id
     WHERE l.token_hash=?`).bind(tokenHash).first();
 }
@@ -258,8 +295,9 @@ async function publicRoute(request, env, url) {
   }
   const assessment = getAssessment(link.assessment_id, link.version);
   if (!assessment) return fail("این آزمون موقتاً در دسترس نیست.", 503);
-  const content = await decryptJson(link.content_ciphertext, env);
-  if (!Array.isArray(content.items) || !content.items.length) return fail("بانک سؤال این آزمون در دسترس نیست.", 503);
+  const loadedBank = await loadAssessmentBank(env, link.assessment_id, link.version, link.bank_sha);
+  if (!loadedBank) return fail("نسخه بانک سؤال این آزمون در مخزن خصوصی در دسترس نیست.", 503);
+  const content = loadedBank.bank;
 
   if (url.pathname === "/api/public/resolve") {
     const attempt = await env.DB.prepare("SELECT id,state,expires_at,ai_consent,ai_consent_at,client_session_hash,client_session_expires_at FROM attempts WHERE link_id=?").bind(link.id).first();
@@ -356,10 +394,13 @@ export default {
           : fail("مسیر موردنظر پیدا نشد.", 404);
       return withCors(response, origin);
     } catch (error) {
-      const message = error?.message === "ADMIN_AUTH_NOT_CONFIGURED" || error?.message === "DATA_ENCRYPTION_KEY_NOT_CONFIGURED"
-        ? "تنظیمات امنیتی Worker کامل نیست."
-        : "در پردازش درخواست خطایی رخ داد.";
-      return withCors(fail(message, 500), origin);
+      const bankTokenMissing = error?.message === "ASSESSMENT_BANK_TOKEN_NOT_CONFIGURED";
+      const message = bankTokenMissing
+        ? "اتصال مخزن خصوصی بانک آزمون در تنظیمات Worker کامل نشده است."
+        : error?.message === "ADMIN_AUTH_NOT_CONFIGURED" || error?.message === "DATA_ENCRYPTION_KEY_NOT_CONFIGURED"
+          ? "تنظیمات امنیتی Worker کامل نیست."
+          : "در پردازش درخواست خطایی رخ داد.";
+      return withCors(fail(message, bankTokenMissing ? 503 : 500), origin);
     }
   }
 };
