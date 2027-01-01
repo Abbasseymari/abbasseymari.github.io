@@ -68,7 +68,7 @@ async function load(){
  const [clients,assessments,links,results]=await Promise.all([call('/api/admin/clients'),call('/api/admin/assessments'),call('/api/admin/links'),call('/api/admin/results')]);
  $('clientCount').textContent=fa(clients.clients.length);$('activeCount').textContent=fa(links.links.filter(x=>['active','started'].includes(x.status)).length);$('resultCount').textContent=fa(results.results.length);
  const cs=$('clientSelect');cs.replaceChildren(new Option('انتخاب مراجع',''));clients.clients.forEach(c=>cs.add(new Option(c.name,c.id)));
- const as=$('assessmentSelect');as.replaceChildren(new Option(assessments.assessments.length?'انتخاب آزمون':'هنوز آزمونی فعال نیست',''));assessments.assessments.forEach(a=>as.add(new Option(a.title+' · '+a.itemCount+' سؤال',a.id)));
+ const as=$('assessmentSelect');as.replaceChildren(new Option(assessments.assessments.length?'انتخاب آزمون':'هنوز آزمونی فعال نیست',''));const assessmentGroups=[{id:'depression',label:'آزمون‌های افسردگی'},{id:'anxiety',label:'آزمون‌های اضطراب'}];assessmentGroups.forEach(group=>{const items=assessments.assessments.filter(item=>item.category===group.id);if(!items.length)return;const optgroup=document.createElement('optgroup');optgroup.label=group.label;items.forEach(item=>optgroup.append(new Option(item.title+' · '+item.itemCount+' سؤال',item.id)));as.append(optgroup)});
  $('createLink').disabled=!clients.clients.length||!assessments.assessments.length;
  renderClients(clients.clients);renderLinks(links.links);renderResults(results.results);
 }
