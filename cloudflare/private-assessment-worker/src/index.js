@@ -187,9 +187,12 @@ async function adminRoute(request, env, url) {
     const loadedBank = await loadAssessmentBank(env, assessmentId, assessment.version);
     if (!loadedBank) return fail("بانک سؤال این آزمون در مخزن خصوصی پیدا نشد.", 503);
     const versionId = assessmentId + ":" + assessment.version;
-    const versionRow = await env.DB.prepare("SELECT id FROM assessment_versions WHERE id=?").bind(versionId).first();
+    const versionRow = await env.DB.prepare("SELECT id,bank_sha FROM assessment_versions WHERE id=?").bind(versionId).first();
     const nowForVersion = nowSeconds();
     if (versionRow) {
+      if (versionRow.bank_sha && versionRow.bank_sha !== loadedBank.sha) {
+        return fail("محتوای نسخه ثبت‌شده تغییر کرده است. برای حفظ اعتبار لینک‌های قبلی، نسخه جدیدی از آزمون تعریف کنید.", 409);
+      }
       await env.DB.batch([
         env.DB.prepare("UPDATE assessment_versions SET enabled=0 WHERE assessment_id=?").bind(assessmentId),
         env.DB.prepare("UPDATE assessment_versions SET title=?,enabled=1,config_json=?,content_ciphertext='',bank_path=?,bank_sha=? WHERE id=?")
