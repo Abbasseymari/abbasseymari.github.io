@@ -1,7 +1,7 @@
 name = "seymari-cloudflare-inspector"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
-workers_dev = true
+workers_dev = false\n\n[[routes]]\npattern = "cloudflare-inspector-api.seymari.ir"\ncustom_domain = true
 
 [vars]
 ALLOWED_ORIGIN = "https://seymari.ir"
