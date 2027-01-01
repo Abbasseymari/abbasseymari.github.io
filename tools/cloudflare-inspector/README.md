@@ -2,31 +2,40 @@
 
 پنل تحت وب فقط‌خواندنی برای مشاهده وضعیت منابع Cloudflare و آزمایش اتصال سرویس‌های سایت.
 
+## نشانی پنل پس از ادغام
+https://seymari.ir/tools/cloudflare-inspector/
+
 ## معماری
 - رابط کاربری استاتیک در GitHub Pages
 - Worker واسط برای تماس با Cloudflare API
 - API Token و رمز پنل فقط در Secrets محیط Worker
 - مرورگر هرگز Cloudflare API Token را دریافت نمی‌کند.
 
-## پیش‌نیازهای راه‌اندازی
-1. Worker این پروژه را در Cloudflare ایجاد و Deploy کنید.
-2. در تنظیمات Worker متغیرهای CF_ACCOUNT_ID و CF_ZONE_ID را تنظیم کنید.
-3. این موارد را به‌صورت Secret تعریف کنید: CF_API_TOKEN، DASHBOARD_PASSWORD و SESSION_SECRET (یک رشته تصادفی بلند).
-4. مقدار ALLOWED_ORIGIN را فقط به آدرس نهایی پنل محدود کنید.
-5. در app.js مقدار API_BASE را به نشانی Worker مستقرشده تغییر دهید.
+## تنظیم یک‌باره GitHub
+در مخزن GitHub، از Settings → Secrets and variables → Actions این موارد را اضافه کنید.
 
-## مجوز API Token
-فقط دسترسی‌های Read موردنیاز:
-- Account / Workers Scripts: Read
-- Account / D1: Read
-- Zone / Zone: Read
-- Zone / DNS: Read
-- Zone / Workers Routes: Read
+Repository variables:
+- CLOUDFLARE_ACCOUNT_ID
+- CF_ZONE_ID
 
-Token را در GitHub، کد سمت کاربر، Issue یا گزارش‌ها قرار ندهید.
+Repository secrets:
+- CLOUDFLARE_API_TOKEN: توکن جداگانه برای Deploy کردن Worker؛ حداقل مجوز لازم برای ویرایش Worker Scripts و خواندن اطلاعات حساب
+- CF_API_TOKEN: توکن فقط‌خواندنی برای گزارش‌گیری؛ مجوزهای Account Workers Scripts Read، Account D1 Read، Zone Read، DNS Read و Workers Routes Read
+- DASHBOARD_PASSWORD: رمز قوی و اختصاصی ورود به پنل
+- SESSION_SECRET: رشته تصادفی طولانی و غیرقابل حدس برای امضای نشست‌ها
 
-## نکات
-- این نسخه فقط GET به Cloudflare API می‌زند و هیچ منبعی را ایجاد، حذف، ویرایش یا Deploy نمی‌کند.
-- شمارش منابعی که API آن‌ها خطا می‌دهد به‌صورت null گزارش می‌شود؛ خطای مجوز با نبود منبع یکی نیست.
-- مسیر /api/admin/login در این نسخه فقط به‌عنوان تست اتصال بررسی می‌شود؛ هیچ اطلاعات ورود یا پاسخ حساس آن ذخیره نمی‌شود.
-- برای انتشار، Worker و Secrets باید یک‌بار در Cloudflare پیکربندی شوند. صرف قرار دادن فایل‌ها در GitHub، Worker را در Cloudflare مستقر نمی‌کند.
+پس از افزودن این مقادیر، فایل workflow مربوط به Deploy را از تب Actions اجرا کنید. در انتشارهای بعدی، تغییرات Worker روی شاخه main به‌صورت خودکار Deploy می‌شوند.
+
+## امنیت
+- هرگز Tokenها را در فایل‌های مخزن، کد مرورگر، Issue یا گزارش‌ها قرار ندهید.
+- توکن گزارش‌گیری فقط دسترسی Read داشته باشد.
+- توکن Deploy از توکن گزارش‌گیری جداست.
+- پنل با رمز عبور و نشست امضاشده محافظت می‌شود.
+- این نسخه فقط درخواست‌های خواندنی به Cloudflare API می‌فرستد و هیچ منبعی را ایجاد، حذف، ویرایش یا Deploy نمی‌کند.
+- برای اطلاعاتی که API آن‌ها خطا می‌دهد، شمارش null نمایش داده می‌شود؛ خطای مجوز به معنی نبود منبع نیست.
+
+## نکات انتشار
+- مخزن اصلی عمومی است؛ کد پروژه نباید شامل هیچ Secret یا داده حساس باشد.
+- بعد از ادغام PR، GitHub Pages پنل را از مسیر بالا منتشر می‌کند.
+- Worker روی نشانی seymari-cloudflare-inspector.seymari1994.workers.dev در نظر گرفته شده است.
+- مسیر /api/admin/login فقط به‌عنوان تست OPTIONS بررسی می‌شود؛ اطلاعات ورود یا پاسخ حساس آن ذخیره نمی‌شود.
