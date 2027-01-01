@@ -1,0 +1,14 @@
+name = "seymari-cloudflare-inspector"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false\n\n[[routes]]\npattern = "cloudflare-inspector-api.seymari.ir"\ncustom_domain = true
+
+[vars]
+ALLOWED_ORIGIN = "https://seymari.ir"
+CF_ACCOUNT_ID = "SET_ACCOUNT_ID"
+CF_ZONE_ID = "SET_ZONE_ID"
+
+# Add these as encrypted Worker secrets, never as plain vars:
+# CF_API_TOKEN
+# DASHBOARD_PASSWORD
+# SESSION_SECRET
