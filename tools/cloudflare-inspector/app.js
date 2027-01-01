@@ -1,6 +1,6 @@
 (() => {
 "use strict";
-const API_BASE = "https://seymari-cloudflare-inspector.seymari1994.workers.dev";
+const API_BASE = "https://cloudflare-inspector-api.seymari.ir";
 const $ = id => document.getElementById(id);
 let latestReport = null;
 async function request(path, options = {}) {
