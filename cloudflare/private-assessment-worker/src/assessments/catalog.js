@@ -51,6 +51,7 @@ export const BDI_II = Object.freeze({
   version: "1.0",
   scoringVersion: "bdi-ii-scoring-1.0",
   title: "آزمون افسردگی بک (BDI-II)",
+  category: "depression",
   description: "پرسشنامه خودسنجی نشانه‌های افسردگی در دو هفته اخیر.",
   itemCount: 21,
   validateDefinition(items) {
@@ -104,6 +105,7 @@ export const BAI = Object.freeze({
   version: "1.0",
   scoringVersion: "bai-scoring-1.0",
   title: "پرسشنامه اضطراب بک (BAI)",
+  category: "anxiety",
   description: "پرسشنامه خودسنجی شدت نشانه‌های اضطراب در هفته گذشته، از جمله امروز.",
   itemCount: 21,
   validateDefinition(items) {
@@ -156,7 +158,7 @@ export function getAssessment(id, version) {
   return assessment;
 }
 export function listAssessments() {
-  return Object.values(ASSESSMENTS).map(({ id, version, title, description, itemCount }) => ({
-    id, version, title, description, itemCount
+  return Object.values(ASSESSMENTS).map(({ id, version, title, description, itemCount, category }) => ({
+    id, version, title, description, itemCount, category
   }));
 }

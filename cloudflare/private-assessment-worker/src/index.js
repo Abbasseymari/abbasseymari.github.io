@@ -102,7 +102,7 @@ async function adminRoute(request, env, url) {
     for (const row of rows.results) {
       if (!getAssessment(row.assessment_id, row.version)) continue;
       const content = await decryptJson(row.content_ciphertext, env);
-      assessments.push({ id: row.assessment_id, version: row.version, title: row.title, itemCount: content.items.length, createdAt: row.created_at });
+      assessments.push({ id: row.assessment_id, version: row.version, title: row.title, category: getAssessment(row.assessment_id, row.version).category, itemCount: content.items.length, createdAt: row.created_at });
     }
     return json({ assessments });
   }
