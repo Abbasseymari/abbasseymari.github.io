@@ -14,7 +14,7 @@ const BANK_FILES = Object.freeze({
 const BANK_CACHE_TTL_MS = 5 * 60 * 1000;
 
 function decodeBase64Utf8(value) {
-  const binary = atob(String(value || "").replace(/\\s/g, ""));
+  const binary = atob(String(value || "").replace(/\s/g, ""));
   const bytes = Uint8Array.from(binary, character => character.charCodeAt(0));
   return new TextDecoder().decode(bytes);
 }
@@ -202,14 +202,12 @@ async function adminRoute(request, env, url) {
           .bind(versionId, assessmentId, assessment.version, loadedBank.bank.title || assessment.title, JSON.stringify({ itemCount: loadedBank.bank.items.length }), nowForVersion, loadedBank.path, loadedBank.sha)
       ]);
     }
-    const versionRowForLink = { id: versionId };
     const requestedLinkTtl = Number(data.linkTtlSeconds ?? env.CLIENT_LINK_DEFAULT_TTL_SECONDS ?? 259200);
     const requestedAttemptTtl = Number(data.attemptTtlSeconds ?? env.CLIENT_ATTEMPT_TTL_SECONDS ?? 3600);
     if (!Number.isFinite(requestedLinkTtl) || !Number.isFinite(requestedAttemptTtl)) return fail("مدت اعتبار لینک یا مهلت آزمون معتبر نیست.", 422);
     const ttl = Math.min(Math.max(Math.floor(requestedLinkTtl), 3600), 2592000);
     const attemptTtl = Math.min(Math.max(Math.floor(requestedAttemptTtl), 900), 86400);
     const token = randomToken(32), tokenHash = await sha256(token), linkId = id(), now = nowSeconds();
-    const versionId = versionRowForLink.id;
     await env.DB.prepare("INSERT INTO assessment_links (id,client_id,assessment_version_id,token_hash,status,created_at,expires_at,attempt_ttl_seconds) VALUES (?,?,?,?,?,?,?,?)")
       .bind(linkId, clientId, versionId, tokenHash, "active", now, now + ttl, attemptTtl).run();
     await audit(env, "link.created", "link", linkId, { assessmentId });
@@ -393,10 +391,13 @@ export default {
           : fail("مسیر موردنظر پیدا نشد.", 404);
       return withCors(response, origin);
     } catch (error) {
-      const message = error?.message === "ADMIN_AUTH_NOT_CONFIGURED" || error?.message === "DATA_ENCRYPTION_KEY_NOT_CONFIGURED"
-        ? "تنظیمات امنیتی Worker کامل نیست."
-        : "در پردازش درخواست خطایی رخ داد.";
-      return withCors(fail(message, 500), origin);
+      const bankTokenMissing = error?.message === "ASSESSMENT_BANK_TOKEN_NOT_CONFIGURED";
+      const message = bankTokenMissing
+        ? "اتصال مخزن خصوصی بانک آزمون در تنظیمات Worker کامل نشده است."
+        : error?.message === "ADMIN_AUTH_NOT_CONFIGURED" || error?.message === "DATA_ENCRYPTION_KEY_NOT_CONFIGURED"
+          ? "تنظیمات امنیتی Worker کامل نیست."
+          : "در پردازش درخواست خطایی رخ داد.";
+      return withCors(fail(message, bankTokenMissing ? 503 : 500), origin);
     }
   }
 };
