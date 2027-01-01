@@ -30,7 +30,7 @@ p{margin:8px 0;color:#526158}.notice{padding:15px 17px;border-radius:12px;backgr
 <script>
 (()=>{
 'use strict';
-const API='https://private-api.seymari.ir';const $=id=>document.getElementById(id);
+const API=location.origin;const $=id=>document.getElementById(id);
 let token='',assessment=null,attemptId='',answers={},index=0,saveTimer=null,saving=Promise.resolve();
 async function call(path,data){const r=await fetch(API+path,{method:'POST',mode:'cors',credentials:'include',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});let j={};try{j=await r.json()}catch{}if(!r.ok)throw new Error(j.error||'ارتباط با سامانه برقرار نشد.');return j}
 function show(id){['loading','intro','quiz','done'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
