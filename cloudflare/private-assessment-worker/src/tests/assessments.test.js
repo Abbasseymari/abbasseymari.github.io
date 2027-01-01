@@ -27,6 +27,13 @@ test("private catalog exposes only the two selected instruments", () => {
   assert.deepEqual(listAssessments().map(item => item.id).sort(), ["bai-21-fa", "bdi-ii-fa"]);
 });
 
+test("Beck assessments are assigned to the correct clinical categories", () => {
+  assert.equal(BDI_II.category, "depression");
+  assert.equal(BAI.category, "anxiety");
+  assert.equal(listAssessments().find(item => item.id === "bdi-ii-fa").category, "depression");
+  assert.equal(listAssessments().find(item => item.id === "bai-21-fa").category, "anxiety");
+});
+
 test("BDI-II definition enforces 21 items and seven response options on items 16 and 18", () => {
   assert.equal(BDI_II.validateDefinition(definition("bdi_", [15, 17])), true);
   assert.equal(BDI_II.validateDefinition(definition("bdi_")), false);
