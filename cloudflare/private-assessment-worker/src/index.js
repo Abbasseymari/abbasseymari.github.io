@@ -116,6 +116,62 @@ async function audit(env, action, subjectType = null, subjectId = null, metadata
 async function body(request, max = 20000) {
   try { return await readJson(request, max); } catch { throw new Error("درخواست معتبر نیست یا حجم آن بیش از حد مجاز است."); }
 }
+async function githubProbe(env, path) {
+  const token = env.ASSESSMENT_BANK_GITHUB_TOKEN;
+  if (!token) return { ok: false, status: 0, code: "ASSESSMENT_BANK_TOKEN_NOT_CONFIGURED" };
+  let response;
+  try {
+    response = await fetch("https://api.github.com" + path, {
+      headers: {
+        Authorization: "Bearer " + token,
+        Accept: "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28"
+      },
+      signal: AbortSignal.timeout(10000)
+    });
+  } catch (error) {
+    return { ok: false, status: 0, code: "ASSESSMENT_BANK_UPSTREAM_UNAVAILABLE", networkError: error?.name || "UNKNOWN" };
+  }
+  if (response.ok) {
+    // Drain the body without retaining or logging repository content.
+    try { await response.arrayBuffer(); } catch {}
+    return {
+      ok: true, status: response.status,
+      requestId: response.headers.get("X-GitHub-Request-Id") || null,
+      rateLimitRemaining: response.headers.get("X-RateLimit-Remaining") || null
+    };
+  }
+  let message = "";
+  try {
+    const payload = await response.json();
+    message = typeof payload.message === "string" ? payload.message : "";
+  } catch {}
+  return {
+    ok: false, status: response.status,
+    code: classifyGitHubFailure(response.status, response.headers, message),
+    requestId: response.headers.get("X-GitHub-Request-Id") || null,
+    rateLimitRemaining: response.headers.get("X-RateLimit-Remaining") || null,
+    rateLimitReset: response.headers.get("X-RateLimit-Reset") || null,
+    retryAfter: response.headers.get("Retry-After") || null,
+    githubMessage: message.slice(0, 180)
+  };
+}
+
+async function diagnoseAssessmentBank(env) {
+  const repo = env.ASSESSMENT_BANK_REPO || "Abbasseymari/seymari-assessment-bank";
+  const repository = await githubProbe(env, "/repos/" + repo);
+  if (!repository.ok) return { ok: false, stage: "repository_access", repository, files: [] };
+  const files = [];
+  for (const [assessmentId, path] of Object.entries({
+    "bdi-ii-fa": "banks/bdi-ii-fa/1.0.json",
+    "bai-21-fa": "banks/bai-21-fa/1.0.json"
+  })) {
+    const result = await githubProbe(env, "/repos/" + repo + "/contents/" + path + "?ref=main");
+    files.push({ assessmentId, path, ...result });
+  }
+  return { ok: files.every(file => file.ok), stage: "bank_files", repository, files };
+}
+
 async function adminRoute(request, env, url) {
   const path = url.pathname, method = request.method;
   if (path === "/api/admin/login" && method === "POST") {
@@ -147,6 +203,15 @@ async function adminRoute(request, env, url) {
   if (!session) return fail("برای ادامه وارد پنل شوید.", 401);
 
   if (path === "/api/admin/me" && method === "GET") return json({ authenticated: true });
+  if (path === "/api/admin/bank-diagnostics" && method === "GET") {
+    const diagnostic = await diagnoseAssessmentBank(env);
+    await audit(env, "assessment_bank.diagnostic", "repository", env.ASSESSMENT_BANK_REPO || "Abbasseymari/seymari-assessment-bank", {
+      ok: diagnostic.ok, stage: diagnostic.stage,
+      repositoryStatus: diagnostic.repository?.status ?? null,
+      fileStatuses: diagnostic.files.map(file => ({ assessmentId: file.assessmentId, status: file.status, code: file.code || null }))
+    });
+    return json({ diagnostic, checkedAt: nowSeconds() }, diagnostic.ok ? 200 : 503);
+  }
   if (path === "/api/admin/assessments/import" && method === "POST") {
     return fail("بانک سؤال از مخزن خصوصی GitHub خوانده می‌شود و در D1 وارد نمی‌شود.", 410);
   }
@@ -419,6 +484,16 @@ export default {
     const origin = request.headers.get("Origin") || (ALLOWED_ORIGINS.has(requestHostOrigin) ? requestHostOrigin : "");
     if (!validOrigin(origin)) return new Response("Forbidden", { status: 403 });
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(origin) });
+    if (url.pathname === "/api/health" && request.method === "GET") {
+      return withCors(json({
+        ok: true,
+        service: "seymari-private-assessments",
+        build: "2027-01-01-bank-diagnostics-v1",
+        route: url.pathname,
+        databaseConfigured: Boolean(env.DB),
+        bankTokenConfigured: Boolean(env.ASSESSMENT_BANK_GITHUB_TOKEN)
+      }), origin);
+    }
     if (!env.DB) return withCors(fail("پایگاه داده پیکربندی نشده است.", 503), origin);
     try {
       const response = url.pathname.startsWith("/api/admin/")
