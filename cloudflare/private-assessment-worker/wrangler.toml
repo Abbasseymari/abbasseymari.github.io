@@ -1,7 +1,7 @@
 name = "seymari-private-assessments"
 main = "src/index.js"
 compatibility_date = "2026-12-31"
-routes = [{ pattern = "seymari.ir/api/*", zone_name = "seymari.ir" }]
+routes = [{ pattern = "private-api.seymari.ir/*", zone_name = "seymari.ir" }]
 
 [ai]
 binding = "AI"
